@@ -4,6 +4,14 @@
     "minecraft:snowy_taiga",
     "minecraft:old_growth_pine_taiga",
     "minecraft:old_growth_spruce_taiga",
-    "minecraft:grove"
+    "minecraft:grove",
+    {
+      "id": "clutterbiomes:silverpine_forest",
+      "required": false
+    },
+    {
+      "id": "clutterbiomes:giant_redwood_forest",
+      "required": false
+    }
   ]
 }

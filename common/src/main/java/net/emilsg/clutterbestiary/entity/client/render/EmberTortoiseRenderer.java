@@ -18,7 +18,6 @@ public class EmberTortoiseRenderer extends BestiaryMobRenderer<EmberTortoiseEnti
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "textures/entity/ember_tortoise/ember_tortoise.png");
     private static final Identifier FIRE_TEXTURE = Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "textures/entity/ember_tortoise/ember_tortoise_fire.png");
     private static final Identifier BABY_TEXTURE = Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "textures/entity/ember_tortoise/baby_ember_tortoise.png");
-    private static final Identifier BABY_FIRE_TEXTURE = Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "textures/entity/ember_tortoise/baby_ember_tortoise_fire.png");
 
     private final EmberTortoiseModel<EmberTortoiseEntity> adultModel;
     private final BabyEmberTortoiseModel<EmberTortoiseEntity> babyModel;
@@ -32,7 +31,7 @@ public class EmberTortoiseRenderer extends BestiaryMobRenderer<EmberTortoiseEnti
 
     @Override
     public Identifier getTextureLocation(EmberTortoiseEntity entity) {
-        if (entity.isBaby()) return entity.isShielding() ? BABY_FIRE_TEXTURE : BABY_TEXTURE;
+        if (entity.isBaby()) return BABY_TEXTURE;
         return entity.isShielding() ? FIRE_TEXTURE : TEXTURE;
     }
 

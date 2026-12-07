@@ -4,6 +4,10 @@
     "minecraft:moss_block",
     "minecraft:clay",
     "minecraft:stone",
-    "minecraft:deepslate"
+    "minecraft:deepslate",
+    {
+      "id": "clutterbiomes:stone_rimemoss",
+      "required": false
+    }
   ]
 }

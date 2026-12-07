@@ -19,7 +19,6 @@ public class ModModelLayers {
     public static final ModelLayerLocation BABY_CAPYBARA = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "baby_capybara"), "main");
     public static final ModelLayerLocation ECHOFIN = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "echofin"), "main");
     public static final ModelLayerLocation SEAHORSE = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "seahorse"), "main");
-    public static final ModelLayerLocation BABY_SEAHORSE = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "baby_seahorse"), "main");
     public static final ModelLayerLocation CHAMELEON = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "chameleon"), "main");
     public static final ModelLayerLocation BABY_CHAMELEON = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "baby_chameleon"), "main");
     public static final ModelLayerLocation KIWI_BIRD = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "kiwi_bird"), "main");
@@ -31,7 +30,6 @@ public class ModModelLayers {
     public static final ModelLayerLocation POTION_WASP = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "potion_wasp"), "main");
     public static final ModelLayerLocation POTION_SAC = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "potion_sac"), "main");
     public static final ModelLayerLocation DRAGONFLY = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "dragonfly"), "main");
-    public static final ModelLayerLocation BABY_DRAGONFLY = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "baby_dragonfly"), "main");
     public static final ModelLayerLocation BOOPLET = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "booplet"), "main");
     public static final ModelLayerLocation KOI_EGGS = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "koi_eggs"), "main");
     public static final ModelLayerLocation RIVER_TURTLE = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "river_turtle"), "main");
@@ -46,15 +44,11 @@ public class ModModelLayers {
     public static final ModelLayerLocation BABY_CROCODILE = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "baby_crocodile"), "main");
     public static final ModelLayerLocation CHORUS_BEETLE = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "chorus_beetle"), "main");
     public static final ModelLayerLocation WOODPECKER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "woodpecker"), "main");
-    public static final ModelLayerLocation BABY_WOODPECKER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "baby_woodpecker"), "main");
     public static final ModelLayerLocation ARROWFISH = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "arrowfish"), "main");
 
     public static final ModelLayerLocation KOI_BASE = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "koi"), "main");
     public static final ModelLayerLocation KOI_PRIMARY_COLOR = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "koi"), "primary");
     public static final ModelLayerLocation KOI_SECONDARY_COLOR = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "koi"), "secondary");
-    public static final ModelLayerLocation BABY_KOI_BASE = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "baby_koi"), "main");
-    public static final ModelLayerLocation BABY_KOI_PRIMARY_COLOR = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "baby_koi"), "primary");
-    public static final ModelLayerLocation BABY_KOI_SECONDARY_COLOR = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "baby_koi"), "secondary");
 
 
 }

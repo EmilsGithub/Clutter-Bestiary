@@ -25,7 +25,7 @@ public class EmberTortoiseMeleeGoal extends MeleeAttackGoal {
 
     @Override
     public boolean canUse() {
-        return !entity.isShielding() && startAttack();
+        return !entity.isShielding() && !entity.isBaby() && startAttack();
     }
 
     @Override

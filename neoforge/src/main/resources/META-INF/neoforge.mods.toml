@@ -45,6 +45,13 @@ versionRange = "[17.0.0-beta.2,)"
 ordering = "AFTER"
 side = "BOTH"
 
+[[dependencies.clutterbestiary]]
+modId = "trinkets_updated"
+type = "optional"
+versionRange = "[4.2.1,)"
+ordering = "AFTER"
+side = "BOTH"
+
 [[mixins]]
 config = "clutterbestiary.mixins.json"
 

@@ -22,6 +22,7 @@ public class ModBiomeTags {
     public static final TagKey<Biome> SPAWNS_KIWIS = create(ClutterBestiary.MOD_ID, "spawns_kiwis");
     public static final TagKey<Biome> SPAWNS_CHAMELEONS = create(ClutterBestiary.MOD_ID, "spawns_chameleons");
     public static final TagKey<Biome> SPAWNS_MOSSBLOOMS = create(ClutterBestiary.MOD_ID, "spawns_mossblooms");
+    public static final TagKey<Biome> SPAWNS_ABERRANT_MOSSBLOOMS = create(ClutterBestiary.MOD_ID, "spawns_aberrant_mossblooms");
     public static final TagKey<Biome> SPAWNS_KOI = create(ClutterBestiary.MOD_ID, "spawns_koi");
     public static final TagKey<Biome> SPAWNS_DRAGONFLIES = create(ClutterBestiary.MOD_ID, "spawns_dragonflies");
     public static final TagKey<Biome> SPAWNS_POTION_WASPS = create(ClutterBestiary.MOD_ID, "spawns_potion_wasps");

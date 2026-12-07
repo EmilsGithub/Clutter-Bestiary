@@ -14,6 +14,7 @@ import net.emilsg.clutterbestiary.entity.custom.parent.ParentAnimalEntity;
 import net.emilsg.clutterbestiary.entity.custom.parent.ParentTameableEntity;
 import net.emilsg.clutterbestiary.entity.variants.MossbloomVariant;
 import net.emilsg.clutterbestiary.sound.ModSoundEvents;
+import net.emilsg.clutterbestiary.util.ModBiomeTags;
 import net.emilsg.clutterbestiary.util.ModBlockTags;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -115,9 +116,10 @@ public class MossbloomEntity extends ParentTameableEntity implements PlayerRidea
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason spawnReason, @Nullable SpawnGroupData entityData) {
         SpawnGroupData initializedData = super.finalizeSpawn(world, difficulty, spawnReason, entityData);
-        MossbloomVariant variant = MossbloomVariant.getRandom(this.getRandom());
+        boolean aberrant = world.getBiome(this.blockPosition()).is(ModBiomeTags.SPAWNS_ABERRANT_MOSSBLOOMS);
+        MossbloomVariant variant = MossbloomVariant.getRandom(this.getRandom(), aberrant);
         this.setVariant(variant);
-        this.setHasHorns(variant == MossbloomVariant.HORNED && !this.isBaby());
+        this.setHasHorns(variant.isHorned() && !this.isBaby());
 
         return initializedData;
     }
@@ -155,7 +157,7 @@ public class MossbloomEntity extends ParentTameableEntity implements PlayerRidea
         this.setHornDropTimer(nbt.getIntOr("HornDropTimer", 0));
         this.setIsShaking(false);
         this.entityData.set(IS_SADDLED, nbt.getBooleanOr("IsSaddled", false));
-        if (this.getVariant() == MossbloomVariant.FLOWERING) this.setHasHorns(false);
+        if (!this.getVariant().isHorned()) this.setHasHorns(false);
     }
 
     public void addAdditionalSaveData(ValueOutput nbt) {
@@ -204,7 +206,7 @@ public class MossbloomEntity extends ParentTameableEntity implements PlayerRidea
             child.setBaby(true);
 
             boolean isVariantHorned = random.nextBoolean();
-            child.setVariant(isVariantHorned ? MossbloomVariant.HORNED : MossbloomVariant.FLOWERING);
+            child.setVariant(MossbloomVariant.of(isVariantHorned, this.inheritsAberrant((MossbloomEntity) other)));
 
             child.setHasHorns(isVariantHorned);
             if (isVariantHorned) child.setHornDropTimer(-SHOULD_DROP_HORNS_VALUE);
@@ -225,7 +227,7 @@ public class MossbloomEntity extends ParentTameableEntity implements PlayerRidea
             return false;
         } else if (other.getClass() != this.getClass()) {
             return false;
-        } else if (((MossbloomEntity) other).getVariant().getId().equals(this.getVariant().getId())) {
+        } else if (((MossbloomEntity) other).getVariant().isHorned() == this.getVariant().isHorned()) {
             return false;
         } else {
             return this.isInLove() && other.isInLove();
@@ -239,8 +241,7 @@ public class MossbloomEntity extends ParentTameableEntity implements PlayerRidea
 
     public boolean checkSpawnRules(LevelAccessor world, EntitySpawnReason spawnReason) {
         BlockPos pos = this.blockPosition();
-        BlockState blockState = world.getBlockState(pos.below());
-        return (blockState.is(Blocks.GRASS_BLOCK) || blockState.is(Blocks.STONE) || blockState.is(Blocks.MOSS_BLOCK) || blockState.is(Blocks.CLAY));
+        return world.getBlockState(pos.below()).is(ModBlockTags.MOSSBLOOMS_SPAWN_ON);
     }
 
     @Nullable
@@ -248,11 +249,19 @@ public class MossbloomEntity extends ParentTameableEntity implements PlayerRidea
     public AgeableMob getBreedOffspring(ServerLevel world, AgeableMob entity) {
         MossbloomEntity child = ModEntityTypes.MOSSBLOOM.get().create(world, EntitySpawnReason.BREEDING);
         if (child != null) {
-            MossbloomVariant variant = MossbloomVariant.getRandom(child.getRandom());
+            boolean aberrant = entity instanceof MossbloomEntity other ? this.inheritsAberrant(other) : this.getVariant().isAberrant();
+            MossbloomVariant variant = MossbloomVariant.getRandom(child.getRandom(), aberrant);
             child.setVariant(variant);
-            child.setHasHorns(variant == MossbloomVariant.HORNED && !child.isBaby());
+            child.setHasHorns(variant.isHorned() && !child.isBaby());
         }
         return child;
+    }
+
+    // A mixed pair passes on either parent's line at random.
+    private boolean inheritsAberrant(MossbloomEntity other) {
+        boolean thisAberrant = this.getVariant().isAberrant();
+        if (thisAberrant == other.getVariant().isAberrant()) return thisAberrant;
+        return this.getRandom().nextBoolean();
     }
 
     @Override
@@ -302,7 +311,7 @@ public class MossbloomEntity extends ParentTameableEntity implements PlayerRidea
     }
 
     public void setIsShaking(boolean isShaking) {
-        this.animationController.requestState(isShaking && this.getVariant() == MossbloomVariant.HORNED
+        this.animationController.requestState(isShaking && this.getVariant().isHorned()
                 ? MossbloomAnimationState.SHAKING : MossbloomAnimationState.IDLING);
     }
 
@@ -468,19 +477,19 @@ public class MossbloomEntity extends ParentTameableEntity implements PlayerRidea
         super.tick();
         Level world = this.level();
 
-        if (world instanceof ServerLevel serverWorld && this.getVariant() == MossbloomVariant.FLOWERING && this.getRandom().nextInt(4800) == 0) {
+        if (world instanceof ServerLevel serverWorld && !this.getVariant().isHorned() && this.getRandom().nextInt(4800) == 0) {
             this.tickFertilize(serverWorld);
         }
 
         this.animationController.tick();
         if (world.isClientSide()) this.tickIdleGestures();
 
-        if (!world.isClientSide() && this.getVariant() == MossbloomVariant.HORNED && !this.isBaby()) {
+        if (!world.isClientSide() && this.getVariant().isHorned() && !this.isBaby()) {
             if (!this.getHasHorns() && this.getHornDropTimer() >= (SHOULD_DROP_HORNS_VALUE / 3)) this.setHasHorns(true);
             this.setHornDropTimer(this.getHornDropTimer() + 1);
         }
 
-        if (!world.isClientSide() && this.getVariant() == MossbloomVariant.HORNED && this.isBaby()) {
+        if (!world.isClientSide() && this.getVariant().isHorned() && this.isBaby()) {
             this.setHasHorns(false);
         }
 
@@ -597,7 +606,7 @@ public class MossbloomEntity extends ParentTameableEntity implements PlayerRidea
     protected void ageBoundaryReached() {
         super.ageBoundaryReached();
 
-        if (!this.isBaby() && this.getVariant() == MossbloomVariant.HORNED) {
+        if (!this.isBaby() && this.getVariant().isHorned()) {
             this.setHasHorns(true);
         }
     }

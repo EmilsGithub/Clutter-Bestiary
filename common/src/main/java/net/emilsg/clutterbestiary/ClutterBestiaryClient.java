@@ -86,18 +86,13 @@ public final class ClutterBestiaryClient {
         EntityModelLayerRegistry.register(ModModelLayers.BABY_EMPEROR_PENGUIN, BabyEmperorPenguinModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.ECHOFIN, EchofinModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.SEAHORSE, SeahorseModel::getTexturedModelData);
-        EntityModelLayerRegistry.register(ModModelLayers.BABY_SEAHORSE, BabySeahorseModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.POTION_WASP, PotionWaspModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.POTION_SAC, PotionSacModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.DRAGONFLY, DragonflyModel::getTexturedModelData);
-        EntityModelLayerRegistry.register(ModModelLayers.BABY_DRAGONFLY, BabyDragonflyModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.BOOPLET, BoopletModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.KOI_BASE, KoiModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.KOI_PRIMARY_COLOR, KoiModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.KOI_SECONDARY_COLOR, KoiModel::getTexturedModelData);
-        EntityModelLayerRegistry.register(ModModelLayers.BABY_KOI_BASE, BabyKoiModel::getTexturedModelData);
-        EntityModelLayerRegistry.register(ModModelLayers.BABY_KOI_PRIMARY_COLOR, BabyKoiModel::getTexturedModelData);
-        EntityModelLayerRegistry.register(ModModelLayers.BABY_KOI_SECONDARY_COLOR, BabyKoiModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.KOI_EGGS, KoiEggsModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.RIVER_TURTLE, RiverTurtleModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.BABY_RIVER_TURTLE, BabyRiverTurtleModel::getTexturedModelData);
@@ -111,7 +106,6 @@ public final class ClutterBestiaryClient {
         EntityModelLayerRegistry.register(ModModelLayers.BABY_CROCODILE, BabyCrocodileModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.CHORUS_BEETLE, ChorusBeetleModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.WOODPECKER, WoodpeckerModel::getTexturedModelData);
-        EntityModelLayerRegistry.register(ModModelLayers.BABY_WOODPECKER, BabyWoodpeckerModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.ARROWFISH, ArrowfishModel::getTexturedModelData);
     }
 

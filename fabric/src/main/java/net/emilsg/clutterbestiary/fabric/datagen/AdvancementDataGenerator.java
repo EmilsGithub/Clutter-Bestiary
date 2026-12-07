@@ -98,10 +98,6 @@ public class AdvancementDataGenerator extends FabricAdvancementProvider {
                 .addCriterion("breed_stoats", BredAnimalsTrigger.TriggerInstance.bredAnimals(EntityPredicate.Builder.entity().of(entityTypes, ModEntityTypes.STOAT.get())))
                 .build(Identifier.parse(ClutterBestiary.MOD_ID + ":bestiary/stoat_of_affairs")));
 
-        save(consumer, createTask(root, ModItems.WOODPECKER_SPAWN_EGG.get(), "knock_on_wood")
-                .addCriterion("breed_woodpeckers", BredAnimalsTrigger.TriggerInstance.bredAnimals(EntityPredicate.Builder.entity().of(entityTypes, ModEntityTypes.WOODPECKER.get())))
-                .build(Identifier.parse(ClutterBestiary.MOD_ID + ":bestiary/knock_on_wood")));
-
         save(consumer, createTask(root, ModItems.ARROWFISH.get(), "fish_slap")
                 .addCriterion("hit_with_arrowfish", CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
                 .build(Identifier.parse(ClutterBestiary.MOD_ID + ":bestiary/fish_slap")));

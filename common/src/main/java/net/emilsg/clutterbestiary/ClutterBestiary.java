@@ -17,8 +17,8 @@ import net.emilsg.clutterbestiary.util.ModUtil;
 
 public final class ClutterBestiary {
     public static final String MOD_ID = "clutterbestiary";
-    public static final boolean IS_TRINKETS_LOADED = Platform.isModLoaded("trinkets");
-    public static final boolean IS_ELYTRA_TRINKET_LOADED = Platform.isModLoaded("elytra_trinket");
+    // Trinkets Updated also provides "trinkets" on Fabric, but not on NeoForge.
+    public static final boolean IS_TRINKETS_LOADED = Platform.isModLoaded("trinkets") || Platform.isModLoaded("trinkets_updated");
     public static final boolean IS_CURIOS_LOADED = Platform.isModLoaded("curios");
 
     public static void init() {

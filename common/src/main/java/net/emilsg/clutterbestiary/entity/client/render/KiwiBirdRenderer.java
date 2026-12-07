@@ -19,6 +19,7 @@ public class KiwiBirdRenderer extends BestiaryMobRenderer<KiwiBirdEntity, Bestia
     public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "textures/entity/kiwi_bird/kiwi_bird.png");
     public static final Identifier BABY_TEXTURE = Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "textures/entity/kiwi_bird/baby_kiwi_bird.png");
     public static final Identifier EASTER_EGG_TEXTURE = Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "textures/entity/kiwi_bird/kiwi_bird_talon.png");
+    public static final Identifier BABY_EASTER_EGG_TEXTURE = Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "textures/entity/kiwi_bird/baby_kiwi_bird_talon.png");
 
 
     private final KiwiBirdModel<KiwiBirdEntity> adultModel;
@@ -34,7 +35,7 @@ public class KiwiBirdRenderer extends BestiaryMobRenderer<KiwiBirdEntity, Bestia
     @Override
     public Identifier getTextureLocation(KiwiBirdEntity kiwiBirdEntity) {
         if (kiwiBirdEntity.getDisplayName() != null && kiwiBirdEntity.getDisplayName().contains(Component.nullToEmpty("Talon")))
-            return EASTER_EGG_TEXTURE;
+            return kiwiBirdEntity.isBaby() ? BABY_EASTER_EGG_TEXTURE : EASTER_EGG_TEXTURE;
         return kiwiBirdEntity.isBaby() ? BABY_TEXTURE : TEXTURE;
     }
 

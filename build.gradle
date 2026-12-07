@@ -38,13 +38,17 @@ subprojects {
         archiveVersion = "$rootProject.mod_version-$project.name-$rootProject.minecraft_version"
     }
 
-    // If `release.dir` is set in local.properties, also copy the release jar there.
+    // If `release.dir` is set in local.properties, also copy the release jar to `<release.dir>/<minecraft version>-<mod version>`.
     def localReleaseDir = rootProject.ext.localReleaseDir
     if (localReleaseDir) {
         plugins.withId('com.gradleup.shadow') {
+            def releaseRoot = file(localReleaseDir)
             def copyReleaseJar = tasks.register('copyReleaseJar', Copy) {
+                group = 'build'
                 from tasks.named('shadowJar').flatMap { it.archiveFile }
-                into localReleaseDir
+                into new File(releaseRoot, "$rootProject.minecraft_version-$rootProject.mod_version")
+                // The folder is on Google Drive, which isn't always mounted.
+                onlyIf('release.dir exists') { releaseRoot.exists() }
             }
             tasks.named('shadowJar').configure { finalizedBy copyReleaseJar }
         }
@@ -57,6 +61,10 @@ subprojects {
         // See https://docs.gradle.org/current/userguide/declaring_repositories.html
         // for more information about repositories.
         maven { url = 'https://maven.neoforged.net/releases' }
+        exclusiveContent {
+            forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+            filter { includeGroup 'maven.modrinth' }
+        }
     }
 
     dependencies {
@@ -68,13 +76,13 @@ subprojects {
         // If you remove this line, sources will not be generated.
         withSourcesJar()
 
-        sourceCompatibility = JavaVersion.VERSION_25
-        targetCompatibility = JavaVersion.VERSION_25
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(25)
+        }
     }
 
     tasks.withType(JavaCompile).configureEach {
         it.options.encoding = 'UTF-8'
-        it.options.release = 25
     }
 
     // Configure Maven publishing.

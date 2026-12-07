@@ -40,6 +40,8 @@ public class BiomeTagDataGenerator extends FabricTagsProvider<Biome> {
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(regionsUnexploredNamespace, "flower_fields")))
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(regionsUnexploredNamespace, "poppy_fields")))
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(regionsUnexploredNamespace, "rocky_meadow")))
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "lupine_fields")))
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "willow_marsh")))
         ;
 
         builder(ModBiomeTags.SPAWNS_EMBER_TORTOISES).add(
@@ -94,6 +96,7 @@ public class BiomeTagDataGenerator extends FabricTagsProvider<Biome> {
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(terralithNamespace, "savanna_slopes")))
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(terralithNamespace, "lush_desert")))
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(regionsUnexploredNamespace, "steppe")))
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "socotran_highlands")))
         ;
 
         builder(ModBiomeTags.SPAWNS_BEAVERS)
@@ -101,6 +104,9 @@ public class BiomeTagDataGenerator extends FabricTagsProvider<Biome> {
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(terralithNamespace, "warm_river")))
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(biomesOPlentyNamespace, "bayou")))
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(biomesOPlentyNamespace, "wetland")))
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "silverpine_forest")))
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "giant_redwood_forest")))
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "willow_marsh")))
         ;
 
         builder(ModBiomeTags.SPAWNS_EMPEROR_PENGUINS).add(
@@ -145,6 +151,7 @@ public class BiomeTagDataGenerator extends FabricTagsProvider<Biome> {
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(regionsUnexploredNamespace, "rainforest")))
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(regionsUnexploredNamespace, "sparse_rainforest")))
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(regionsUnexploredNamespace, "tropics")))
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "socotran_highlands")))
         ;
 
         builder(ModBiomeTags.SPAWNS_COATIS)
@@ -169,11 +176,19 @@ public class BiomeTagDataGenerator extends FabricTagsProvider<Biome> {
                         Biomes.SWAMP,
                         Biomes.MANGROVE_SWAMP
                 )
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "willow_marsh")))
         ;
 
-        builder(ModBiomeTags.SPAWNS_MOSSBLOOMS).add(
-                Biomes.LUSH_CAVES
-        );
+        builder(ModBiomeTags.SPAWNS_MOSSBLOOMS)
+                .add(
+                        Biomes.LUSH_CAVES
+                )
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "aberrant_caves")))
+        ;
+
+        builder(ModBiomeTags.SPAWNS_ABERRANT_MOSSBLOOMS)
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "aberrant_caves")))
+        ;
 
         builder(ModBiomeTags.SPAWNS_CRIMSON_NEWTS).add(
                 Biomes.CRIMSON_FOREST
@@ -188,6 +203,7 @@ public class BiomeTagDataGenerator extends FabricTagsProvider<Biome> {
                         Biomes.MANGROVE_SWAMP
                 )
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(biomesOPlentyNamespace, "hot_springs")))
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "willow_marsh")))
         ;
 
         builder(ModBiomeTags.SPAWNS_RIVER_TURTLES)
@@ -198,6 +214,7 @@ public class BiomeTagDataGenerator extends FabricTagsProvider<Biome> {
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(terralithNamespace, "warm_river")))
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(biomesOPlentyNamespace, "bayou")))
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(biomesOPlentyNamespace, "wetland")))
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "willow_marsh")))
         ;
 
         builder(ModBiomeTags.SPAWNS_BOOPLETS)
@@ -210,18 +227,25 @@ public class BiomeTagDataGenerator extends FabricTagsProvider<Biome> {
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(regionsUnexploredNamespace, "frozen_tundra")))
         ;
 
-        builder(ModBiomeTags.SPAWNS_STOATS).add(
-                Biomes.TAIGA,
-                Biomes.SNOWY_TAIGA,
-                Biomes.OLD_GROWTH_PINE_TAIGA,
-                Biomes.OLD_GROWTH_SPRUCE_TAIGA,
-                Biomes.GROVE
-        );
+        builder(ModBiomeTags.SPAWNS_STOATS)
+                .add(
+                        Biomes.TAIGA,
+                        Biomes.SNOWY_TAIGA,
+                        Biomes.OLD_GROWTH_PINE_TAIGA,
+                        Biomes.OLD_GROWTH_SPRUCE_TAIGA,
+                        Biomes.GROVE
+                )
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "silverpine_forest")))
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "giant_redwood_forest")))
+        ;
 
-        builder(ModBiomeTags.SPAWNS_CROCODILES).add(
-                Biomes.SWAMP,
-                Biomes.MANGROVE_SWAMP
-        );
+        builder(ModBiomeTags.SPAWNS_CROCODILES)
+                .add(
+                        Biomes.SWAMP,
+                        Biomes.MANGROVE_SWAMP
+                )
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "willow_marsh")))
+        ;
 
         builder(ModBiomeTags.SPAWNS_CHORUS_BEETLES).add(
                 Biomes.END_HIGHLANDS
@@ -233,11 +257,15 @@ public class BiomeTagDataGenerator extends FabricTagsProvider<Biome> {
                         Biomes.OLD_GROWTH_BIRCH_FOREST
                 )
                 .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "giant_redwood_forest")))
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "silverpine_forest")))
         ;
 
-        builder(ModBiomeTags.SPAWNS_ARROWFISH).add(
-                Biomes.SWAMP,
-                Biomes.MANGROVE_SWAMP
-        );
+        builder(ModBiomeTags.SPAWNS_ARROWFISH)
+                .add(
+                        Biomes.SWAMP,
+                        Biomes.MANGROVE_SWAMP
+                )
+                .addOptional(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "willow_marsh")))
+        ;
     }
 }

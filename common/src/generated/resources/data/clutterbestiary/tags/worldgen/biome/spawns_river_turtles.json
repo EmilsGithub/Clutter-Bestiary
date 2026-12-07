@@ -13,6 +13,10 @@
     {
       "id": "biomesoplenty:wetland",
       "required": false
+    },
+    {
+      "id": "clutterbiomes:willow_marsh",
+      "required": false
     }
   ]
 }

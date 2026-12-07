@@ -20,17 +20,17 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -39,16 +39,14 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public class WoodpeckerEntity extends ParentAnimalEntity implements HandledEntityAnimations<WoodpeckerEntity, WoodpeckerAnimationState> {
     private static final int LARVA_SPAWN_CHANCE = 3;
-    private static final Ingredient BREEDING_INGREDIENT = Ingredient.of(Items.WHEAT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS, Items.BEETROOT_SEEDS, Items.TORCHFLOWER_SEEDS);
     private static final double HOVER_SPEED_SQUARED = 0.0025;
     private static final EntityDataAccessor<Boolean> FLYING = SynchedEntityData.defineId(WoodpeckerEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(WoodpeckerEntity.class, EntityDataSerializers.INT);
@@ -88,13 +86,11 @@ public class WoodpeckerEntity extends ParentAnimalEntity implements HandledEntit
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new PanicGoal(this, 1.25));
-        this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
-        this.goalSelector.addGoal(3, new FollowParentGoal(this, 1.1));
-        this.goalSelector.addGoal(4, new WoodpeckerPeckLogGoal(this, 1.0));
-        this.goalSelector.addGoal(5, new WoodpeckerPerchOnLeavesGoal(this, 1.0));
-        this.goalSelector.addGoal(6, new WoodpeckerFlyAroundGoal(this, 1.0));
-        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0f));
-        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(2, new WoodpeckerPeckLogGoal(this, 1.0));
+        this.goalSelector.addGoal(3, new WoodpeckerPerchOnLeavesGoal(this, 1.0));
+        this.goalSelector.addGoal(4, new WoodpeckerFlyAroundGoal(this, 1.0));
+        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0f));
+        this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
     }
 
     public static AttributeSupplier.Builder setAttributes() {
@@ -109,10 +105,16 @@ public class WoodpeckerEntity extends ParentAnimalEntity implements HandledEntit
         return world.getBlockState(pos.below()).is(ModBlockTags.WOODPECKERS_SPAWN_ON);
     }
 
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason spawnReason, @Nullable SpawnGroupData entityData) {
+        // Woodpeckers can't be bred, so never spawn them as babies either.
+        return super.finalizeSpawn(world, difficulty, spawnReason, new AgeableMob.AgeableMobGroupData(false));
+    }
+
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel world, AgeableMob entity) {
-        return ModEntityTypes.WOODPECKER.get().create(world, EntitySpawnReason.BREEDING);
+        return null;
     }
 
     @Override
@@ -142,7 +144,7 @@ public class WoodpeckerEntity extends ParentAnimalEntity implements HandledEntit
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return BREEDING_INGREDIENT.test(stack);
+        return false;
     }
 
     public boolean isFlying() {

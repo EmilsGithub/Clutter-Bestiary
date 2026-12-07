@@ -22,6 +22,10 @@
     {
       "id": "regions_unexplored:steppe",
       "required": false
+    },
+    {
+      "id": "clutterbiomes:socotran_highlands",
+      "required": false
     }
   ]
 }

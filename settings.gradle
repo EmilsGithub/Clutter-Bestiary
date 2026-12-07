@@ -7,8 +7,9 @@ pluginManagement {
     }
 }
 
-if (JavaVersion.current() < JavaVersion.VERSION_25) {
-    throw new IllegalStateException("Minecraft 26.3 requires Gradle to run on Java 25+ (currently ${JavaVersion.current()})")
+plugins {
+    // Downloads the Java 25 toolchain if no local JDK matches.
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
 rootProject.name = 'clutterbestiary'

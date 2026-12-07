@@ -5,6 +5,10 @@
     {
       "id": "clutterbiomes:giant_redwood_forest",
       "required": false
+    },
+    {
+      "id": "clutterbiomes:silverpine_forest",
+      "required": false
     }
   ]
 }

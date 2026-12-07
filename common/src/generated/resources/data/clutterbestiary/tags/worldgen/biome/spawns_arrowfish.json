@@ -1,6 +1,10 @@
 {
   "values": [
     "minecraft:swamp",
-    "minecraft:mangrove_swamp"
+    "minecraft:mangrove_swamp",
+    {
+      "id": "clutterbiomes:willow_marsh",
+      "required": false
+    }
   ]
 }

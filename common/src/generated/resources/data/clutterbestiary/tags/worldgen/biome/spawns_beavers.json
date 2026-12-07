@@ -12,6 +12,18 @@
     {
       "id": "biomesoplenty:wetland",
       "required": false
+    },
+    {
+      "id": "clutterbiomes:silverpine_forest",
+      "required": false
+    },
+    {
+      "id": "clutterbiomes:giant_redwood_forest",
+      "required": false
+    },
+    {
+      "id": "clutterbiomes:willow_marsh",
+      "required": false
     }
   ]
 }

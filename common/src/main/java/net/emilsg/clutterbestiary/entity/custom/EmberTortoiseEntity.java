@@ -153,7 +153,7 @@ public class EmberTortoiseEntity extends ParentAnimalEntity {
     }
 
     public boolean canShield() {
-        return this.getShieldingCooldown() <= 0;
+        return !this.isBaby() && this.getShieldingCooldown() <= 0;
     }
 
     public boolean checkSpawnObstruction(LevelReader world) {
@@ -173,6 +173,12 @@ public class EmberTortoiseEntity extends ParentAnimalEntity {
 
     @Override
     public boolean hurtServer(ServerLevel serverLevel, DamageSource source, float amount) {
+        if (this.isBaby()) {
+            boolean hurt = super.hurtServer(serverLevel, source, amount);
+            if (hurt && source.getEntity() instanceof LivingEntity attacker) this.alertAdults(serverLevel, attacker);
+            return hurt;
+        }
+
         if (this.isShielding()) {
             if (source.getEntity() instanceof LivingEntity livingEntity) {
                 if (livingEntity.getMainHandItem().is(ItemTags.PICKAXES)) {
@@ -188,6 +194,16 @@ public class EmberTortoiseEntity extends ParentAnimalEntity {
             return super.hurtServer(serverLevel, source, amount / 16);
         }
         return super.hurtServer(serverLevel, source, amount);
+    }
+
+    private void alertAdults(ServerLevel serverLevel, LivingEntity attacker) {
+        if (attacker instanceof EmberTortoiseEntity || !attacker.canBeSeenAsEnemy()) return;
+
+        double range = this.getAttributeValue(Attributes.FOLLOW_RANGE);
+        AABB area = AABB.unitCubeFromLowerCorner(this.position()).inflate(range, 10.0, range);
+        for (EmberTortoiseEntity adult : serverLevel.getEntitiesOfClass(EmberTortoiseEntity.class, area, e -> !e.isBaby() && e.getTarget() == null && e.canAttack(attacker))) {
+            adult.setTarget(attacker);
+        }
     }
 
     public int getShieldingCooldown() {
@@ -213,7 +229,7 @@ public class EmberTortoiseEntity extends ParentAnimalEntity {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stackInHand = player.getItemInHand(hand);
-        if (stackInHand.is(this.getShieldingRechargeItem())) {
+        if (stackInHand.is(this.getShieldingRechargeItem()) && !this.isBaby()) {
             if (this.canShield()) {
                 this.startShielding();
                 player.playSound(SoundEvents.FIRECHARGE_USE, 0.5F + random.nextFloat(), 0.75F);
@@ -239,6 +255,11 @@ public class EmberTortoiseEntity extends ParentAnimalEntity {
     @Override
     public boolean isFood(ItemStack stack) {
         return BREEDING_INGREDIENT.test(stack);
+    }
+
+    @Override
+    public boolean canAttack(LivingEntity target) {
+        return !this.isBaby() && super.canAttack(target);
     }
 
     @Override
@@ -314,6 +335,10 @@ public class EmberTortoiseEntity extends ParentAnimalEntity {
                         entityPos.x, entityPos.y + 1, entityPos.z,
                         velocityX, velocityY, velocityZ);
             }
+        }
+
+        if (!world.isClientSide() && this.getShieldingCooldown() > 0) {
+            this.setShieldingCooldown(this.getShieldingCooldown() - 1);
         }
 
         if (this.isShielding() && !world.isClientSide() && !this.isDeadOrDying()) {

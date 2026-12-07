@@ -5,25 +5,27 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.concurrent.ThreadLocalRandom;
-
 public enum MossbloomVariant {
-    HORNED("horned", true),
-    FLOWERING("flowering", false);
+    HORNED("horned", true, false, true),
+    FLOWERING("flowering", false, false, false),
+    ABERRANT_HORNED("aberrant_horned", true, true, true),
+    ABERRANT_FLOWERING("aberrant_flowering", false, true, false);
 
     private static final MossbloomVariant[] VARIANTS = values();
 
     private final String name;
-    private final boolean shouldGlow;
+    private final boolean horned;
+    private final boolean aberrant;
     private final String id;
     private final Identifier textureLocation;
     private final Identifier babyTextureLocation;
     @Nullable
     private final Identifier emissiveTextureLocation;
 
-    MossbloomVariant(String name, boolean shouldGlow) {
+    MossbloomVariant(String name, boolean horned, boolean aberrant, boolean shouldGlow) {
         this.name = name;
-        this.shouldGlow = shouldGlow;
+        this.horned = horned;
+        this.aberrant = aberrant;
         this.id = ClutterBestiary.MOD_ID + ":" + name;
         this.textureLocation = Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "textures/entity/mossbloom/" + name + "_mossbloom.png");
         this.babyTextureLocation = Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "textures/entity/mossbloom/baby_" + name + "_mossbloom.png");
@@ -39,12 +41,21 @@ public enum MossbloomVariant {
         return HORNED;
     }
 
-    public static MossbloomVariant getRandom(RandomSource random) {
-        return VARIANTS[random.nextInt(VARIANTS.length)];
+    public static MossbloomVariant of(boolean horned, boolean aberrant) {
+        if (aberrant) return horned ? ABERRANT_HORNED : ABERRANT_FLOWERING;
+        return horned ? HORNED : FLOWERING;
     }
 
-    public static MossbloomVariant getRandom() {
-        return VARIANTS[ThreadLocalRandom.current().nextInt(VARIANTS.length)];
+    public static MossbloomVariant getRandom(RandomSource random, boolean aberrant) {
+        return of(random.nextBoolean(), aberrant);
+    }
+
+    public boolean isHorned() {
+        return this.horned;
+    }
+
+    public boolean isAberrant() {
+        return this.aberrant;
     }
 
     @Nullable

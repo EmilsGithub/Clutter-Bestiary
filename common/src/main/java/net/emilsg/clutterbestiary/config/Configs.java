@@ -30,7 +30,7 @@ public class Configs {
     // Non-spawn configs remain as before.
     public static final String doTrinketsElytraFlight = ModConfigManager.register(
             "do_trinkets_elytra_flight", true,
-            "Will the Elytra and its variants work while worn in the cape slot provided by Trinkets?"
+            "Will the Elytra and its variants work while worn in the cape slot provided by Trinkets Updated?"
     ).getKey();
 
     public static final String doCuriosElytraFlight = ModConfigManager.register(

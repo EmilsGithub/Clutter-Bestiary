@@ -8,16 +8,8 @@ bin/
 # IntelliJ
 .idea/
 *.iml
-.mcp.json
 # Visual Studio Code
 .vscode/
-# AI assistants
-.aiassistant/
-.agents/
-.codex/
-AGENTS.md
-CLAUDE.md
-GEMINI.md
 # Tests
 **/src/test/
 **/src/testFixtures/

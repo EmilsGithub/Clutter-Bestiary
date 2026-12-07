@@ -13,11 +13,23 @@
             {
               "type": "minecraft:set_count",
               "condition": {
-                "type": "minecraft:entity_properties",
-                "entity": "this",
-                "predicate": {
-                  "minecraft:nbt": "{Variant:\"clutterbestiary:flowering\"}"
-                }
+                "type": "minecraft:any_of",
+                "terms": [
+                  {
+                    "type": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                      "minecraft:nbt": "{Variant:\"clutterbestiary:flowering\"}"
+                    }
+                  },
+                  {
+                    "type": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                      "minecraft:nbt": "{Variant:\"clutterbestiary:aberrant_flowering\"}"
+                    }
+                  }
+                ]
               },
               "count": {
                 "type": "minecraft:uniform",
@@ -58,11 +70,23 @@
                 }
               },
               {
-                "type": "minecraft:entity_properties",
-                "entity": "this",
-                "predicate": {
-                  "minecraft:nbt": "{Variant:\"clutterbestiary:horned\"}"
-                }
+                "type": "minecraft:any_of",
+                "terms": [
+                  {
+                    "type": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                      "minecraft:nbt": "{Variant:\"clutterbestiary:horned\"}"
+                    }
+                  },
+                  {
+                    "type": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                      "minecraft:nbt": "{Variant:\"clutterbestiary:aberrant_horned\"}"
+                    }
+                  }
+                ]
               }
             ]
           },

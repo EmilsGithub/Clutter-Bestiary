@@ -4,6 +4,10 @@
     {
       "id": "biomesoplenty:hot_springs",
       "required": false
+    },
+    {
+      "id": "clutterbiomes:willow_marsh",
+      "required": false
     }
   ]
 }

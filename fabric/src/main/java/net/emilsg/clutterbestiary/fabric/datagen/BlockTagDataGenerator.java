@@ -4,6 +4,9 @@ import net.emilsg.clutterbestiary.util.ModBlockTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Blocks;
 import java.util.concurrent.CompletableFuture;
 
@@ -15,6 +18,8 @@ public class BlockTagDataGenerator extends FabricTagsProvider.BlockTagsProvider 
 
     @Override
     protected void addTags(HolderLookup.Provider arg) {
+        String clutterBiomesNamespace = "clutterbiomes";
+
         builder(ModBlockTags.KIWI_EGG_HATCH_BOOST)
                 .add(Blocks.HAY_BLOCK.builtInRegistryHolder().key())
         ;
@@ -32,6 +37,7 @@ public class BlockTagDataGenerator extends FabricTagsProvider.BlockTagsProvider 
                 .add(Blocks.GRASS_BLOCK.builtInRegistryHolder().key())
                 .add(Blocks.SAND.builtInRegistryHolder().key())
                 .add(Blocks.WATER.builtInRegistryHolder().key())
+                .addOptional(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "overgrown_packed_mud")))
         ;
 
         builder(ModBlockTags.COATIS_SPAWN_ON)
@@ -124,6 +130,7 @@ public class BlockTagDataGenerator extends FabricTagsProvider.BlockTagsProvider 
                 .add(Blocks.CLAY.builtInRegistryHolder().key())
                 .add(Blocks.STONE.builtInRegistryHolder().key())
                 .add(Blocks.DEEPSLATE.builtInRegistryHolder().key())
+                .addOptional(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "stone_rimemoss")))
         ;
 
         builder(ModBlockTags.POTION_WASPS_SPAWN_ON)
@@ -144,6 +151,7 @@ public class BlockTagDataGenerator extends FabricTagsProvider.BlockTagsProvider 
                 .add(Blocks.GRASS_BLOCK.builtInRegistryHolder().key())
                 .add(Blocks.PODZOL.builtInRegistryHolder().key())
                 .add(Blocks.SNOW_BLOCK.builtInRegistryHolder().key())
+                .addOptional(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "overgrown_packed_mud")))
         ;
 
         builder(ModBlockTags.CROCODILES_SPAWN_ON)
@@ -160,7 +168,9 @@ public class BlockTagDataGenerator extends FabricTagsProvider.BlockTagsProvider 
 
         builder(ModBlockTags.WOODPECKERS_SPAWN_ON)
                 .add(Blocks.GRASS_BLOCK.builtInRegistryHolder().key())
-                .add(Blocks.PODZOL.builtInRegistryHolder().key());
+                .add(Blocks.PODZOL.builtInRegistryHolder().key())
+                .addOptional(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(clutterBiomesNamespace, "overgrown_packed_mud")))
+        ;
 
         builder(ModBlockTags.ARROWFISH_SPAWN_ON)
                 .add(Blocks.WATER.builtInRegistryHolder().key())

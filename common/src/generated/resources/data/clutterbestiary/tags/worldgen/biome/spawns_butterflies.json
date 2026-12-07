@@ -34,6 +34,14 @@
     {
       "id": "regions_unexplored:rocky_meadow",
       "required": false
+    },
+    {
+      "id": "clutterbiomes:lupine_fields",
+      "required": false
+    },
+    {
+      "id": "clutterbiomes:willow_marsh",
+      "required": false
     }
   ]
 }

@@ -1,6 +1,7 @@
 package net.emilsg.clutterbestiary.neoforge.mixin;
 
 import net.emilsg.clutterbestiary.ClutterBestiary;
+import net.emilsg.clutterbestiary.compat.trinkets.TrinketsGliderUse;
 import net.emilsg.clutterbestiary.neoforge.compat.curios.CuriosElytraUse;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -37,6 +38,17 @@ public abstract class LivingEntityMixin extends Entity {
         LivingEntity livingEntity = (LivingEntity) (Object) this;
         if (!livingEntity.onGround() && !livingEntity.isPassenger() && !livingEntity.hasEffect(MobEffects.LEVITATION) && CuriosElytraUse.canGlide(livingEntity)) {
             callbackInfo.setReturnValue(true);
+        }
+    }
+
+    // Trinkets Updated grants trinket-slot flight inside canGlide(boolean), which the client also calls directly.
+    @Inject(method = "canGlide(Z)Z", at = @At("RETURN"), cancellable = true)
+    private void clutterbestiary$blockTrinketsElytra(boolean useAttribute, CallbackInfoReturnable<Boolean> callbackInfo) {
+        if (!callbackInfo.getReturnValueZ() || !ClutterBestiary.IS_TRINKETS_LOADED) return;
+
+        LivingEntity livingEntity = (LivingEntity) (Object) this;
+        if (TrinketsGliderUse.isFlightBlocked(livingEntity) && !(ClutterBestiary.IS_CURIOS_LOADED && CuriosElytraUse.canGlide(livingEntity))) {
+            callbackInfo.setReturnValue(false);
         }
     }
 

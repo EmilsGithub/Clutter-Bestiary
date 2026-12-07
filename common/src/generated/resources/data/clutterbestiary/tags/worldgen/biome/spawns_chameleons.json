@@ -42,6 +42,10 @@
     {
       "id": "regions_unexplored:tropics",
       "required": false
+    },
+    {
+      "id": "clutterbiomes:socotran_highlands",
+      "required": false
     }
   ]
 }

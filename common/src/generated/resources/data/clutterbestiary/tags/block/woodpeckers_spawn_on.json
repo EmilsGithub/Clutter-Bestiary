@@ -1,6 +1,10 @@
 {
   "values": [
     "minecraft:grass_block",
-    "minecraft:podzol"
+    "minecraft:podzol",
+    {
+      "id": "clutterbiomes:overgrown_packed_mud",
+      "required": false
+    }
   ]
 }
