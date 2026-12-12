@@ -6,8 +6,6 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.emilsg.clutterbestiary.animation_handling.AnimationPlayback;
 import net.emilsg.clutterbestiary.entity.custom.goal.ButterflyDupeSporeBlossomGoal;
 import net.emilsg.clutterbestiary.entity.custom.goal.ButterflyEscapeFluidGoal;
-import net.emilsg.clutterbestiary.entity.custom.goal.ButterflyMateGoal;
-import net.emilsg.clutterbestiary.entity.custom.goal.ButterflyPlaceCocoonGoal;
 import net.emilsg.clutterbestiary.entity.custom.goal.ButterflyWanderNetherGoal;
 import net.emilsg.clutterbestiary.entity.custom.goal.ButterflyWanderOverworldGoal;
 import net.emilsg.clutterbestiary.entity.custom.parent.ParentAnimalEntity;
@@ -45,6 +43,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
@@ -71,7 +70,6 @@ import java.time.LocalDate;
 public class ButterflyEntity extends ParentAnimalEntity {
     private static final int SPORE_BLOSSOM_DUPE_COOLDOWN_TICKS = 20 * 60 * 10;
     private static final Ingredient BREEDING_INGREDIENT = Ingredient.of(Items.SUGAR);
-    private static final EntityDataAccessor<Boolean> HAS_COCOON = SynchedEntityData.defineId(ButterflyEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<String> VARIANT = SynchedEntityData.defineId(ButterflyEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> FLYING_TYPE_VARIANT = SynchedEntityData.defineId(ButterflyEntity.class, EntityDataSerializers.INT);
 
@@ -98,9 +96,7 @@ public class ButterflyEntity extends ParentAnimalEntity {
 
         if (spawnReason.equals(EntitySpawnReason.SPAWN_ITEM_USE)) {
             variant = Util.getRandom(ButterflyVariant.values(), this.random);
-        }
-
-        if (registryEntry.is(BiomeTags.IS_OVERWORLD)) {
+        } else if (registryEntry.is(BiomeTags.IS_OVERWORLD)) {
             variant = ButterflyVariant.getRandom(true);
         } else if (registryEntry.is(BiomeTags.IS_NETHER)) {
             if (registryEntry.is(Biomes.WARPED_FOREST)) {
@@ -128,7 +124,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(HAS_COCOON, false);
         builder.define(VARIANT, ButterflyVariant.WHITE.getId());
         builder.define(FLYING_TYPE_VARIANT, 0);
     }
@@ -136,8 +131,7 @@ public class ButterflyEntity extends ParentAnimalEntity {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new ButterflyEscapeFluidGoal(this));
-        this.goalSelector.addGoal(1, new ButterflyMateGoal(this, 1.0));
-        this.goalSelector.addGoal(2, new ButterflyPlaceCocoonGoal(this, 1.0));
+        this.goalSelector.addGoal(1, new BreedGoal(this, 1.0));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.25, BREEDING_INGREDIENT, false));
         this.goalSelector.addGoal(4, new ButterflyDupeSporeBlossomGoal(this, 1, SPORE_BLOSSOM_DUPE_COOLDOWN_TICKS));
         this.goalSelector.addGoal(5, new ButterflyWanderNetherGoal(this));
@@ -154,10 +148,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
             this.setDupeTimer(nbt.getIntOr("DupeTimer", 0));
         }
 
-        if (nbt.contains("HasCocoon")) {
-            this.setHasCocoon(nbt.getBooleanOr("HasCocoon", false));
-        }
-
         if (nbt.contains("Variant")) {
             this.setVariant(ButterflyVariant.fromId(nbt.getStringOr("Variant", "")));
         }
@@ -166,7 +156,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
     @Override
     public void readAdditionalSaveData(ValueInput nbt) {
         super.readAdditionalSaveData(nbt);
-        this.setHasCocoon(nbt.getBooleanOr("HasCocoon", false));
         this.entityData.set(VARIANT, nbt.getStringOr("Variant", ""));
         this.setDupeTimer(nbt.getIntOr("DupeTimer", 0));
         this.entityData.set(FLYING_TYPE_VARIANT, nbt.getIntOr("FlyingVariant", 0));
@@ -174,7 +163,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
 
     public void addAdditionalSaveData(ValueOutput nbt) {
         super.addAdditionalSaveData(nbt);
-        nbt.putBoolean("HasCocoon", this.hasCocoon());
         nbt.putString("Variant", this.getTypeVariant());
         nbt.putInt("DupeTimer", this.getDupeTimer());
         nbt.putInt("FlyingVariant", this.getFlyingTypeVariant());
@@ -252,11 +240,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
     }
 
     @Override
-    public boolean canFallInLove() {
-        return super.canFallInLove() && !this.hasCocoon();
-    }
-
-    @Override
     public boolean checkSpawnRules(LevelAccessor world, EntitySpawnReason spawnReason) {
         return true;
     }
@@ -267,7 +250,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
             nbtCompound.putString("Variant", this.getTypeVariant());
             nbtCompound.putInt("FlyingVariant", this.getFlyingTypeVariant());
             nbtCompound.putInt("DupeTimer", this.getDupeTimer());
-            nbtCompound.putBoolean("HasCocoon", this.hasCocoon());
         });
     }
 
@@ -320,10 +302,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
         return false;
     }
 
-    public boolean hasCocoon() {
-        return this.entityData.get(HAS_COCOON);
-    }
-
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (this.tryBottle(player, hand, this)) {
@@ -353,10 +331,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
 
     public void setFlyingVariant(int flyingVariant) {
         this.entityData.set(FLYING_TYPE_VARIANT, flyingVariant);
-    }
-
-    public void setHasCocoon(boolean hasCocoon) {
-        this.entityData.set(HAS_COCOON, hasCocoon);
     }
 
     @Override

@@ -193,7 +193,10 @@ public class BeaverEntity extends ParentAnimalEntity implements InventoryCarrier
         var strippedItem = ModUtil.getStrippedItem(stackInHand);
 
         if (strippedItem != null) {
-            if (!this.inventory.isEmpty() || this.isInWater()) return InteractionResult.PASS;
+            if (this.isStrippingItems() || this.isInWater()) return InteractionResult.PASS;
+            // The client's inventory isn't synced, so only the server checks it.
+            if (this.level().isClientSide()) return InteractionResult.SUCCESS;
+            if (!this.inventory.isEmpty()) return InteractionResult.PASS;
 
             if (stackInHand.getCount() >= 16) {
                 this.inventory.setItem(0, stackInHand.copyWithCount(16));
@@ -206,17 +209,14 @@ public class BeaverEntity extends ParentAnimalEntity implements InventoryCarrier
             }
 
             this.strippingAnimationTimer = 0;
-            if (!this.level().isClientSide()) {
-                this.strippingPlayerUuid = player.getUUID();
-            }
+            this.strippingPlayerUuid = player.getUUID();
             this.setStrippingItems(true);
-            if (!this.level().isClientSide()) {
-                this.level().playSound(null, this.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.NEUTRAL);
-                if (this.shouldPlayChainsawSound())
-                    this.level().playSound(null, this.blockPosition(), ModSoundEvents.ENTITY_BEAVER_CHAINSAW.get(), SoundSource.NEUTRAL);
-            }
+            this.level().playSound(null, this.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.NEUTRAL);
+            if (this.shouldPlayChainsawSound())
+                this.level().playSound(null, this.blockPosition(), ModSoundEvents.ENTITY_BEAVER_CHAINSAW.get(), SoundSource.NEUTRAL);
 
             this.startState(BeaverEntityAnimationState.STRIPPING_ITEMS);
+            return InteractionResult.SUCCESS;
         }
 
         return super.mobInteract(player, hand);
@@ -242,7 +242,9 @@ public class BeaverEntity extends ParentAnimalEntity implements InventoryCarrier
 
     public void die(DamageSource damageSource) {
         this.startState(BeaverEntityAnimationState.IDLING);
-        this.spawnAtLocation((ServerLevel) this.level(), this.inventory.getItem(0));
+        if (this.level() instanceof ServerLevel serverLevel && !this.inventory.getItem(0).isEmpty()) {
+            this.spawnAtLocation(serverLevel, this.inventory.getItem(0));
+        }
         super.die(damageSource);
     }
 
@@ -298,7 +300,8 @@ public class BeaverEntity extends ParentAnimalEntity implements InventoryCarrier
         super.tick();
         Level world = this.level();
 
-        if (!this.getInventory().isEmpty() && this.isStrippingItems() && this.isAlive()) {
+        boolean hasItems = world.isClientSide() ? !this.getMainHandItem().isEmpty() : !this.getInventory().isEmpty();
+        if (hasItems && this.isStrippingItems() && this.isAlive()) {
             this.strippingAnimationTimer++;
             if ((this.strippingAnimationTimer <= 70 || (this.strippingAnimationTimer >= 100 && this.strippingAnimationTimer < 140))) {
                 if ((this.tickCount % 5) == 0 && !world.isClientSide() && !this.shouldPlayChainsawSound())

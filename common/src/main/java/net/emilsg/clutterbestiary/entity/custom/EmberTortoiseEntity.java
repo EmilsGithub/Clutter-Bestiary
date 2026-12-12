@@ -1,5 +1,4 @@
 package net.emilsg.clutterbestiary.entity.custom;
-import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 
@@ -53,6 +52,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -230,15 +230,15 @@ public class EmberTortoiseEntity extends ParentAnimalEntity {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stackInHand = player.getItemInHand(hand);
         if (stackInHand.is(this.getShieldingRechargeItem()) && !this.isBaby()) {
+            if (this.level().isClientSide()) return InteractionResult.SUCCESS;
             if (this.canShield()) {
                 this.startShielding();
-                player.playSound(SoundEvents.FIRECHARGE_USE, 0.5F + random.nextFloat(), 0.75F);
-                player.swing(hand, SwingAnimation.DEFAULT, false);
-                if (!player.getAbilities().instabuild) stackInHand.shrink(1);
+                this.level().playSound(null, this.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.NEUTRAL, 0.5F + random.nextFloat(), 0.75F);
             } else {
-                int cooldown = this.getShieldingCooldown();
-                this.setShieldingCooldown(cooldown - 100);
+                this.setShieldingCooldown(Math.max(0, this.getShieldingCooldown() - 100));
             }
+            stackInHand.consume(1, player);
+            return InteractionResult.SUCCESS;
         }
 
         return super.mobInteract(player, hand);
@@ -386,7 +386,7 @@ public class EmberTortoiseEntity extends ParentAnimalEntity {
     }
 
     private void meltNearbyBlocks(Level level) {
-        if (!(level instanceof ServerLevel world)) return;
+        if (!(level instanceof ServerLevel world) || !world.getGameRules().get(GameRules.MOB_GRIEFING)) return;
         BlockPos center = this.blockPosition();
         int radius = 3;
         Map<Block, Block> smeltResults = new HashMap<>();

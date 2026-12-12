@@ -37,6 +37,7 @@ public class SeahorseReleaseChildrenGoal extends Goal {
                 SeahorseEntity child = seahorse.createChild(serverWorld, seahorse);
                 if (child == null) return;
                 child.setBaby(true);
+                child.setPersistenceRequired();
                 child.setPos(seahorse.position());
                 child.setVariant(random.nextBoolean() ? seahorse.getVariant() : Util.getRandom(SeahorseVariant.values(), serverWorld.getRandom()));
                 children.add(child);

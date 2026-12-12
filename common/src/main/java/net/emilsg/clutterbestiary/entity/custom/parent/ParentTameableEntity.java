@@ -59,7 +59,7 @@ public abstract class ParentTameableEntity extends TamableAnimal {
     public void aiStep() {
         if (!this.level().isClientSide()) {
             Vec3 velocity = this.getDeltaMovement();
-            boolean isMoving = velocity.lengthSqr() > 1.0E-7;
+            boolean isMoving = velocity.horizontalDistanceSqr() > 1.0E-7;
             this.setMoving(isMoving);
         }
         super.aiStep();

@@ -410,9 +410,10 @@ public class MossbloomEntity extends ParentTameableEntity implements PlayerRidea
             }
 
             if (item instanceof ShearsItem && this.getIsSaddled()) {
+                if (!(this.level() instanceof ServerLevel serverLevel)) return InteractionResult.SUCCESS;
                 this.setIsSaddled(false);
                 itemStack.hurtAndBreak(1, player, hand.asEquipmentSlot());
-                this.spawnAtLocation((ServerLevel) this.level(), new ItemStack(Items.SADDLE), 0.5F);
+                this.spawnAtLocation(serverLevel, new ItemStack(Items.SADDLE), 0.5F);
                 this.level().playSound(null, this.blockPosition(), SoundEvents.MOOSHROOM_SHEAR, SoundSource.NEUTRAL, 0.5f, 1.25f);
                 return InteractionResult.SUCCESS;
             }
@@ -432,7 +433,7 @@ public class MossbloomEntity extends ParentTameableEntity implements PlayerRidea
             } else {
                 this.level().broadcastEntityEvent(this, EntityEvent.TAMING_FAILED);
             }
-            return InteractionResult.SUCCESS;
+            return InteractionResult.SUCCESS_SERVER;
         }
 
         return super.mobInteract(player, hand);

@@ -14,6 +14,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gamerules.GameRules;
 
 public class BeaverStripBottomLogGoal extends MoveToBlockGoal {
     private final BeaverEntity beaverEntity;
@@ -28,7 +29,8 @@ public class BeaverStripBottomLogGoal extends MoveToBlockGoal {
 
     @Override
     public boolean canUse() {
-        return this.mob.getRandom().nextInt(100) == 0 && super.canUse();
+        return this.mob.getRandom().nextInt(100) == 0 && this.mob.level() instanceof ServerLevel serverLevel
+                && serverLevel.getGameRules().get(GameRules.MOB_GRIEFING) && super.canUse();
     }
 
     @Override

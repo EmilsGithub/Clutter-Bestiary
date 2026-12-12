@@ -137,7 +137,7 @@ public class BoopletEntity extends ParentAnimalEntity implements Shearable {
                 this.shear(serverLevel, SoundSource.PLAYERS, itemStack);
                 this.gameEvent(GameEvent.SHEAR, player);
                 itemStack.hurtAndBreak(1, player, hand.asEquipmentSlot());
-                return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS_SERVER;
             } else {
                 return InteractionResult.CONSUME;
             }

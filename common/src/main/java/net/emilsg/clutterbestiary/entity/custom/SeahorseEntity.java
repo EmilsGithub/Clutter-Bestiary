@@ -120,6 +120,7 @@ public class SeahorseEntity extends ParentFishEntity implements Bucketable {
         }
 
         super.loadFromBucketTag(nbt);
+        this.setBreedingAge(nbt.getIntOr("Age", 0));
     }
 
     @Override
@@ -201,7 +202,10 @@ public class SeahorseEntity extends ParentFishEntity implements Bucketable {
     @Override
     public void saveToBucketTag(ItemStack stack) {
         super.saveToBucketTag(stack);
-        CustomData.update(DataComponents.BUCKET_ENTITY_DATA, stack, (nbtCompound) -> nbtCompound.putString("Variant", this.getTypeVariant()));
+        CustomData.update(DataComponents.BUCKET_ENTITY_DATA, stack, (nbtCompound) -> {
+            nbtCompound.putString("Variant", this.getTypeVariant());
+            nbtCompound.putInt("Age", this.getBreedingAge());
+        });
     }
 
     @Nullable
@@ -336,14 +340,14 @@ public class SeahorseEntity extends ParentFishEntity implements Bucketable {
             if (!this.level().isClientSide() && i == 0 && this.canEat()) {
                 this.eat(player, hand, itemStack);
                 this.lovePlayer(player);
-                return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS_SERVER;
             }
 
             if (this.isBaby()) {
                 if (this.level().isClientSide()) return InteractionResult.CONSUME;
                 this.eat(player, hand, itemStack);
                 this.growUp(toGrowUpAge(-i), true);
-                return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS_SERVER;
             }
 
             if (this.level().isClientSide()) {

@@ -84,7 +84,7 @@ public class ChameleonModel<T extends ChameleonEntity> extends ParentTameableMod
     protected void setHeadAngles(ChameleonEntity entity, float headYaw, float headPitch, float animationProgress) {
         if (getHeadPart() == null) return;
 
-        boolean isAttacking = entity.isAggressive();
+        boolean isAttacking = entity.isAlert();
 
         float maxYaw = isAttacking ? 60.0F : 30.0F;
         float minYaw = -maxYaw;

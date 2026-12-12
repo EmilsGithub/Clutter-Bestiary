@@ -50,6 +50,11 @@ public class KoiEggsEntity extends Mob {
     }
 
     @Override
+    public boolean removeWhenFarAway(double distanceSquared) {
+        return false;
+    }
+
+    @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(BASE_COLOR, KoiBaseColorVariant.ORANGE.getID());
@@ -213,6 +218,7 @@ public class KoiEggsEntity extends Mob {
             if (koiEntity == null) return;
 
             koiEntity.setBaby(true);
+            koiEntity.setPersistenceRequired();
             koiEntity.setBaseColorVariant(this.getBaseColorVariant());
             koiEntity.setPrimaryPatternColorVariant(this.getPrimaryPatternColorVariant());
             koiEntity.setPrimaryPatternTypeVariant(this.getPrimaryPatternTypeVariant());

@@ -144,6 +144,9 @@ public class StoatEntity extends ParentTameableEntity implements HandledEntityAn
     @Override
     public @Nullable AgeableMob getBreedOffspring(ServerLevel world, AgeableMob entity) {
         StoatEntity child = ModEntityTypes.STOAT.get().create(world, EntitySpawnReason.BREEDING);
+        if (child != null && entity instanceof StoatEntity otherParent) {
+            child.setVariant(this.random.nextBoolean() ? this.getVariant() : otherParent.getVariant());
+        }
         if (child != null && this.isTame() && this.getOwnerReference() != null) {
             child.setOwnerReference(this.getOwnerReference());
             child.setTame(true, true);

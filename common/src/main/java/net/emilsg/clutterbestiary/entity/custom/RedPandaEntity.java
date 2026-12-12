@@ -331,7 +331,7 @@ public class RedPandaEntity extends ParentTameableEntity implements HandledEntit
                             .append(Component.translatable(staying ? "translation.clutterbestiary.red_panda.is_staying" : "translation.clutterbestiary.red_panda.not_staying"))
             );
 
-            return InteractionResult.SUCCESS;
+            return InteractionResult.SUCCESS_SERVER;
         }
 
         if (this.isTame() && this.getOwner() == player && !TAMING_INGREDIENT.test(heldItem) && !BREEDING_INGREDIENT.test(heldItem) && !player.isSecondaryUseActive()) {
@@ -371,7 +371,7 @@ public class RedPandaEntity extends ParentTameableEntity implements HandledEntit
                     this.makeSound(SoundEvents.CAT_SOUNDS.get(CatSoundVariants.SoundSet.CLASSIC).adultSounds().eatSound().value());
                     this.setRandomCraving();
                 }
-                return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS_SERVER;
             }
         }
 

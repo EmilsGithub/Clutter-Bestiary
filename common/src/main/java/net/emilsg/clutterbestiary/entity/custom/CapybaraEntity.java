@@ -210,7 +210,7 @@ public class CapybaraEntity extends ParentTameableEntity implements HandledEntit
             FoodProperties foodComponent = stackInHand.get(DataComponents.FOOD);
             float nutrition = foodComponent != null ? (float) foodComponent.nutrition() : 1.0F;
             this.heal(2.0F * nutrition);
-            return InteractionResult.SUCCESS;
+            return InteractionResult.SUCCESS_SERVER;
         }
 
         if (item == itemForTaming && !isTame()) {
@@ -234,7 +234,7 @@ public class CapybaraEntity extends ParentTameableEntity implements HandledEntit
                     this.level().broadcastEntityEvent(this, (byte) 6);
                 }
 
-                return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS_SERVER;
             }
         }
 

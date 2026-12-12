@@ -122,7 +122,7 @@ public class ButterflyLarvaEntity extends PathfinderMob {
         super.tick();
 
         if (this.level().isClientSide()) {
-            AnimationPlayback.updateLoop(this, this.walkingAnimState, this.isAlive() && this.getDeltaMovement().lengthSqr() > 1.0E-4);
+            AnimationPlayback.updateLoop(this, this.walkingAnimState, this.isAlive() && (this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-4 || (this.onClimbable() && !this.onGround())));
         } else if (this.level() instanceof ServerLevel) {
             if (this.shouldValidateHome) {
                 if (this.homePos == null || !this.homePos.closerToCenterThan(this.position(), HOME_RADIUS * 2.0)) {

@@ -5,11 +5,15 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.emilsg.clutterbestiary.entity.variants.ButterflyVariant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -39,6 +43,21 @@ public class ButterflyBottleBlockEntity extends BlockEntity {
     protected void loadAdditional(ValueInput nbt) {
         super.loadAdditional(nbt);
         butterflyData = nbt.read("ButterflyData", CompoundTag.CODEC).map(CompoundTag::copy).orElseGet(CompoundTag::new);
+    }
+
+    @Override
+    protected void applyImplicitComponents(DataComponentGetter components) {
+        super.applyImplicitComponents(components);
+        CustomData data = components.get(DataComponents.BUCKET_ENTITY_DATA);
+        if (data != null) this.butterflyData = data.copyTag();
+    }
+
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        if (this.butterflyData != null && !this.butterflyData.isEmpty()) {
+            components.set(DataComponents.BUCKET_ENTITY_DATA, CustomData.of(this.butterflyData));
+        }
     }
 
     @Nullable

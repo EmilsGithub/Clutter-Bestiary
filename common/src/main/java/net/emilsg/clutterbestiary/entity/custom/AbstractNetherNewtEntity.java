@@ -286,7 +286,8 @@ public abstract class AbstractNetherNewtEntity extends ParentTameableEntity impl
         BlockPos pos = this.blockPosition();
         int fungiCount = this.getFungiCount();
 
-        if (stackInHand.getItem() instanceof ShearsItem && !world.isClientSide() && fungiCount != 0) {
+        if (stackInHand.getItem() instanceof ShearsItem && fungiCount != 0) {
+            if (world.isClientSide()) return InteractionResult.SUCCESS;
             if (!player.getAbilities().instabuild) stackInHand.hurtAndBreak(1, player, hand.asEquipmentSlot());
             this.spawnAtLocation((ServerLevel) this.level(), new ItemStack(this.getFungusItem(), fungiCount));
             world.playSound(null, pos, SoundEvents.GROWING_PLANT_CROP, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -325,12 +326,12 @@ public abstract class AbstractNetherNewtEntity extends ParentTameableEntity impl
                     this.level().broadcastEntityEvent(this, EntityEvent.TAMING_FAILED);
                 }
 
-                return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS_SERVER;
             }
         }
 
-        if (isTame() && !this.level().isClientSide() && hand == InteractionHand.MAIN_HAND && isOwnedBy(player) && !isFood(stackInHand)) {
-            setSit(!isOrderedToSit());
+        if (isTame() && hand == InteractionHand.MAIN_HAND && isOwnedBy(player) && !isFood(stackInHand)) {
+            if (!this.level().isClientSide()) setSit(!isOrderedToSit());
             return InteractionResult.SUCCESS;
         }
 

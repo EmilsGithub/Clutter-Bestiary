@@ -2,10 +2,12 @@ package net.emilsg.clutterbestiary.entity.custom.goal;
 
 import net.emilsg.clutterbestiary.entity.custom.RiverTurtleEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.gamerules.GameRules;
 
 public class HarvestKelpGoal extends MoveToBlockGoal {
     private final RiverTurtleEntity riverTurtleEntity;
@@ -19,7 +21,8 @@ public class HarvestKelpGoal extends MoveToBlockGoal {
 
     @Override
     public boolean canUse() {
-        return this.riverTurtleEntity.level().isBrightOutside()
+        return this.riverTurtleEntity.level() instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.MOB_GRIEFING)
+                && this.riverTurtleEntity.level().isBrightOutside()
                 && this.riverTurtleEntity.getRandom().nextFloat() <= this.chancePerTick
                 && this.findNearestBlock();
     }

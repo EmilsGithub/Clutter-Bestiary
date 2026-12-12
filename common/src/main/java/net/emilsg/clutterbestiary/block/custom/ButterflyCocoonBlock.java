@@ -78,7 +78,7 @@ public class ButterflyCocoonBlock extends BaseEntityBlock {
 
     @Override
     protected BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
-        if (world.getBlockState(pos.above()).isAir()) {
+        if (direction == Direction.UP && !this.canSurvive(state, world, pos)) {
             return Blocks.AIR.defaultBlockState();
         }
         return super.updateShape(state, world, ticks, pos, direction, neighborPos, neighborState, random);
@@ -132,21 +132,18 @@ public class ButterflyCocoonBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-        InteractionHand hand = player.getUsedItemHand();
-        ItemStack heldItem = player.getItemInHand(hand);
-        if (world.isClientSide() && heldItem.is(Items.SHEARS) && state.getValue(CAN_HATCH)) {
-            return InteractionResult.SUCCESS;
+    protected InteractionResult useItemOn(ItemStack heldItem, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!heldItem.is(Items.SHEARS) || !state.getValue(CAN_HATCH)) {
+            return super.useItemOn(heldItem, state, world, pos, player, hand, hit);
         }
-        if (!world.isClientSide() && heldItem.is(Items.SHEARS) && state.getValue(CAN_HATCH)) {
-            player.playSound(SoundEvents.SHEEP_SHEAR, 1.0f, 1.0f);
+        if (!world.isClientSide()) {
+            world.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
             if (!player.getAbilities().instabuild) {
                 heldItem.hurtAndBreak(1, player, hand.asEquipmentSlot());
             }
             world.setBlock(pos, state.setValue(CAN_HATCH, false).setValue(HATCH, 0), Block.UPDATE_ALL);
-            return InteractionResult.SUCCESS;
         }
-        return super.useWithoutItem(state, world, pos, player, hit);
+        return InteractionResult.SUCCESS;
     }
 
     private ButterflyVariant getButterFlyVariant(ServerLevel world, BlockPos pos, RandomSource random) {
@@ -190,11 +187,7 @@ public class ButterflyCocoonBlock extends BaseEntityBlock {
     private boolean shouldHatchProgress(Level world, BlockState state) {
         boolean isDay = world.isBrightOutside();
         boolean isNether = world.dimensionTypeRegistration().is(BuiltinDimensionTypes.NETHER);
-        if ((isDay && state.getValue(CAN_HATCH)) || isNether) {
-            return true;
-        } else if (state.getValue(CAN_HATCH)) {
-            return world.getRandom().nextInt(500) == 0;
-        }
-        return false;
+        if (!state.getValue(CAN_HATCH)) return false;
+        return isDay || isNether || world.getRandom().nextInt(500) == 0;
     }
 }

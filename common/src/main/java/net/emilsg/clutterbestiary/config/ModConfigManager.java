@@ -50,6 +50,9 @@ public class ModConfigManager {
     private static final String CONFIG_FILE_NAME = "clutterbestiary_config.json";
     private static final String CONFIG_FILE_FOLDER = "clutter";
 
+    public static final String CONFIG_VERSION_KEY = "config_version";
+    public static final int CONFIG_VERSION = 2;
+
     private static final Map<String, SpawnConfig> SPAWN_CONFIGS = new HashMap<>();
 
     // Stores registered configuration entries by their key.
@@ -174,6 +177,12 @@ public class ModConfigManager {
                         needsSave = true;
                     }
                 }
+
+                int fileVersion = jsonObject.has(CONFIG_VERSION_KEY) ? get(CONFIG_VERSION_KEY, 0) : 1;
+                if (fileVersion < CONFIG_VERSION) {
+                    migrateConfig(fileVersion);
+                    needsSave = true;
+                }
             } catch (IOException e) {
                 LOGGER.error("Failed to load config file: {}", configFile, e);
                 needsSave = true;
@@ -283,12 +292,18 @@ public class ModConfigManager {
      * Rebuilds all SpawnConfig snapshots from the currently loaded ModConfigEntry values.
      * Called internally at the end of loadConfig().
      */
+    private static void migrateConfig(int fileVersion) {
+        if (fileVersion < 2) setEntryValueUnchecked(CONFIG_ENTRIES.get("woodpecker_spawn_enabled"), true);
+        setEntryValueUnchecked(CONFIG_ENTRIES.get(CONFIG_VERSION_KEY), CONFIG_VERSION);
+        LOGGER.info("Updated config file from version {} to {}.", fileVersion, CONFIG_VERSION);
+    }
+
     private static void rebuildSpawnSnapshots() {
         for (String name : SPAWN_CONFIGS.keySet()) {
             boolean enabled = get(name + "_spawn_enabled", true);
-            int weight = get(name + "_spawn_weight", 10);
-            int min = get(name + "_min_group_size", 1);
-            int max = get(name + "_max_group_size", 4);
+            int weight = Math.max(1, get(name + "_spawn_weight", 10));
+            int min = Math.max(1, get(name + "_min_group_size", 1));
+            int max = Math.max(min, get(name + "_max_group_size", 4));
             SPAWN_CONFIGS.put(name, new SpawnConfig(enabled, weight, min, max));
         }
     }

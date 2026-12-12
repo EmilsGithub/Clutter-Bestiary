@@ -27,6 +27,13 @@ public class ItemTagDataGenerator extends FabricTagsProvider.ItemTagsProvider {
                 ModItems.COOKED_VENISON_RIBS.getKey()
         );
 
+        var durabilityEnchantable = builder(ItemTags.DURABILITY_ENCHANTABLE);
+        var equippableEnchantable = builder(ItemTags.EQUIPPABLE_ENCHANTABLE);
+        ModItems.BUTTERFLY_ELYTRAS.forEach(elytra -> {
+            durabilityEnchantable.add(elytra.getKey());
+            equippableEnchantable.add(elytra.getKey());
+        });
+
         /** Common **/
 
         builder(ModItemTags.C_ENTITY_WATER_BUCKETS).add(

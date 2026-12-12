@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "source": "block_entity"
+          },
+          "name": "clutterbestiary:butterfly_in_a_bottle"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

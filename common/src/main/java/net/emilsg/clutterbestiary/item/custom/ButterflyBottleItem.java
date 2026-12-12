@@ -88,7 +88,6 @@ public class ButterflyBottleItem extends NonDecrementingBlockItem {
                     ButterflyVariant def = ButterflyVariant.WHITE;
                     nbt.putString("Variant", def.getId());
                     nbt.putInt("FlyingVariant", 0);
-                    nbt.putBoolean("HasCocoon", false);
                     nbt.putInt("DupeTimer", 0);
                 }
 

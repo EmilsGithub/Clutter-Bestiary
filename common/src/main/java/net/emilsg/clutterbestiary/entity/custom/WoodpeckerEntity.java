@@ -42,6 +42,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -157,6 +159,44 @@ public class WoodpeckerEntity extends ParentAnimalEntity implements HandledEntit
 
     public boolean isPeckingInterrupted() {
         return this.peckingInterrupted;
+    }
+
+    @Nullable
+    public Vec3 getAttachmentPos() {
+        return this.attachmentPos;
+    }
+
+    @Nullable
+    public Direction getAttachmentFace() {
+        return this.attachmentFace;
+    }
+
+    @Override
+    public void readAdditionalSaveData(ValueInput nbt) {
+        super.readAdditionalSaveData(nbt);
+        boolean flying = nbt.getBooleanOr("Flying", false);
+        this.entityData.set(FLYING, flying);
+        this.navigation = flying ? this.flightNavigation : this.landNavigation;
+        this.moveControl = flying ? this.flightMoveControl : this.landMoveControl;
+        this.setNoGravity(flying);
+
+        Vec3 savedAttachmentPos = nbt.read("AttachmentPos", Vec3.CODEC).orElse(null);
+        Direction savedAttachmentFace = nbt.read("AttachmentFace", Direction.CODEC).orElse(null);
+        if (flying && savedAttachmentPos != null && savedAttachmentFace != null) {
+            this.attached = true;
+            this.attachmentPos = savedAttachmentPos;
+            this.attachmentFace = savedAttachmentFace;
+        }
+    }
+
+    @Override
+    public void addAdditionalSaveData(ValueOutput nbt) {
+        super.addAdditionalSaveData(nbt);
+        nbt.putBoolean("Flying", this.isFlying());
+        if (this.attached && this.attachmentPos != null && this.attachmentFace != null) {
+            nbt.store("AttachmentPos", Vec3.CODEC, this.attachmentPos);
+            nbt.store("AttachmentFace", Direction.CODEC, this.attachmentFace);
+        }
     }
 
     public void setFlying(boolean flying) {

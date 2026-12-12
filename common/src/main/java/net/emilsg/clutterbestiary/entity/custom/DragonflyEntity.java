@@ -10,7 +10,6 @@ import net.emilsg.clutterbestiary.entity.custom.goal.EscapeWaterGoal;
 import net.emilsg.clutterbestiary.entity.custom.goal.HoverGoal;
 import net.emilsg.clutterbestiary.entity.custom.parent.ParentAnimalEntity;
 import net.emilsg.clutterbestiary.entity.variants.DragonflyVariant;
-import net.emilsg.clutterbestiary.entity.variants.SeahorseVariant;
 import net.emilsg.clutterbestiary.util.ModBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -73,7 +72,7 @@ public class DragonflyEntity extends ParentAnimalEntity {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(VARIANT, SeahorseVariant.YELLOW.getID());
+        builder.define(VARIANT, DragonflyVariant.YELLOW.getId());
     }
 
     @Override

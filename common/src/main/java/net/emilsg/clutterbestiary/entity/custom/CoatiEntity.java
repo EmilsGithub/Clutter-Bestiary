@@ -71,6 +71,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
@@ -188,10 +189,13 @@ public class CoatiEntity extends ParentTameableEntity implements HandledEntityAn
     public void readAdditionalSaveData(ValueInput nbt) {
         super.readAdditionalSaveData(nbt);
         this.entityData.set(VARIANT, nbt.getStringOr("Variant", ""));
-        this.entityData.set(BURROW_POS, BlockPos.containing(
+        BlockPos savedBurrowPos = BlockPos.containing(
                 nbt.getDoubleOr("BurrowPosX", 0.0),
                 nbt.getDoubleOr("BurrowPosY", 0.0),
-                nbt.getDoubleOr("BurrowPosZ", 0.0)));
+                nbt.getDoubleOr("BurrowPosZ", 0.0));
+        // (0, -1, 0) is the unset default, which some saves contain.
+        boolean burrowPosUnset = Double.isNaN(nbt.getDoubleOr("BurrowPosX", Double.NaN)) || savedBurrowPos.equals(new BlockPos(0, -1, 0));
+        this.entityData.set(BURROW_POS, burrowPosUnset ? this.blockPosition() : savedBurrowPos);
         this.entityData.set(DAYS_FED_HONEY, nbt.getIntOr("DaysFedHoney", 0));
         this.setLastDayFedHoney(nbt.getLongOr("LastDayFedHoney", 0L));
 
@@ -213,6 +217,7 @@ public class CoatiEntity extends ParentTameableEntity implements HandledEntityAn
                 }
             }
         }
+        this.updateWanderingGoal();
     }
 
     @Override
@@ -279,6 +284,7 @@ public class CoatiEntity extends ParentTameableEntity implements HandledEntityAn
                 }
 
                 coatiEntity.setVariant(variant);
+                coatiEntity.setBurrowPos(coatiEntity.blockPosition());
             }
 
             this.finalizeSpawnChildFromBreeding(world, other, child);
@@ -458,12 +464,13 @@ public class CoatiEntity extends ParentTameableEntity implements HandledEntityAn
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
-        if (this.isTame() && this.isOwnedBy(player) && !player.isSecondaryUseActive() && !ModUtil.inEitherHand(player, Items.CHEST) && !ModUtil.inEitherHand(player, Items.HONEY_BOTTLE)) {
+        if (this.isTame() && this.isOwnedBy(player) && !player.isSecondaryUseActive() && !ModUtil.inEitherHand(player, Items.CHEST) && !ModUtil.inEitherHand(player, Items.HONEY_BOTTLE) && !this.isFood(stack)) {
             this.setSit(!this.isOrderedToSit());
             return InteractionResult.SUCCESS;
         }
 
         if (!this.isTame() && stack.getItem() == this.getTamingItem() && this.isBaby() && !player.isSecondaryUseActive()) {
+            if (this.level().isClientSide()) return InteractionResult.SUCCESS;
             stack.consume(1, player);
             this.tryTame(player);
             return InteractionResult.SUCCESS;
@@ -501,8 +508,7 @@ public class CoatiEntity extends ParentTameableEntity implements HandledEntityAn
             this.setLastDayFedHoney(day);
 
             if (!player.getAbilities().instabuild) {
-                stack.shrink(1);
-                player.addItem(new ItemStack(Items.GLASS_BOTTLE));
+                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
             }
             return InteractionResult.CONSUME;
         }
@@ -512,14 +518,14 @@ public class CoatiEntity extends ParentTameableEntity implements HandledEntityAn
             if (!this.level().isClientSide() && i == 0 && this.canFallInLove() && this.isTame()) {
                 this.usePlayerItem(player, hand, stack);
                 this.setInLove(player);
-                return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS_SERVER;
             }
 
             if (this.isBaby()) {
                 if (this.level().isClientSide()) return InteractionResult.CONSUME;
                 this.usePlayerItem(player, hand, stack);
                 this.ageUp(getSpeedUpSecondsWhenFeeding(-i), true);
-                return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS_SERVER;
             }
 
             if (this.level().isClientSide()) {

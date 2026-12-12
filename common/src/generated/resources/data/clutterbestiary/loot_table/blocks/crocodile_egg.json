@@ -2,12 +2,34 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "condition": {
-        "type": "minecraft:survives_explosion"
-      },
+      "condition": "minecraft:tool/can_silk_touch",
       "entries": [
         {
           "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "clutterbestiary:crocodile_egg",
+                "state": {
+                  "eggs": "2"
+                }
+              },
+              "count": 2
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "clutterbestiary:crocodile_egg",
+                "state": {
+                  "eggs": "3"
+                }
+              },
+              "count": 3
+            }
+          ],
           "name": "clutterbestiary:crocodile_egg"
         }
       ],

@@ -152,6 +152,7 @@ public class KoiEntity extends ParentFishEntity {
     @Override
     public void loadFromBucketTag(CompoundTag nbt) {
         super.loadFromBucketTag(nbt);
+        this.setBreedingAge(nbt.getIntOr("Age", 0));
 
         if (nbt.getFloat("Size").isPresent()) {
             this.setKoiSize(nbt.getFloatOr("Size", 1.0F));
@@ -293,6 +294,7 @@ public class KoiEntity extends ParentFishEntity {
             nbt.putString("SecondaryPatternColor", this.getSecondaryPatternColorVariant().getID());
             nbt.putFloat("Size", this.getKoiSize());
             if (this.inheritedAdultSize > 0.0F) nbt.putFloat("InheritedAdultSize", this.inheritedAdultSize);
+            nbt.putInt("Age", this.getBreedingAge());
         });
     }
 
@@ -568,14 +570,14 @@ public class KoiEntity extends ParentFishEntity {
             if (!this.level().isClientSide() && i == 0 && this.canEat()) {
                 this.eat(player, hand, itemStack);
                 this.lovePlayer(player);
-                return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS_SERVER;
             }
 
             if (this.isBaby()) {
                 if (this.level().isClientSide()) return InteractionResult.CONSUME;
                 this.eat(player, hand, itemStack);
                 this.growUp(toGrowUpAge(-i), true);
-                return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS_SERVER;
             }
 
             if (this.level().isClientSide()) {

@@ -1,8 +1,10 @@
 package net.emilsg.clutterbestiary.mixin;
 
+import com.mojang.datafixers.DSL;
 import com.mojang.datafixers.schemas.Schema;
 import com.mojang.datafixers.types.templates.TypeTemplate;
 import net.emilsg.clutterbestiary.ClutterBestiary;
+import net.minecraft.util.datafix.fixes.References;
 import net.minecraft.util.datafix.schemas.V3938;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -25,9 +27,9 @@ import java.util.function.Supplier;
 public abstract class EntityDataFixSchemaMixin {
 
     private static final List<String> CLUTTERBESTIARY$SIMPLE_ENTITIES = List.of(
-            "butterfly", "butterfly_larva", "chameleon", "echofin", "mossbloom", "kiwi_bird", "emperor_penguin", "beaver",
+            "butterfly", "butterfly_larva", "chameleon", "echofin", "mossbloom", "kiwi_bird", "emperor_penguin",
             "capybara", "crimson_newt", "warped_newt", "ember_tortoise", "jellyfish", "manta_ray", "seahorse", "potion_wasp",
-            "potion_sac", "dragonfly", "booplet", "koi", "koi_eggs", "river_turtle", "coati", "red_panda", "stoat", "crocodile",
+            "potion_sac", "dragonfly", "booplet", "koi", "koi_eggs", "river_turtle", "red_panda", "stoat", "crocodile",
             "chorus_beetle", "woodpecker", "arrowfish"
     );
 
@@ -37,6 +39,10 @@ public abstract class EntityDataFixSchemaMixin {
         for (String name : CLUTTERBESTIARY$SIMPLE_ENTITIES) {
             schema.registerSimple(map, ClutterBestiary.MOD_ID + ":" + name);
         }
+        schema.register(map, ClutterBestiary.MOD_ID + ":beaver", () -> DSL.optionalFields("Inventory", DSL.list(References.ITEM_STACK.in(schema))));
+        schema.register(map, ClutterBestiary.MOD_ID + ":coati", () -> DSL.optionalFields(
+                "Items", DSL.list(References.ITEM_STACK.in(schema)),
+                "WildItems", DSL.list(References.ITEM_STACK.in(schema))));
         // Arrowfish projectiles are AbstractArrows, so they share the arrow template (inBlockState, item, weapon).
         map.put(ClutterBestiary.MOD_ID + ":arrowfish_projectile", map.get("minecraft:arrow"));
     }

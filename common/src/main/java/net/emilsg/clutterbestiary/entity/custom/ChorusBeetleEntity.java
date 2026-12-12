@@ -95,6 +95,7 @@ public class ChorusBeetleEntity extends ParentAnimalEntity implements HandledEnt
     private int postBreakHoverTicks;
     private int pendingChorusFlowerDrops;
     private boolean flowerFetchRequested;
+    private boolean fetchingFlower;
     private int flowerFetchCooldown;
     @Nullable
     private UUID flowerRequesterUuid;
@@ -142,7 +143,29 @@ public class ChorusBeetleEntity extends ParentAnimalEntity implements HandledEnt
         this.flowerFetchRequested = nbt.getBooleanOr("FlowerFetchRequested", false);
         this.flowerFetchCooldown = Math.max(0, nbt.getIntOr("FlowerFetchCooldown", 0));
         this.flowerRequesterUuid = nbt.read("FlowerRequester", UUIDUtil.CODEC).orElse(null);
+        this.fetchingFlower = nbt.getBooleanOr("FetchingFlower", false);
         this.entityData.set(CARRYING_CHORUS_FLOWER, this.pendingChorusFlowerDrops > 0);
+        this.loadFlightState(nbt);
+    }
+
+    private void loadFlightState(ValueInput nbt) {
+        boolean flying = nbt.getBooleanOr("Flying", false);
+        this.entityData.set(FLYING, flying);
+        this.navigation = flying ? this.flightNavigation : this.landNavigation;
+        this.moveControl = flying ? this.flightMoveControl : this.landMoveControl;
+        this.setNoGravity(flying);
+        if (!flying) return;
+
+        this.postBreakHoverTicks = Math.max(0, nbt.getIntOr("PostBreakHoverTicks", 0));
+        if (nbt.getBooleanOr("Landing", false)) {
+            this.landing = true;
+            this.moveControl = this.landMoveControl;
+            this.landingDriftX = nbt.getDoubleOr("LandingDriftX", 0.0);
+            this.landingDriftZ = nbt.getDoubleOr("LandingDriftZ", 0.0);
+        } else if (this.postBreakHoverTicks == 0 && this.pendingChorusFlowerDrops == 0 && !this.fetchingFlower) {
+            // The goal that was flying it isn't saved, so land instead of hovering with nothing to steer it.
+            this.beginLanding();
+        }
     }
 
     @Override
@@ -152,6 +175,12 @@ public class ChorusBeetleEntity extends ParentAnimalEntity implements HandledEnt
         nbt.putBoolean("FlowerFetchRequested", this.flowerFetchRequested);
         nbt.putInt("FlowerFetchCooldown", this.flowerFetchCooldown);
         if (this.flowerRequesterUuid != null) nbt.store("FlowerRequester", UUIDUtil.CODEC, this.flowerRequesterUuid);
+        nbt.putBoolean("FetchingFlower", this.fetchingFlower);
+        nbt.putBoolean("Flying", this.isFlying());
+        nbt.putBoolean("Landing", this.landing);
+        nbt.putInt("PostBreakHoverTicks", this.postBreakHoverTicks);
+        nbt.putDouble("LandingDriftX", this.landingDriftX);
+        nbt.putDouble("LandingDriftZ", this.landingDriftZ);
     }
 
     @Override
@@ -237,7 +266,7 @@ public class ChorusBeetleEntity extends ParentAnimalEntity implements HandledEnt
             serverWorld.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getY() + this.getBbHeight() * 0.5,
                     this.getZ(), 7, 0.25, 0.2, 0.25, 0.0);
         }
-        return InteractionResult.SUCCESS;
+        return InteractionResult.SUCCESS_SERVER;
     }
 
     public boolean hasFlowerFetchRequest() {
@@ -259,6 +288,14 @@ public class ChorusBeetleEntity extends ParentAnimalEntity implements HandledEnt
 
     public void consumeFlowerFetchRequest() {
         this.flowerFetchRequested = false;
+    }
+
+    public void setFetchingFlower(boolean fetchingFlower) {
+        this.fetchingFlower = fetchingFlower;
+    }
+
+    public boolean isResumingFlowerFetch() {
+        return this.fetchingFlower && this.isFlying() && !this.landing && this.postBreakHoverTicks == 0 && !this.isCarryingChorusFlower();
     }
 
     private boolean canAcceptFlowerFetchRequest() {
@@ -409,6 +446,7 @@ public class ChorusBeetleEntity extends ParentAnimalEntity implements HandledEnt
             this.spawnAtLocation((ServerLevel) this.level(), new ItemStack(Items.CHORUS_FLOWER, this.pendingChorusFlowerDrops));
         }
         this.flowerFetchRequested = false;
+        this.fetchingFlower = false;
         this.pendingChorusFlowerDrops = 0;
         this.flowerRequesterUuid = null;
         this.entityData.set(CARRYING_CHORUS_FLOWER, false);

@@ -1,18 +1,10 @@
 package net.emilsg.clutterbestiary.block.custom;
 
 import net.emilsg.clutterbestiary.block.entity.ButterflyBottleBlockEntity;
-import net.emilsg.clutterbestiary.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -40,23 +32,6 @@ public class ButterflyBottleBlock extends HorizontalDirectionalBlock implements 
     public ButterflyBottleBlock(Properties settings) {
         super(settings.noOcclusion());
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    public void playerDestroy(ServerLevel world, ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity be, ItemStack tool) {
-        super.playerDestroy(world, player, pos, state, be, tool);
-
-        if (!world.isClientSide() && be instanceof ButterflyBottleBlockEntity bottleBe) {
-            ItemStack stack = new ItemStack(ModItems.BUTTERFLY_IN_A_BOTTLE.get());
-
-            CompoundTag data = bottleBe.getButterflyData();
-            if (data != null) {
-                CustomData.set(DataComponents.BUCKET_ENTITY_DATA, stack, data);
-            }
-            stack.applyComponents(bottleBe.collectComponents());
-
-            popResource(world, pos, stack);
-        }
     }
 
     @Override

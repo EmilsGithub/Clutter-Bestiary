@@ -61,7 +61,6 @@ public class ChameleonEntity extends ParentTameableEntity {
     private static final Ingredient BREEDING_INGREDIENT;
     private static final Item TAMING_ITEM = Items.APPLE;
     private static final EntityDataAccessor<Boolean> SITTING = SynchedEntityData.defineId(ChameleonEntity.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Boolean> ATTACKING = SynchedEntityData.defineId(ChameleonEntity.class, EntityDataSerializers.BOOLEAN);
 
     static {
         BREEDING_INGREDIENT = Ingredient.of(ModItems.BUTTERFLY_IN_A_BOTTLE.get());
@@ -89,7 +88,6 @@ public class ChameleonEntity extends ParentTameableEntity {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(SITTING, false);
-        builder.define(ATTACKING, false);
     }
 
     @Override
@@ -211,7 +209,7 @@ public class ChameleonEntity extends ParentTameableEntity {
             FoodProperties foodComponent = stackInHand.get(DataComponents.FOOD);
             float nutrition = foodComponent != null ? (float) foodComponent.nutrition() : 1.0F;
             this.heal(2.0F * nutrition);
-            return InteractionResult.SUCCESS;
+            return InteractionResult.SUCCESS_SERVER;
         }
 
         if (item == itemForTaming && !isTame()) {
@@ -234,12 +232,12 @@ public class ChameleonEntity extends ParentTameableEntity {
                     this.level().broadcastEntityEvent(this, (byte) 6);
                 }
 
-                return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS_SERVER;
             }
         }
 
-        if (isTame() && !this.level().isClientSide() && hand == InteractionHand.MAIN_HAND && !(stackInHand.getItem() instanceof ButterflyBottleItem) && isOwnedBy(player)) {
-            setSit(!isOrderedToSit());
+        if (isTame() && hand == InteractionHand.MAIN_HAND && !(stackInHand.getItem() instanceof ButterflyBottleItem) && isOwnedBy(player)) {
+            if (!this.level().isClientSide()) setSit(!isOrderedToSit());
             return InteractionResult.SUCCESS;
         }
 
@@ -250,12 +248,8 @@ public class ChameleonEntity extends ParentTameableEntity {
         return super.mobInteract(player, hand);
     }
 
-    public boolean isAggressive() {
-        return this.entityData.get(ATTACKING);
-    }
-
-    public void setAggressive(boolean attacking) {
-        this.entityData.set(ATTACKING, attacking);
+    public boolean isAlert() {
+        return this.hasNearbyEntity || this.isAggressive();
     }
 
     @Override
@@ -285,7 +279,6 @@ public class ChameleonEntity extends ParentTameableEntity {
                         this.getBoundingBox().inflate(6.0),
                         entity -> entity != this && entity != this.getOwner()
                                 && !(entity instanceof ChameleonEntity) && !entity.isShiftKeyDown()).isEmpty();
-                this.setAggressive(this.hasNearbyEntity);
             }
 
             this.updateColorTransition(this.hasNearbyEntity);
