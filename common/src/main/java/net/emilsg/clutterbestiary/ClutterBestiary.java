@@ -5,7 +5,7 @@ import dev.architectury.platform.Platform;
 import net.emilsg.clutterbestiary.block.ModBlocks;
 import net.emilsg.clutterbestiary.block.entity.ModBlockEntityTypes;
 import net.emilsg.clutterbestiary.config.ModConfigManager;
-import net.emilsg.clutterbestiary.entity.CommonEntityAttributeRegistry;
+import net.emilsg.clutterbestiary.entity.ModCommonEntityAttributeRegistry;
 import net.emilsg.clutterbestiary.entity.ModEntityTypes;
 import net.emilsg.clutterbestiary.item.ModItems;
 import net.emilsg.clutterbestiary.item.dispenser.ModDispenseBehaviors;
@@ -42,7 +42,7 @@ public final class ClutterBestiary {
 
         ModMenuTypes.register();
 
-        CommonEntityAttributeRegistry.register();
+        ModCommonEntityAttributeRegistry.register();
 
     }
 }

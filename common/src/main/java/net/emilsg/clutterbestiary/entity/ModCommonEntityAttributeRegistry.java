@@ -3,7 +3,7 @@ package net.emilsg.clutterbestiary.entity;
 import dev.architectury.registry.level.entity.EntityAttributeRegistry;
 import net.emilsg.clutterbestiary.entity.custom.*;
 
-public class CommonEntityAttributeRegistry {
+public class ModCommonEntityAttributeRegistry {
 
     public static void register() {
         EntityAttributeRegistry.register(ModEntityTypes.BUTTERFLY, ButterflyEntity::setAttributes);
