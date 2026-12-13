@@ -237,9 +237,10 @@ public class EchofinEntity extends ParentAnimalEntity {
     }
 
     @Override
-    public void onDamaged(DamageSource damageSource) {
-        super.onDamaged(damageSource);
-        this.setEntityAbilityTimer(0);
+    public boolean damage(DamageSource source, float amount) {
+        boolean damaged = super.damage(source, amount);
+        if (damaged) this.setEntityAbilityTimer(0);
+        return damaged;
     }
 
     @Override

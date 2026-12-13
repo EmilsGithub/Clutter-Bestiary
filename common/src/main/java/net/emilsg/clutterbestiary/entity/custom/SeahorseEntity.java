@@ -109,6 +109,7 @@ public class SeahorseEntity extends ParentFishEntity implements Bucketable {
         }
 
         super.copyDataFromNbt(nbt);
+        this.setBreedingAge(nbt.getInt("Age"));
     }
 
     @Override
@@ -190,7 +191,10 @@ public class SeahorseEntity extends ParentFishEntity implements Bucketable {
     @Override
     public void copyDataToStack(ItemStack stack) {
         super.copyDataToStack(stack);
-        NbtComponent.set(DataComponentTypes.BUCKET_ENTITY_DATA, stack, (nbtCompound) -> nbtCompound.putString("Variant", this.getTypeVariant()));
+        NbtComponent.set(DataComponentTypes.BUCKET_ENTITY_DATA, stack, (nbtCompound) -> {
+            nbtCompound.putString("Variant", this.getTypeVariant());
+            nbtCompound.putInt("Age", this.getBreedingAge());
+        });
     }
 
     @Nullable

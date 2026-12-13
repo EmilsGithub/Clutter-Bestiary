@@ -42,6 +42,11 @@ public class KoiEggsEntity extends MobEntity {
     }
 
     @Override
+    public boolean canImmediatelyDespawn(double distanceSquared) {
+        return false;
+    }
+
+    @Override
     protected void initDataTracker(DataTracker.Builder builder) {
         super.initDataTracker(builder);
         builder.add(BASE_COLOR, KoiBaseColorVariant.ORANGE.getID());
@@ -204,6 +209,7 @@ public class KoiEggsEntity extends MobEntity {
             if (koiEntity == null) return;
 
             koiEntity.setBaby(true);
+            koiEntity.setPersistent();
             koiEntity.setBaseColorVariant(this.getBaseColorVariant());
             koiEntity.setPrimaryPatternColorVariant(this.getPrimaryPatternColorVariant());
             koiEntity.setPrimaryPatternTypeVariant(this.getPrimaryPatternTypeVariant());

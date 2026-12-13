@@ -4,6 +4,7 @@ import net.emilsg.clutterbestiary.item.ModItems;
 import net.emilsg.clutterbestiary.util.ModItemTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.tag.ItemTags;
@@ -19,32 +20,7 @@ public class ItemTagDataGenerator extends FabricTagProvider.ItemTagProvider {
     @Override
     protected void configure(RegistryWrapper.WrapperLookup arg) {
 
-        /** Vanilla **/
-
-        getOrCreateTagBuilder(ItemTags.MEAT).add(
-                ModItems.RAW_VENISON.get(),
-                ModItems.COOKED_VENISON.get(),
-                ModItems.RAW_VENISON_RIBS.get(),
-                ModItems.COOKED_VENISON_RIBS.get()
-        );
-
-        /** Common **/
-
-        getOrCreateTagBuilder(ModItemTags.C_ENTITY_WATER_BUCKETS).add(
-                ModItems.SEAHORSE_BUCKET.get(),
-                ModItems.KOI_BUCKET.get(),
-                ModItems.RIVER_TURTLE_BUCKET.get(),
-                ModItems.JELLYFISH_BUCKET.get(),
-                ModItems.ARROWFISH_BUCKET.get()
-        );
-
-        getOrCreateTagBuilder(ModItemTags.C_EGGS).add(
-                ModItems.EMPEROR_PENGUIN_EGG.get(),
-                ModItems.KIWI_BIRD_EGG.get(),
-                ModItems.CROCODILE_EGG.get()
-        );
-
-        getOrCreateTagBuilder(ModItemTags.C_ELYTRA).add(
+        Item[] butterflyElytras = {
                 ModItems.WHITE_BUTTERFLY_ELYTRA.get(),
                 ModItems.LIGHT_GRAY_BUTTERFLY_ELYTRA.get(),
                 ModItems.GRAY_BUTTERFLY_ELYTRA.get(),
@@ -63,9 +39,38 @@ public class ItemTagDataGenerator extends FabricTagProvider.ItemTagProvider {
                 ModItems.PINK_BUTTERFLY_ELYTRA.get(),
                 ModItems.CRIMSON_BUTTERFLY_ELYTRA.get(),
                 ModItems.WARPED_BUTTERFLY_ELYTRA.get(),
-                ModItems.SOUL_BUTTERFLY_ELYTRA.get(),
-                Items.ELYTRA
+                ModItems.SOUL_BUTTERFLY_ELYTRA.get()
+        };
+
+        /** Vanilla **/
+
+        getOrCreateTagBuilder(ItemTags.MEAT).add(
+                ModItems.RAW_VENISON.get(),
+                ModItems.COOKED_VENISON.get(),
+                ModItems.RAW_VENISON_RIBS.get(),
+                ModItems.COOKED_VENISON_RIBS.get()
         );
+
+        getOrCreateTagBuilder(ItemTags.DURABILITY_ENCHANTABLE).add(butterflyElytras);
+        getOrCreateTagBuilder(ItemTags.EQUIPPABLE_ENCHANTABLE).add(butterflyElytras);
+
+        /** Common **/
+
+        getOrCreateTagBuilder(ModItemTags.C_ENTITY_WATER_BUCKETS).add(
+                ModItems.SEAHORSE_BUCKET.get(),
+                ModItems.KOI_BUCKET.get(),
+                ModItems.RIVER_TURTLE_BUCKET.get(),
+                ModItems.JELLYFISH_BUCKET.get(),
+                ModItems.ARROWFISH_BUCKET.get()
+        );
+
+        getOrCreateTagBuilder(ModItemTags.C_EGGS).add(
+                ModItems.EMPEROR_PENGUIN_EGG.get(),
+                ModItems.KIWI_BIRD_EGG.get(),
+                ModItems.CROCODILE_EGG.get()
+        );
+
+        getOrCreateTagBuilder(ModItemTags.C_ELYTRA).add(butterflyElytras).add(Items.ELYTRA);
 
         getOrCreateTagBuilder(ModItemTags.C_SEEDS).add(
                 Items.BEETROOT_SEEDS,

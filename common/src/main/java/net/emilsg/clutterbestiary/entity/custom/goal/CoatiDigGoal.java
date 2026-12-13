@@ -55,6 +55,7 @@ public class CoatiDigGoal extends Goal {
             CoatiEntity child = ModEntityTypes.COATI.get().create(serverWorld);
             if (child != null) {
                 child.setPosition(this.coati.getPos());
+                child.setBurrowPos(child.getBlockPos());
                 child.setBaby(true);
                 child.setUnBurrowing(true);
                 child.startState(CoatiEntityAnimationState.UNBURROWING);

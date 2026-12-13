@@ -23,8 +23,13 @@ public class ChorusBeetleBreakFlowerGoal extends MoveToTargetPosGoal {
 
     @Override
     public boolean canStart() {
-        return !this.chorusBeetle.isBaby() && !this.chorusBeetle.isFlying() && this.chorusBeetle.hasFlowerFetchRequest()
-                && this.chorusBeetle.hasFlowerRequester() && super.canStart();
+        if (this.chorusBeetle.isBaby() || !this.chorusBeetle.hasFlowerRequester()) return false;
+        if (this.chorusBeetle.isResumingFlowerFetch()) {
+            if (super.canStart()) return true;
+            this.chorusBeetle.cancelFlowerFetchTaskWithAnger();
+            return false;
+        }
+        return !this.chorusBeetle.isFlying() && this.chorusBeetle.hasFlowerFetchRequest() && super.canStart();
     }
 
     @Override
@@ -49,12 +54,14 @@ public class ChorusBeetleBreakFlowerGoal extends MoveToTargetPosGoal {
         this.cooldown = 0;
         this.chorusBeetle.consumeFlowerFetchRequest();
         this.chorusBeetle.setFlying(true);
+        this.chorusBeetle.setFetchingFlower(true);
         super.start();
     }
 
     @Override
     public void stop() {
         this.waitingToNoticeMissingTarget = false;
+        this.chorusBeetle.setFetchingFlower(false);
         this.chorusBeetle.getNavigation().stop();
         if (this.chorusBeetle.isFlying() && !this.chorusBeetle.isCarryingChorusFlower()
                 && !this.chorusBeetle.isPostBreakHovering() && !this.chorusBeetle.isLanding()) {

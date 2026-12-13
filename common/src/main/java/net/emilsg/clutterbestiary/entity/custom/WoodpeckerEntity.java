@@ -33,6 +33,7 @@ import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.server.world.ServerWorld;
@@ -155,6 +156,45 @@ public class WoodpeckerEntity extends ParentAnimalEntity implements HandledEntit
 
     public boolean isPeckingInterrupted() {
         return this.peckingInterrupted;
+    }
+
+    @Nullable
+    public Vec3d getAttachmentPos() {
+        return this.attachmentPos;
+    }
+
+    @Nullable
+    public Direction getAttachmentFace() {
+        return this.attachmentFace;
+    }
+
+    @Override
+    public void readCustomDataFromNbt(NbtCompound nbt) {
+        super.readCustomDataFromNbt(nbt);
+        boolean flying = nbt.getBoolean("Flying");
+        this.dataTracker.set(FLYING, flying);
+        this.navigation = flying ? this.flightNavigation : this.landNavigation;
+        this.moveControl = flying ? this.flightMoveControl : this.landMoveControl;
+        this.setNoGravity(flying);
+
+        Direction savedAttachmentFace = Direction.byName(nbt.getString("AttachmentFace"));
+        if (flying && nbt.contains("AttachmentPosX") && savedAttachmentFace != null) {
+            this.attached = true;
+            this.attachmentPos = new Vec3d(nbt.getDouble("AttachmentPosX"), nbt.getDouble("AttachmentPosY"), nbt.getDouble("AttachmentPosZ"));
+            this.attachmentFace = savedAttachmentFace;
+        }
+    }
+
+    @Override
+    public void writeCustomDataToNbt(NbtCompound nbt) {
+        super.writeCustomDataToNbt(nbt);
+        nbt.putBoolean("Flying", this.isFlying());
+        if (this.attached && this.attachmentPos != null && this.attachmentFace != null) {
+            nbt.putDouble("AttachmentPosX", this.attachmentPos.x);
+            nbt.putDouble("AttachmentPosY", this.attachmentPos.y);
+            nbt.putDouble("AttachmentPosZ", this.attachmentPos.z);
+            nbt.putString("AttachmentFace", this.attachmentFace.asString());
+        }
     }
 
     public void setFlying(boolean flying) {

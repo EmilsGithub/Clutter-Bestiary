@@ -174,7 +174,10 @@ public class BeaverEntity extends ParentAnimalEntity implements InventoryOwner {
         var strippedItem = ModUtil.getStrippedItem(stackInHand);
 
         if (strippedItem != null) {
-            if (!this.inventory.isEmpty() || this.isInsideWaterOrBubbleColumn()) return ActionResult.PASS;
+            if (this.isStrippingItems() || this.isInsideWaterOrBubbleColumn()) return ActionResult.PASS;
+            // The client's inventory isn't synced, so only the server checks it.
+            if (this.getWorld().isClient) return ActionResult.SUCCESS;
+            if (!this.inventory.isEmpty()) return ActionResult.PASS;
 
             if (stackInHand.getCount() >= 16) {
                 this.inventory.setStack(0, stackInHand.copyWithCount(16));
@@ -187,17 +190,14 @@ public class BeaverEntity extends ParentAnimalEntity implements InventoryOwner {
             }
 
             this.strippingAnimationTimer = 0;
-            if (!this.getWorld().isClient) {
-                this.strippingPlayerUuid = player.getUuid();
-            }
+            this.strippingPlayerUuid = player.getUuid();
             this.setStrippingItems(true);
-            if (!this.getWorld().isClient) {
-                this.getWorld().playSound(null, this.getBlockPos(), SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.NEUTRAL);
-                if (this.shouldPlayChainsawSound())
-                    this.getWorld().playSound(null, this.getBlockPos(), ModSoundEvents.ENTITY_BEAVER_CHAINSAW.get(), SoundCategory.NEUTRAL);
-            }
+            this.getWorld().playSound(null, this.getBlockPos(), SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.NEUTRAL);
+            if (this.shouldPlayChainsawSound())
+                this.getWorld().playSound(null, this.getBlockPos(), ModSoundEvents.ENTITY_BEAVER_CHAINSAW.get(), SoundCategory.NEUTRAL);
 
             this.startState(BeaverEntityAnimationState.STRIPPING_ITEMS);
+            return ActionResult.SUCCESS;
         }
 
         return super.interactMob(player, hand);
@@ -279,7 +279,8 @@ public class BeaverEntity extends ParentAnimalEntity implements InventoryOwner {
         super.tick();
         World world = this.getWorld();
 
-        if (!this.getInventory().isEmpty() && this.isStrippingItems() && this.isAlive()) {
+        boolean hasItems = world.isClient ? !this.getMainHandStack().isEmpty() : !this.getInventory().isEmpty();
+        if (hasItems && this.isStrippingItems() && this.isAlive()) {
             this.strippingAnimationTimer++;
             if ((this.strippingAnimationTimer <= 70 || (this.strippingAnimationTimer >= 100 && this.strippingAnimationTimer < 140))) {
                 if ((this.age % 5) == 0 && !world.isClient && !this.shouldPlayChainsawSound())

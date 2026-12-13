@@ -49,6 +49,7 @@ public class WoodpeckerPeckLogGoal extends Goal {
 
     @Override
     public boolean canStart() {
+        if (this.woodpecker.isAttached()) return this.resumeAttachment();
         if (this.woodpecker.getWorld().getTime() < this.nextSearchTime) return false;
         if (!this.woodpecker.isAlive() || this.woodpecker.isTouchingWater()) return false;
         return this.findLog();
@@ -66,7 +67,7 @@ public class WoodpeckerPeckLogGoal extends Goal {
     public void start() {
         this.activityTicks = 0;
         this.woodpecker.setFlying(true);
-        if (this.attachmentPos != null) this.woodpecker.getNavigation().startMovingTo(
+        if (this.attachmentPos != null && !this.woodpecker.isAttached()) this.woodpecker.getNavigation().startMovingTo(
                 this.attachmentPos.x, this.attachmentPos.y, this.attachmentPos.z, this.speed);
     }
 
@@ -126,6 +127,24 @@ public class WoodpeckerPeckLogGoal extends Goal {
             world.spawnParticles(new BlockStateParticleEffect(ParticleTypes.BLOCK, log), x, y, z, 0,
                     this.targetFace.getOffsetX() * 0.02, 0.01, this.targetFace.getOffsetZ() * 0.02, 1.0);
         }
+    }
+
+    // Picks up a log attachment loaded from a save, since the goal itself isn't saved.
+    private boolean resumeAttachment() {
+        Vec3d savedPos = this.woodpecker.getAttachmentPos();
+        Direction savedFace = this.woodpecker.getAttachmentFace();
+        if (savedPos != null && savedFace != null) {
+            BlockPos logPos = BlockPos.ofFloored(savedPos.subtract(
+                    savedFace.getOffsetX() * ATTACHMENT_DISTANCE_FROM_LOG_CENTER, 0.0, savedFace.getOffsetZ() * ATTACHMENT_DISTANCE_FROM_LOG_CENTER));
+            if (this.isValidFace(logPos, savedFace)) {
+                this.targetLog = logPos;
+                this.targetFace = savedFace;
+                this.attachmentPos = savedPos;
+                return true;
+            }
+        }
+        this.woodpecker.clearAttachment();
+        return false;
     }
 
     private boolean findLog() {

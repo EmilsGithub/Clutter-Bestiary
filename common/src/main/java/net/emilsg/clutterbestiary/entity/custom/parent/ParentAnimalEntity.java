@@ -54,7 +54,7 @@ public abstract class ParentAnimalEntity extends AnimalEntity {
     public void tickMovement() {
         if (!this.getWorld().isClient) {
             Vec3d velocity = this.getVelocity();
-            boolean isMoving = velocity.lengthSquared() > 1.0E-7;
+            boolean isMoving = velocity.horizontalLengthSquared() > 1.0E-7;
             this.setMoving(isMoving);
         }
         super.tickMovement();

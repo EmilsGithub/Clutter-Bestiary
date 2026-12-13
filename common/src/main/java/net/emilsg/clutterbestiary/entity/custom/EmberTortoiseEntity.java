@@ -45,6 +45,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
+import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
 import net.minecraft.world.WorldView;
@@ -206,15 +207,15 @@ public class EmberTortoiseEntity extends ParentAnimalEntity {
     public ActionResult interactMob(PlayerEntity player, Hand hand) {
         ItemStack stackInHand = player.getStackInHand(hand);
         if (stackInHand.isOf(this.getShieldingRechargeItem())) {
+            if (this.getWorld().isClient) return ActionResult.SUCCESS;
             if (this.canShield()) {
                 this.startShielding();
-                player.playSound(SoundEvents.ITEM_FIRECHARGE_USE, 0.5F + random.nextFloat(), 0.75F);
-                player.swingHand(hand);
-                if (!player.getAbilities().creativeMode) stackInHand.decrement(1);
+                this.getWorld().playSound(null, this.getBlockPos(), SoundEvents.ITEM_FIRECHARGE_USE, SoundCategory.NEUTRAL, 0.5F + random.nextFloat(), 0.75F);
             } else {
-                int cooldown = this.getShieldingCooldown();
-                this.setShieldingCooldown(cooldown - 100);
+                this.setShieldingCooldown(Math.max(0, this.getShieldingCooldown() - 100));
             }
+            stackInHand.decrementUnlessCreative(1, player);
+            return ActionResult.SUCCESS;
         }
 
         return super.interactMob(player, hand);
@@ -353,6 +354,7 @@ public class EmberTortoiseEntity extends ParentAnimalEntity {
     }
 
     private void meltNearbyBlocks(World world) {
+        if (world.isClient || !world.getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)) return;
         BlockPos center = this.getBlockPos();
         int radius = 3;
         Map<Block, Block> smeltResults = new HashMap<>();

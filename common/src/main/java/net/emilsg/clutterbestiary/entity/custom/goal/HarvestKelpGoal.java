@@ -4,6 +4,7 @@ import net.emilsg.clutterbestiary.entity.custom.RiverTurtleEntity;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.ai.goal.MoveToTargetPosGoal;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldView;
 
@@ -19,7 +20,8 @@ public class HarvestKelpGoal extends MoveToTargetPosGoal {
 
     @Override
     public boolean canStart() {
-        return this.riverTurtleEntity.getWorld().isDay()
+        return this.riverTurtleEntity.getWorld().getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)
+                && this.riverTurtleEntity.getWorld().isDay()
                 && this.riverTurtleEntity.getRandom().nextFloat() <= this.chancePerTick
                 && this.findTargetPos();
     }

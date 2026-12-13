@@ -2,15 +2,9 @@ package net.emilsg.clutterbestiary.block.custom;
 
 import com.mojang.serialization.MapCodec;
 import net.emilsg.clutterbestiary.block.entity.ButterflyBottleBlockEntity;
-import net.emilsg.clutterbestiary.item.ModItems;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.NbtComponent;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NbtCompound;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.DirectionProperty;
 import net.minecraft.state.property.Properties;
@@ -19,7 +13,6 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
-import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 public class ButterflyBottleBlock extends HorizontalFacingBlock implements BlockEntityProvider {
@@ -35,23 +28,6 @@ public class ButterflyBottleBlock extends HorizontalFacingBlock implements Block
     public ButterflyBottleBlock(Settings settings) {
         super(settings.nonOpaque());
         this.setDefaultState(this.stateManager.getDefaultState().with(FACING, Direction.NORTH));
-    }
-
-    @Override
-    public void afterBreak(World world, PlayerEntity player, BlockPos pos, BlockState state, @Nullable BlockEntity be, ItemStack tool) {
-        super.afterBreak(world, player, pos, state, be, tool);
-
-        if (!world.isClient && be instanceof ButterflyBottleBlockEntity bottleBe) {
-            ItemStack stack = new ItemStack(ModItems.BUTTERFLY_IN_A_BOTTLE.get());
-
-            NbtCompound data = bottleBe.getButterflyData();
-            if (data != null) {
-                NbtComponent.set(DataComponentTypes.BUCKET_ENTITY_DATA, stack, data);
-            }
-            stack.applyComponentsFrom(bottleBe.createComponentMap());
-
-            dropStack(world, pos, stack);
-        }
     }
 
     @Override

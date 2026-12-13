@@ -48,7 +48,6 @@ public class ChameleonEntity extends ParentTameableEntity {
     private static final Ingredient BREEDING_INGREDIENT;
     private static final Item TAMING_ITEM = Items.APPLE;
     private static final TrackedData<Boolean> SITTING = DataTracker.registerData(ChameleonEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
-    private static final TrackedData<Boolean> ATTACKING = DataTracker.registerData(ChameleonEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
     static {
         BREEDING_INGREDIENT = Ingredient.ofItems(ModItems.BUTTERFLY_IN_A_BOTTLE.get());
@@ -76,7 +75,6 @@ public class ChameleonEntity extends ParentTameableEntity {
     protected void initDataTracker(DataTracker.Builder builder) {
         super.initDataTracker(builder);
         builder.add(SITTING, false);
-        builder.add(ATTACKING, false);
     }
 
     @Override
@@ -225,8 +223,8 @@ public class ChameleonEntity extends ParentTameableEntity {
             }
         }
 
-        if (isTamed() && !this.getWorld().isClient() && hand == Hand.MAIN_HAND && !(stackInHand.getItem() instanceof ButterflyBottleItem) && isOwner(player)) {
-            setSit(!isSitting());
+        if (isTamed() && hand == Hand.MAIN_HAND && !(stackInHand.getItem() instanceof ButterflyBottleItem) && isOwner(player)) {
+            if (!this.getWorld().isClient()) setSit(!isSitting());
             return ActionResult.SUCCESS;
         }
 
@@ -237,12 +235,8 @@ public class ChameleonEntity extends ParentTameableEntity {
         return super.interactMob(player, hand);
     }
 
-    public boolean isAttacking() {
-        return this.dataTracker.get(ATTACKING);
-    }
-
-    public void setAttacking(boolean attacking) {
-        this.dataTracker.set(ATTACKING, attacking);
+    public boolean isAlert() {
+        return this.hasNearbyEntity || this.isAttacking();
     }
 
     @Override
@@ -272,7 +266,6 @@ public class ChameleonEntity extends ParentTameableEntity {
                         this.getBoundingBox().expand(6.0),
                         entity -> entity != this && entity != this.getOwner()
                                 && !(entity instanceof ChameleonEntity) && !entity.isSneaking()).isEmpty();
-                this.setAttacking(this.hasNearbyEntity);
             }
 
             this.updateColorTransition(this.hasNearbyEntity);

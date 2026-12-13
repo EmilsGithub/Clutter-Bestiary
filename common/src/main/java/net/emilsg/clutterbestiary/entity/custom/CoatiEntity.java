@@ -36,6 +36,7 @@ import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.inventory.StackReference;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.ItemUsage;
 import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtList;
@@ -166,10 +167,13 @@ public class CoatiEntity extends ParentTameableEntity implements InventoryChange
     public void readCustomDataFromNbt(NbtCompound nbt) {
         super.readCustomDataFromNbt(nbt);
         this.dataTracker.set(VARIANT, nbt.getString("Variant"));
-        this.dataTracker.set(BURROW_POS, BlockPos.ofFloored(
+        BlockPos savedBurrowPos = BlockPos.ofFloored(
                 nbt.getDouble("BurrowPosX"),
                 nbt.getDouble("BurrowPosY"),
-                nbt.getDouble("BurrowPosZ")));
+                nbt.getDouble("BurrowPosZ"));
+        // (0, -1, 0) is the unset default, which some saves contain.
+        boolean burrowPosUnset = !nbt.contains("BurrowPosX") || savedBurrowPos.equals(new BlockPos(0, -1, 0));
+        this.dataTracker.set(BURROW_POS, burrowPosUnset ? this.getBlockPos() : savedBurrowPos);
         this.dataTracker.set(DAYS_FED_HONEY, nbt.getInt("DaysFedHoney"));
         this.setLastDayFedHoney(nbt.getLong("LastDayFedHoney"));
 
@@ -198,6 +202,7 @@ public class CoatiEntity extends ParentTameableEntity implements InventoryChange
                 }
             }
         }
+        this.updateWanderingGoal();
     }
 
     @Override
@@ -271,6 +276,7 @@ public class CoatiEntity extends ParentTameableEntity implements InventoryChange
                 }
 
                 coatiEntity.setVariant(variant);
+                coatiEntity.setBurrowPos(coatiEntity.getBlockPos());
             }
 
             this.breed(world, other, child);
@@ -450,12 +456,13 @@ public class CoatiEntity extends ParentTameableEntity implements InventoryChange
     public ActionResult interactMob(PlayerEntity player, Hand hand) {
         ItemStack stack = player.getStackInHand(hand);
 
-        if (this.isTamed() && this.isOwner(player) && !player.shouldCancelInteraction() && !ModUtil.inEitherHand(player, Items.CHEST) && !ModUtil.inEitherHand(player, Items.HONEY_BOTTLE)) {
+        if (this.isTamed() && this.isOwner(player) && !player.shouldCancelInteraction() && !ModUtil.inEitherHand(player, Items.CHEST) && !ModUtil.inEitherHand(player, Items.HONEY_BOTTLE) && !this.isBreedingItem(stack)) {
             this.setSit(!this.isSitting());
             return ActionResult.SUCCESS;
         }
 
         if (!this.isTamed() && stack.getItem() == this.getTamingItem() && this.isBaby() && !player.shouldCancelInteraction()) {
+            if (this.getWorld().isClient) return ActionResult.SUCCESS;
             stack.decrementUnlessCreative(1, player);
             this.tryTame(player);
             return ActionResult.SUCCESS;
@@ -493,8 +500,7 @@ public class CoatiEntity extends ParentTameableEntity implements InventoryChange
             this.setLastDayFedHoney(day);
 
             if (!player.getAbilities().creativeMode) {
-                stack.decrement(1);
-                player.giveItemStack(new ItemStack(Items.GLASS_BOTTLE));
+                player.setStackInHand(hand, ItemUsage.exchangeStack(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
             }
             return ActionResult.CONSUME;
         }

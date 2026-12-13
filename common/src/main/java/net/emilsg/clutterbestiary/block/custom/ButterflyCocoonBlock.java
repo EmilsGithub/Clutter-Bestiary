@@ -21,7 +21,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.IntProperty;
-import net.minecraft.util.ActionResult;
+import net.minecraft.util.ItemActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
@@ -79,7 +79,7 @@ public class ButterflyCocoonBlock extends BlockWithEntity {
     @Override
     @Deprecated
     public BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos) {
-        if (world.getBlockState(pos.up()).isAir()) {
+        if (direction == Direction.UP && !this.canPlaceAt(state, world, pos)) {
             return Blocks.AIR.getDefaultState();
         }
         return super.getStateForNeighborUpdate(state, direction, neighborState, world, pos, neighborPos);
@@ -132,21 +132,18 @@ public class ButterflyCocoonBlock extends BlockWithEntity {
     }
 
     @Override
-    protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
-        Hand hand = player.getActiveHand();
-        ItemStack heldItem = player.getStackInHand(hand);
-        if (world.isClient && heldItem.isOf(Items.SHEARS) && state.get(CAN_HATCH)) {
-            return ActionResult.SUCCESS;
+    protected ItemActionResult onUseWithItem(ItemStack heldItem, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
+        if (!heldItem.isOf(Items.SHEARS) || !state.get(CAN_HATCH)) {
+            return super.onUseWithItem(heldItem, state, world, pos, player, hand, hit);
         }
-        if (!world.isClient && heldItem.isOf(Items.SHEARS) && state.get(CAN_HATCH)) {
-            player.playSound(SoundEvents.ENTITY_SHEEP_SHEAR, 1.0f, 1.0f);
+        if (!world.isClient) {
+            world.playSound(null, pos, SoundEvents.ENTITY_SHEEP_SHEAR, SoundCategory.BLOCKS, 1.0f, 1.0f);
             if (!player.getAbilities().creativeMode) {
                 heldItem.damage(1, player, LivingEntity.getSlotForHand(hand));
             }
             world.setBlockState(pos, state.with(CAN_HATCH, false).with(HATCH, 0), Block.NOTIFY_ALL);
-            return ActionResult.SUCCESS;
         }
-        return super.onUse(state, world, pos, player, hit);
+        return ItemActionResult.success(world.isClient);
     }
 
     private ButterflyVariant getButterFlyVariant(ServerWorld world, BlockPos pos, Random random) {
@@ -190,11 +187,7 @@ public class ButterflyCocoonBlock extends BlockWithEntity {
     private boolean shouldHatchProgress(World world, BlockState state) {
         boolean isDay = world.isDay();
         boolean isNether = world.getDimensionEntry().matchesKey(DimensionTypes.THE_NETHER);
-        if ((isDay && state.get(CAN_HATCH)) || isNether) {
-            return true;
-        } else if (state.get(CAN_HATCH)) {
-            return world.random.nextInt(500) == 0;
-        }
-        return false;
+        if (!state.get(CAN_HATCH)) return false;
+        return isDay || isNether || world.random.nextInt(500) == 0;
     }
 }

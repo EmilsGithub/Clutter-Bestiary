@@ -4,6 +4,9 @@ import net.emilsg.clutterbestiary.entity.variants.ButterflyVariant;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.component.ComponentMap;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.NbtComponent;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.network.listener.ClientPlayPacketListener;
@@ -43,6 +46,21 @@ public class ButterflyBottleBlockEntity extends BlockEntity {
             butterflyData = nbt.getCompound("ButterflyData").copy();
         } else {
             butterflyData = new NbtCompound();
+        }
+    }
+
+    @Override
+    protected void readComponents(BlockEntity.ComponentsAccess components) {
+        super.readComponents(components);
+        NbtComponent data = components.get(DataComponentTypes.BUCKET_ENTITY_DATA);
+        if (data != null) this.butterflyData = data.copyNbt();
+    }
+
+    @Override
+    protected void addComponents(ComponentMap.Builder componentMapBuilder) {
+        super.addComponents(componentMapBuilder);
+        if (this.butterflyData != null && !this.butterflyData.isEmpty()) {
+            componentMapBuilder.add(DataComponentTypes.BUCKET_ENTITY_DATA, NbtComponent.of(this.butterflyData));
         }
     }
 

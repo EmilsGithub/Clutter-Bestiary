@@ -27,6 +27,11 @@ package net.emilsg.clutterbestiary.config;
  */
 public class Configs {
 
+    public static final String configVersion = ModConfigManager.register(
+            ModConfigManager.CONFIG_VERSION_KEY, ModConfigManager.CONFIG_VERSION,
+            "Used to update older config files. Do not change."
+    ).getKey();
+
     // Non-spawn configs remain as before.
     public static final String doTrinketsElytraFlight = ModConfigManager.register(
             "do_trinkets_elytra_flight", true,
@@ -63,7 +68,7 @@ public class Configs {
         ModConfigManager.registerSpawnConfig("stoat", true, 25, 2, 3);
         ModConfigManager.registerSpawnConfig("crocodile", true, 10, 1, 2);
         ModConfigManager.registerSpawnConfig("chorus_beetle", false, 10, 1, 2);
-        ModConfigManager.registerSpawnConfig("woodpecker", false, 10, 1, 2);
+        ModConfigManager.registerSpawnConfig("woodpecker", true, 10, 1, 2);
         ModConfigManager.registerSpawnConfig("arrowfish", true, 1, 1, 2);
     }
 

@@ -129,6 +129,7 @@ public class KoiEntity extends ParentFishEntity {
     @Override
     public void copyDataFromNbt(NbtCompound nbt) {
         super.copyDataFromNbt(nbt);
+        this.setBreedingAge(nbt.getInt("Age"));
 
         if (nbt.contains("BaseColor", NbtElement.STRING_TYPE)) {
             this.setBaseColorVariant(KoiBaseColorVariant.fromId(nbt.getString("BaseColor")));
@@ -259,6 +260,7 @@ public class KoiEntity extends ParentFishEntity {
             nbt.putString("PrimaryPatternColor", this.getPrimaryPatternColorVariant().getID());
             nbt.putString("SecondaryPatternType", this.getSecondaryPatternTypeVariant().getID());
             nbt.putString("SecondaryPatternColor", this.getSecondaryPatternColorVariant().getID());
+            nbt.putInt("Age", this.getBreedingAge());
         });
     }
 

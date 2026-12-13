@@ -12,6 +12,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldView;
 
@@ -28,7 +29,8 @@ public class BeaverStripBottomLogGoal extends MoveToTargetPosGoal {
 
     @Override
     public boolean canStart() {
-        return this.mob.getRandom().nextInt(100) == 0 && super.canStart();
+        return this.mob.getRandom().nextInt(100) == 0 && this.mob.getWorld().getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)
+                && super.canStart();
     }
 
     @Override

@@ -3,8 +3,6 @@ package net.emilsg.clutterbestiary.entity.custom;
 import net.emilsg.clutterbestiary.animation_handling.AnimationPlayback;
 import net.emilsg.clutterbestiary.entity.custom.goal.ButterflyDupeSporeBlossomGoal;
 import net.emilsg.clutterbestiary.entity.custom.goal.ButterflyEscapeFluidGoal;
-import net.emilsg.clutterbestiary.entity.custom.goal.ButterflyMateGoal;
-import net.emilsg.clutterbestiary.entity.custom.goal.ButterflyPlaceCocoonGoal;
 import net.emilsg.clutterbestiary.entity.custom.goal.ButterflyWanderNetherGoal;
 import net.emilsg.clutterbestiary.entity.custom.goal.ButterflyWanderOverworldGoal;
 import net.emilsg.clutterbestiary.entity.custom.parent.ParentAnimalEntity;
@@ -19,6 +17,7 @@ import net.minecraft.component.type.NbtComponent;
 import net.minecraft.entity.*;
 import net.minecraft.entity.ai.control.FlightMoveControl;
 import net.minecraft.entity.ai.control.LookControl;
+import net.minecraft.entity.ai.goal.AnimalMateGoal;
 import net.minecraft.entity.ai.goal.TemptGoal;
 import net.minecraft.entity.ai.pathing.BirdNavigation;
 import net.minecraft.entity.ai.pathing.EntityNavigation;
@@ -61,7 +60,6 @@ import java.time.LocalDate;
 public class ButterflyEntity extends ParentAnimalEntity {
     private static final int SPORE_BLOSSOM_DUPE_COOLDOWN_TICKS = 20 * 60 * 10;
     private static final Ingredient BREEDING_INGREDIENT = Ingredient.ofItems(Items.SUGAR);
-    private static final TrackedData<Boolean> HAS_COCOON = DataTracker.registerData(ButterflyEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
     private static final TrackedData<String> VARIANT = DataTracker.registerData(ButterflyEntity.class, TrackedDataHandlerRegistry.STRING);
     private static final TrackedData<Integer> FLYING_TYPE_VARIANT = DataTracker.registerData(ButterflyEntity.class, TrackedDataHandlerRegistry.INTEGER);
 
@@ -88,9 +86,7 @@ public class ButterflyEntity extends ParentAnimalEntity {
 
         if (spawnReason.equals(SpawnReason.SPAWN_EGG)) {
             variant = Util.getRandom(ButterflyVariant.values(), this.random);
-        }
-
-        if (registryEntry.isIn(BiomeTags.IS_OVERWORLD)) {
+        } else if (registryEntry.isIn(BiomeTags.IS_OVERWORLD)) {
             variant = ButterflyVariant.getRandom(true);
         } else if (registryEntry.isIn(BiomeTags.IS_NETHER)) {
             if (registryEntry.matchesKey(BiomeKeys.WARPED_FOREST)) {
@@ -118,7 +114,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
     @Override
     protected void initDataTracker(DataTracker.Builder builder) {
         super.initDataTracker(builder);
-        builder.add(HAS_COCOON, false);
         builder.add(VARIANT, ButterflyVariant.WHITE.getId());
         builder.add(FLYING_TYPE_VARIANT, 0);
     }
@@ -126,8 +121,7 @@ public class ButterflyEntity extends ParentAnimalEntity {
     @Override
     protected void initGoals() {
         this.goalSelector.add(0, new ButterflyEscapeFluidGoal(this));
-        this.goalSelector.add(1, new ButterflyMateGoal(this, 1.0));
-        this.goalSelector.add(2, new ButterflyPlaceCocoonGoal(this, 1.0));
+        this.goalSelector.add(1, new AnimalMateGoal(this, 1.0));
         this.goalSelector.add(3, new TemptGoal(this, 1.25, BREEDING_INGREDIENT, false));
         this.goalSelector.add(4, new ButterflyDupeSporeBlossomGoal(this, 1, SPORE_BLOSSOM_DUPE_COOLDOWN_TICKS));
         this.goalSelector.add(5, new ButterflyWanderNetherGoal(this));
@@ -144,10 +138,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
             this.setDupeTimer(nbt.getInt("DupeTimer"));
         }
 
-        if (nbt.contains("HasCocoon")) {
-            this.setHasCocoon(nbt.getBoolean("HasCocoon"));
-        }
-
         if (nbt.contains("Variant")) {
             this.setVariant(ButterflyVariant.fromId(nbt.getString("Variant")));
         }
@@ -156,7 +146,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
     @Override
     public void readCustomDataFromNbt(NbtCompound nbt) {
         super.readCustomDataFromNbt(nbt);
-        this.setHasCocoon(nbt.getBoolean("HasCocoon"));
         this.dataTracker.set(VARIANT, nbt.getString("Variant"));
         this.setDupeTimer(nbt.getInt("DupeTimer"));
         this.dataTracker.set(FLYING_TYPE_VARIANT, nbt.getInt("FlyingVariant"));
@@ -164,7 +153,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
 
     public void writeCustomDataToNbt(NbtCompound nbt) {
         super.writeCustomDataToNbt(nbt);
-        nbt.putBoolean("HasCocoon", this.hasCocoon());
         nbt.putString("Variant", this.getTypeVariant());
         nbt.putInt("DupeTimer", this.getDupeTimer());
         nbt.putInt("FlyingVariant", this.getFlyingTypeVariant());
@@ -242,11 +230,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
     }
 
     @Override
-    public boolean canEat() {
-        return super.canEat() && !this.hasCocoon();
-    }
-
-    @Override
     public boolean canSpawn(WorldAccess world, SpawnReason spawnReason) {
         return true;
     }
@@ -257,7 +240,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
             nbtCompound.putString("Variant", this.getTypeVariant());
             nbtCompound.putInt("FlyingVariant", this.getFlyingTypeVariant());
             nbtCompound.putInt("DupeTimer", this.getDupeTimer());
-            nbtCompound.putBoolean("HasCocoon", this.hasCocoon());
         });
     }
 
@@ -310,10 +292,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
         return false;
     }
 
-    public boolean hasCocoon() {
-        return this.dataTracker.get(HAS_COCOON);
-    }
-
     @Override
     public ActionResult interactMob(PlayerEntity player, Hand hand) {
         if (this.tryBottle(player, hand, this)) {
@@ -343,10 +321,6 @@ public class ButterflyEntity extends ParentAnimalEntity {
 
     public void setFlyingVariant(int flyingVariant) {
         this.dataTracker.set(FLYING_TYPE_VARIANT, flyingVariant);
-    }
-
-    public void setHasCocoon(boolean hasCocoon) {
-        this.dataTracker.set(HAS_COCOON, hasCocoon);
     }
 
     @Override

@@ -257,7 +257,8 @@ public abstract class AbstractNetherNewtEntity extends ParentTameableEntity impl
         BlockPos pos = this.getBlockPos();
         int fungiCount = this.getFungiCount();
 
-        if (stackInHand.getItem() instanceof ShearsItem && !world.isClient && fungiCount != 0) {
+        if (stackInHand.getItem() instanceof ShearsItem && fungiCount != 0) {
+            if (world.isClient) return ActionResult.SUCCESS;
             if (!player.getAbilities().creativeMode) stackInHand.damage(1, player, LivingEntity.getSlotForHand(hand));
             this.dropStack(new ItemStack(this.getFungusItem(), fungiCount));
             world.playSound(null, pos, SoundEvents.BLOCK_GROWING_PLANT_CROP, SoundCategory.BLOCKS, 1.0F, 1.0F);
@@ -300,8 +301,8 @@ public abstract class AbstractNetherNewtEntity extends ParentTameableEntity impl
             }
         }
 
-        if (isTamed() && !this.getWorld().isClient() && hand == Hand.MAIN_HAND && isOwner(player) && !isBreedingItem(stackInHand)) {
-            setSit(!isSitting());
+        if (isTamed() && hand == Hand.MAIN_HAND && isOwner(player) && !isBreedingItem(stackInHand)) {
+            if (!this.getWorld().isClient()) setSit(!isSitting());
             return ActionResult.SUCCESS;
         }
 

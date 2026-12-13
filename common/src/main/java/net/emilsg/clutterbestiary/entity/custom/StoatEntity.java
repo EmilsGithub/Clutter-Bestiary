@@ -137,6 +137,9 @@ public class StoatEntity extends ParentTameableEntity implements HandledEntityAn
     @Override
     public @Nullable PassiveEntity createChild(ServerWorld world, PassiveEntity entity) {
         StoatEntity child = ModEntityTypes.STOAT.get().create(world);
+        if (child != null && entity instanceof StoatEntity otherParent) {
+            child.setVariant(this.random.nextBoolean() ? this.getVariant() : otherParent.getVariant());
+        }
         if (child != null && this.isTamed() && this.getOwnerUuid() != null) {
             child.setOwnerUuid(this.getOwnerUuid());
             child.setTamed(true, true);
