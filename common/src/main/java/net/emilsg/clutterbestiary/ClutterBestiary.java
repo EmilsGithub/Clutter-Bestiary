@@ -8,6 +8,7 @@ import net.emilsg.clutterbestiary.config.ModConfigManager;
 import net.emilsg.clutterbestiary.entity.CommonEntityAttributeRegistry;
 import net.emilsg.clutterbestiary.entity.ModEntityTypes;
 import net.emilsg.clutterbestiary.item.ModItems;
+import net.emilsg.clutterbestiary.item.dispenser.ModDispenseBehaviors;
 import net.emilsg.clutterbestiary.menu.ModMenuTypes;
 import net.emilsg.clutterbestiary.network.VersionHandshake;
 import net.emilsg.clutterbestiary.sound.ModSoundEvents;
@@ -30,6 +31,7 @@ public final class ClutterBestiary {
         ModItemGroups.register();
         ModBlocks.register();
         ModItems.register();
+        ModDispenseBehaviors.register();
 
         ModBlockEntityTypes.register();
         ModEntityTypes.register();

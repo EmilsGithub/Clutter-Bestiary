@@ -221,5 +221,8 @@
   "translation.clutterbestiary.red_panda.name": "%1$s",
   "translation.clutterbestiary.red_panda.craving": " is currently craving: ",
   "translation.clutterbestiary.red_panda.is_staying": " is now staying near this area.",
-  "translation.clutterbestiary.red_panda.not_staying": " is now following the player."
+  "translation.clutterbestiary.red_panda.not_staying": " is now following the player.",
+  "tag.item.clutterbestiary.red_panda_breeding_food": "Red Panda Breeding Food",
+  "tag.item.clutterbestiary.red_panda_cravings": "Red Panda Cravings",
+  "tag.item.c.elytra": "Elytra"
 }

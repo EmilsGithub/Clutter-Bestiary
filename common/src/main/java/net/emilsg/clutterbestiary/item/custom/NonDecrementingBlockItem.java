@@ -2,8 +2,10 @@ package net.emilsg.clutterbestiary.item.custom;
 
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -13,7 +15,7 @@ import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -78,15 +80,18 @@ public class NonDecrementingBlockItem extends BlockItem {
                         }
                     }
 
-                    SoundType blockSoundGroup = blockState2.getSoundType();
-                    world.playSound(
-                            playerEntity,
-                            blockPos,
-                            this.getPlaceSound(blockState2),
-                            SoundSource.BLOCKS,
-                            (blockSoundGroup.getVolume() + 1.0F) / 2.0F,
-                            blockSoundGroup.getPitch() * 0.8F
-                    );
+                    BlockSoundSet blockSoundGroup = blockState2.getSounds(world);
+                    Holder<SoundEvent> placeSound = this.getPlaceSound(blockSoundGroup);
+                    if (placeSound != null) {
+                        world.playSound(
+                                playerEntity,
+                                blockPos,
+                                placeSound.value(),
+                                SoundSource.BLOCKS,
+                                (blockSoundGroup.volume() + 1.0F) / 2.0F,
+                                blockSoundGroup.pitch() * 0.8F
+                        );
+                    }
                     world.gameEvent(GameEvent.BLOCK_PLACE, blockPos, GameEvent.Context.of(playerEntity, blockState2));
                     return InteractionResult.SUCCESS;
                 }

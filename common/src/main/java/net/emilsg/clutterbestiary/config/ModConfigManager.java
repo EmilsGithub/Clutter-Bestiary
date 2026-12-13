@@ -27,6 +27,8 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
 import dev.architectury.platform.Platform;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -36,6 +38,9 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
@@ -125,27 +130,33 @@ public class ModConfigManager {
     /**
      * Loads the configuration from the global JSON file, updating registered entries
      * with the loaded values. If the configuration file is missing, empty, or corrupted, a new
-     * one is created with default values in the config folder.
+     * one is created with default values in the config folder. A broken file is backed up first.
      */
     public static void loadConfig() {
         Configs.initConfigs();
 
         Path configFile = getConfigFile();
         boolean needsSave = false;
+        boolean broken = false;
 
         if (Files.exists(configFile)) {
+            JsonObject jsonObject = null;
             try (BufferedReader reader = Files.newBufferedReader(configFile)) {
-                JsonObject jsonObject = GSON.fromJson(reader, JsonObject.class);
-
-                // If the file exists but cannot be parsed into a valid JSON object,
-                // reset all values to defaults and recreate the file.
-                if (jsonObject == null) {
-                    LOGGER.error("Config file was empty or invalid, recreating defaults.");
-                    resetConfigsInternal();
-                    saveConfig();
-                    return;
+                JsonElement root = JsonParser.parseReader(reader);
+                if (root.isJsonObject()) {
+                    jsonObject = root.getAsJsonObject();
+                } else {
+                    LOGGER.error("Config file {} is empty or not a JSON object.", configFile);
                 }
+            } catch (IOException | JsonParseException e) {
+                LOGGER.error("Failed to read config file: {}", configFile, e);
+            }
 
+            if (jsonObject == null) {
+                resetConfigsInternal();
+                broken = true;
+                needsSave = true;
+            } else {
                 for (Map.Entry<String, JsonElement> entry : jsonObject.entrySet()) {
                     ModConfigEntry<?> configEntry = CONFIG_ENTRIES.get(entry.getKey());
                     if (configEntry != null) {
@@ -162,6 +173,7 @@ public class ModConfigManager {
                         } catch (Exception e) {
                             LOGGER.error("Invalid value for key: {}. Using default value.", entry.getKey());
                             configEntry.resetToDefault();
+                            broken = true;
                             needsSave = true;
                         }
                     } else {
@@ -183,12 +195,14 @@ public class ModConfigManager {
                     migrateConfig(fileVersion);
                     needsSave = true;
                 }
-            } catch (IOException e) {
-                LOGGER.error("Failed to load config file: {}", configFile, e);
-                needsSave = true;
             }
         } else {
             needsSave = true;
+        }
+
+        // Never overwrite a broken file that couldn't be backed up.
+        if (broken && !backupBrokenConfig(configFile)) {
+            needsSave = false;
         }
 
         // Save the configuration file if changes were made or it didn't exist.
@@ -196,6 +210,28 @@ public class ModConfigManager {
             saveConfig();
         }
         rebuildSpawnSnapshots();
+    }
+
+    /**
+     * Copies a broken config file next to itself with a timestamped {@code .bak} name.
+     *
+     * @return Whether the backup was written.
+     */
+    private static boolean backupBrokenConfig(Path configFile) {
+        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss"));
+        Path backupFile = configFile.resolveSibling(CONFIG_FILE_NAME + "." + timestamp + ".bak");
+        try {
+            Files.copy(configFile, backupFile, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            LOGGER.error("THE CLUTTER: BESTIARY CONFIG FILE IS BROKEN and could not be backed up, so it was left unchanged. "
+                    + "Default values are used for the broken settings until {} is fixed.", configFile, e);
+            return false;
+        }
+
+        LOGGER.error("THE CLUTTER: BESTIARY CONFIG FILE IS BROKEN. The original was backed up to {}, "
+                + "and {} was rewritten with default values for the broken settings. "
+                + "Fix the backup and copy it back to restore your settings.", backupFile, configFile);
+        return true;
     }
 
     /**

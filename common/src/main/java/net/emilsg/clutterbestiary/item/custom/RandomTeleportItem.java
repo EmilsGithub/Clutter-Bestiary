@@ -38,7 +38,7 @@ public class RandomTeleportItem extends Item {
 
             for (int i = 0; i < 16; ++i) {
                 double g = user.getX() + (user.getRandom().nextDouble() - 0.5) * maxTeleportDistance;
-                double h = Mth.clamp(user.getY() + (double) (user.getRandom().nextInt(16) - 8), world.getMinY(), world.getMinY() + ((ServerLevel) world).getLogicalHeight() - 1);
+                double h = Math.clamp(user.getY() + (double) (user.getRandom().nextInt(16) - 8), world.getMinY(), world.getMinY() + ((ServerLevel) world).getLogicalHeight() - 1);
                 double j = user.getZ() + (user.getRandom().nextDouble() - 0.5) * maxTeleportDistance;
                 if (user.isPassenger()) {
                     user.stopRiding();

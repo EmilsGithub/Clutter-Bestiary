@@ -131,7 +131,7 @@ public class ChorusBeetleModel<T extends ChorusBeetleEntity> extends BestiaryMod
         }
 
 		if (entity.getAnimationController().getState() != ChorusBeetleAnimationState.FLYING && entity.getAnimationController().getState() != ChorusBeetleAnimationState.HOVERING) {
-        	float turnAmount = Mth.clamp(Mth.wrapDegrees(entity.yBodyRot - entity.yBodyRotO) / FULL_TURN_RATE, -1.0f, 1.0f);
+        	float turnAmount = Math.clamp(Mth.wrapDegrees(entity.yBodyRot - entity.yBodyRotO) / FULL_TURN_RATE, -1.0f, 1.0f);
         	float turnSwing = Mth.cos(animationProgress * TURN_LEG_ANIMATION_SPEED) * turnAmount * TURN_LEG_ANIMATION_AMOUNT;
         	this.frontLeftLeg.xRot += turnSwing;
         	this.middleLeftLeg.xRot -= turnSwing;

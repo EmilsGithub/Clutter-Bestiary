@@ -117,7 +117,7 @@ public class ButterflyBottleItem extends NonDecrementingBlockItem {
         if (world instanceof ServerLevel) {
             this.spawnEntity((ServerLevel) world, stack, pos);
             world.gameEvent(player, GameEvent.ENTITY_PLACE, pos);
-            world.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.NEUTRAL);
+            world.playSound(null, pos, SoundEvents.WOOL.placeSound().orElseThrow().value(), SoundSource.NEUTRAL);
             player.setItemInHand(hand, getEmptiedStack(stack, player));
         }
         return InteractionResult.SUCCESS;

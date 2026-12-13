@@ -64,7 +64,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 import org.jetbrains.annotations.Nullable;
@@ -244,7 +244,7 @@ public abstract class AbstractNetherNewtEntity extends ParentTameableEntity impl
     }
 
     public void setFungiCount(int count) {
-        this.entityData.set(FUNGI, Mth.clamp(count, 0, 5));
+        this.entityData.set(FUNGI, Math.clamp(count, 0, 5));
     }
 
     public float getNewtSize() {
@@ -347,7 +347,7 @@ public abstract class AbstractNetherNewtEntity extends ParentTameableEntity impl
         return this.entityData.get(SITTING);
     }
 
-    // AgeableMob#setBaby is final now; babies get their random traits when their age first turns negative.
+    // AgeableMob#setBaby is final, so babies get their random traits when their age first turns negative.
     @Override
     public void setAge(int age) {
         if (age < 0 && this.getAge() >= 0 && !this.level().isClientSide()) {
@@ -420,8 +420,8 @@ public abstract class AbstractNetherNewtEntity extends ParentTameableEntity impl
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        SoundType blockSoundGroup = state.getSoundType();
-        this.playSound(blockSoundGroup.getStepSound(), blockSoundGroup.getVolume() * 0.05F, blockSoundGroup.getPitch());
+        BlockSoundSet blockSoundGroup = state.getSounds(this.level());
+        blockSoundGroup.stepSound().ifPresent(stepSound -> this.playSound(stepSound, blockSoundGroup.volume() * 0.05F, blockSoundGroup.pitch()));
     }
 
     @Override

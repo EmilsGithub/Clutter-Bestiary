@@ -22,11 +22,10 @@ import java.util.function.Function;
 /**
  * Base for the Bestiary entity models.
  * <p>
- * Keeps the pre-render-state animation entry point ({@link #setupAnim(LivingEntity, float, float, float, float, float)})
- * so the authored keyframe logic stays unchanged, and bakes {@link AnimationDefinition}s against this model's root on
- * first use. Baby transforms that used to live in {@code renderToBuffer} are described here and applied by the
- * renderer ({@link #getBabyScale()}, {@link #getBabyYOffset()}) and in {@link #setupAnim(BestiaryRenderState)} for
- * the enlarged baby head.
+ * Models animate from the entity itself through {@link #setupAnim(LivingEntity, float, float, float, float, float)},
+ * and {@link AnimationDefinition}s are baked against this model's root on first use. Baby transforms are described
+ * here and applied by the renderer ({@link #getBabyScale()}, {@link #getBabyYOffset()}) and in
+ * {@link #setupAnim(BestiaryRenderState)} for the enlarged baby head.
  */
 public abstract class BestiaryEntityModel<E extends LivingEntity> extends EntityModel<BestiaryRenderState<E>> {
     private static final Vector3f BABY_HEAD_SCALE = new Vector3f(0.6F, 0.6F, 0.6F);
@@ -84,8 +83,8 @@ public abstract class BestiaryEntityModel<E extends LivingEntity> extends Entity
     }
 
     /**
-     * Bakes an animation against this model, skipping bones the model doesn't have (as 1.21.1 did), so that e.g. baby
-     * models can share the adult animations.
+     * Bakes an animation against this model, skipping bones the model doesn't have, so baby models can share the adult
+     * animations.
      */
     protected KeyframeAnimation bake(AnimationDefinition definition) {
         return this.bakedAnimations.computeIfAbsent(definition, def -> {

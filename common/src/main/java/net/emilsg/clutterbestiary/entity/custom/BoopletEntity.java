@@ -63,7 +63,7 @@ public class BoopletEntity extends ParentAnimalEntity implements Shearable {
         this.setPathfindingMalus(PathType.FIRE_IN_NEIGHBOR, -1.0F);
         this.setPathfindingMalus(PathType.WATER, -2.0F);
         this.setPathfindingMalus(PathType.WATER_BORDER, 16.0F);
-        this.setPathfindingMalus(PathType.COCOA, -1.0F);
+        this.setPathfindingMalus(PathType.AVOID_IN_AIR, -1.0F);
         this.setPathfindingMalus(PathType.FENCE, -1.0F);
     }
 

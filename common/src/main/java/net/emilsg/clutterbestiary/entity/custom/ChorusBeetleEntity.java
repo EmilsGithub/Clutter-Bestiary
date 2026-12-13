@@ -470,7 +470,7 @@ public class ChorusBeetleEntity extends ParentAnimalEntity implements HandledEnt
         Vec3 end = start.add(0.0, -GROUND_CHECK_DISTANCE, 0.0);
         BlockHitResult hit = this.level().clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         double distance = hit.getType() == HitResult.Type.MISS ? GROUND_CHECK_DISTANCE : start.y - hit.getLocation().y;
-        double heightFactor = Mth.clamp(distance / MAX_LANDING_ANIMATION_SPEED_HEIGHT, 0.0, 1.0);
+        double heightFactor = Math.clamp(distance / MAX_LANDING_ANIMATION_SPEED_HEIGHT, 0.0, 1.0);
         this.landingAnimationSpeed = Mth.lerp(heightFactor, MIN_LANDING_ANIMATION_SPEED, MAX_LANDING_ANIMATION_SPEED);
         return this.landingAnimationSpeed;
     }

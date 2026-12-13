@@ -17,8 +17,8 @@ public abstract class ParentTameableModel<T extends ParentTameableEntity> extend
 
     protected void setHeadAngles(LivingEntity entity, float headYaw, float headPitch, float animationProgress) {
         if (getHeadPart() == null) return;
-        headYaw = Mth.clamp(headYaw, -30.0F, 30.0F);
-        headPitch = Mth.clamp(headPitch, -25.0F, 45.0F);
+        headYaw = Math.clamp(headYaw, -30.0F, 30.0F);
+        headPitch = Math.clamp(headPitch, -25.0F, 45.0F);
 
         getHeadPart().yRot = headYaw * 0.017453292F;
         getHeadPart().xRot = headPitch * 0.017453292F;

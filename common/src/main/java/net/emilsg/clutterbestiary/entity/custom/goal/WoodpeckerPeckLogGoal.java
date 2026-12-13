@@ -107,7 +107,7 @@ public class WoodpeckerPeckLogGoal extends Goal {
         this.woodpecker.setPecking(true);
         int peckingTicks = this.activityTicks - ATTACHED_IDLE_TICKS;
         if (peckingTicks % PECK_SOUND_INTERVAL_TICKS == PECK_SOUND_OFFSET_TICKS) {
-            this.woodpecker.playSound(SoundEvents.WOOD_HIT, 0.5f, 0.9f + this.woodpecker.getRandom().nextFloat() * 0.2f);
+            this.woodpecker.playSound(SoundEvents.WOOD.hitSound().orElseThrow().value(), 0.5f, 0.9f + this.woodpecker.getRandom().nextFloat() * 0.2f);
             if (this.woodpecker.level() instanceof ServerLevel serverWorld) this.spawnPeckParticles(serverWorld);
         }
     }

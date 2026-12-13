@@ -14,7 +14,7 @@ import net.minecraft.resources.Identifier;
 
 /**
  * Newt size is stored in the SCALE attribute, which the living entity renderer already applies to the model and
- * shadow, so this renderer doesn't scale by it again (that squared the size and let babies outgrow small adults).
+ * shadow, so this renderer doesn't scale by it again.
  */
 public abstract class AbstractNetherNewtRenderer extends BestiaryMobRenderer<AbstractNetherNewtEntity, ParentTameableModel<AbstractNetherNewtEntity>> {
 

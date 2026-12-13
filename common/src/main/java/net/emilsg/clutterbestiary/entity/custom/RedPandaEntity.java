@@ -368,7 +368,7 @@ public class RedPandaEntity extends ParentTameableEntity implements HandledEntit
                     this.doTame(player);
                 } else {
                     this.level().broadcastEntityEvent(this, EntityEvent.VILLAGER_HAPPY);
-                    this.makeSound(SoundEvents.CAT_SOUNDS.get(CatSoundVariants.SoundSet.CLASSIC).adultSounds().eatSound().value());
+                    SoundEvents.CAT_SOUNDS.get(CatSoundVariants.SoundSet.CLASSIC).adultSounds().eatSound().ifPresent(sound -> this.makeSound(sound.value()));
                     this.setRandomCraving();
                 }
                 return InteractionResult.SUCCESS_SERVER;

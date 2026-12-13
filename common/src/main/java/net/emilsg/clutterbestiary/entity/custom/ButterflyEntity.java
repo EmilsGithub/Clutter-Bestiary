@@ -42,7 +42,7 @@ import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
@@ -85,7 +85,7 @@ public class ButterflyEntity extends ParentAnimalEntity {
         this.setPathfindingMalus(PathType.LAVA, -1.0F);
         this.setPathfindingMalus(PathType.WATER, -1.0F);
         this.setPathfindingMalus(PathType.WATER_BORDER, 32.0F);
-        this.setPathfindingMalus(PathType.COCOA, -1.0F);
+        this.setPathfindingMalus(PathType.AVOID_IN_AIR, -1.0F);
         this.setPathfindingMalus(PathType.FENCE, -1.0F);
     }
 
@@ -369,19 +369,20 @@ public class ButterflyEntity extends ParentAnimalEntity {
         return birdNavigation;
     }
 
-    protected void checkFallDamage(double heightDifference, boolean onGround, BlockState state, BlockPos landedPosition) {
+    @Override
+    protected void checkFallDamage(boolean onGround, BlockState state, BlockPos landedPosition) {
     }
 
     @Nullable
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.WOOL_BREAK;
+        return SoundEvents.WOOL.breakSound().orElseThrow().value();
     }
 
     @Nullable
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.WOOL_HIT;
+        return SoundEvents.WOOL.hitSound().orElseThrow().value();
     }
 
     @Override
@@ -413,7 +414,7 @@ public class ButterflyEntity extends ParentAnimalEntity {
         return false;
     }
 
-    static class ButterflyLookControl extends LookControl {
+    static class ButterflyLookControl extends StandardLookControl {
         ButterflyLookControl(Mob entity) {
             super(entity);
         }

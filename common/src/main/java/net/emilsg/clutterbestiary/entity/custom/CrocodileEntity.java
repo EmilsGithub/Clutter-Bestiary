@@ -93,7 +93,7 @@ public class CrocodileEntity extends ParentTameableEntity implements IEggLayingA
         super(entityType, world);
         this.setPathfindingMalus(PathType.FIRE_IN_NEIGHBOR, -1.0F);
         this.setPathfindingMalus(PathType.FIRE, -1.0F);
-        this.setPathfindingMalus(PathType.COCOA, -1.0F);
+        this.setPathfindingMalus(PathType.AVOID_IN_AIR, -1.0F);
         this.setPathfindingMalus(PathType.WATER, 0.0F);
 
         this.moveControl = new CrocodileMoveControl(this);
@@ -367,12 +367,12 @@ public class CrocodileEntity extends ParentTameableEntity implements IEggLayingA
         boolean swimming = this.isAlive() && this.isInWater();
         AnimationPlayback.updateLoop(this, this.swimAnimationState, swimming);
         Vec3 velocity = this.getDeltaMovement();
-        float speed = swimming ? Mth.clamp((float) velocity.length() * 5.0f, 0.0f, 1.0f) : 0.0f;
+        float speed = swimming ? Math.clamp((float) velocity.length() * 5.0f, 0.0f, 1.0f) : 0.0f;
         this.swimAmount = Mth.lerp(0.2f, this.swimAmount, speed);
         this.swimBlend = Mth.approach(this.swimBlend, swimming ? 1.0f : 0.0f, 0.1f);
         double verticalSpeed = Math.copySign(Math.max(Math.abs(velocity.y) - 0.01, 0.0), velocity.y);
         float targetPitch = swimming ? (float) Mth.atan2(-verticalSpeed, Math.max(velocity.horizontalDistance(), 0.04)) : 0.0f;
-        this.swimPitch = Mth.lerp(0.15f, this.swimPitch, Mth.clamp(targetPitch, -0.35f, 0.35f) * this.swimAmount);
+        this.swimPitch = Mth.lerp(0.15f, this.swimPitch, Math.clamp(targetPitch, -0.35f, 0.35f) * this.swimAmount);
     }
 
     public float getSwimBlend(float tickDelta) {

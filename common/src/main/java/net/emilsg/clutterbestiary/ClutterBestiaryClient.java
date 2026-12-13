@@ -2,32 +2,45 @@ package net.emilsg.clutterbestiary;
 
 import dev.architectury.registry.client.level.entity.EntityModelLayerRegistry;
 import dev.architectury.registry.client.level.entity.EntityRendererRegistry;
-import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
-import dev.architectury.registry.client.gui.MenuScreenRegistry;
+import dev.architectury.registry.registries.DeferredRegister;
+import net.emilsg.clutterbestiary.block.entity.ButterflyBottleBlockEntity;
 import net.emilsg.clutterbestiary.block.entity.ModBlockEntityTypes;
 import net.emilsg.clutterbestiary.block.entity.renderer.ButterflyBottleBlockEntityRenderer;
+import net.emilsg.clutterbestiary.entity.client.BucketEntityVariantProperty;
 import net.emilsg.clutterbestiary.entity.ModEntityTypes;
 import net.emilsg.clutterbestiary.entity.client.layer.ModModelLayers;
 import net.emilsg.clutterbestiary.entity.client.model.*;
 import net.emilsg.clutterbestiary.entity.client.render.*;
 import net.emilsg.clutterbestiary.menu.ModMenuTypes;
+import net.emilsg.clutterbestiary.menu.handler.CoatiScreenHandler;
 import net.emilsg.clutterbestiary.menu.screen.CoatiInventoryScreen;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty;
 
 public final class ClutterBestiaryClient {
+    // Client registry entries must use the same id as the menu type or block entity type they belong to.
+    private static final DeferredRegister<MenuScreens.ScreenConstructor<?, ?>> MENU_SCREENS = DeferredRegister.create(ClutterBestiary.MOD_ID, ClientRegistries.MENU_SCREEN);
+    private static final DeferredRegister<BlockEntityRendererProvider<?, ?>> BLOCK_ENTITY_RENDERERS = DeferredRegister.create(ClutterBestiary.MOD_ID, ClientRegistries.BLOCK_ENTITY_RENDERER);
+    private static final DeferredRegister<SelectItemModelProperty.Type<?, ?>> SELECT_ITEM_MODEL_PROPERTIES = DeferredRegister.create(ClutterBestiary.MOD_ID, ClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE);
+
+    static {
+        MENU_SCREENS.register(ModMenuTypes.COATI.getId(), () -> (MenuScreens.ScreenConstructor<CoatiScreenHandler, CoatiInventoryScreen>) CoatiInventoryScreen::new);
+        BLOCK_ENTITY_RENDERERS.register(ModBlockEntityTypes.BUTTERFLY_IN_A_BOTTLE.getId(), () -> (BlockEntityRendererProvider<ButterflyBottleBlockEntity, ButterflyBottleBlockEntityRenderer.State>) ButterflyBottleBlockEntityRenderer::new);
+        SELECT_ITEM_MODEL_PROPERTIES.register(BucketEntityVariantProperty.ID, () -> BucketEntityVariantProperty.TYPE);
+    }
 
     public static void init() {
         registerEntityRenderers();
         registerEntityModelLayers();
-        registerScreens();
-        registerClientSetup();
+        registerClientRegistryEntries();
     }
 
-    public static void registerClientSetup() {
-        registerBlockEntityRenderers();
-    }
-
-    public static void registerBlockEntityRenderers() {
-        BlockEntityRendererRegistry.register(ModBlockEntityTypes.BUTTERFLY_IN_A_BOTTLE.get(), ButterflyBottleBlockEntityRenderer::new);
+    public static void registerClientRegistryEntries() {
+        MENU_SCREENS.register();
+        BLOCK_ENTITY_RENDERERS.register();
+        SELECT_ITEM_MODEL_PROPERTIES.register();
     }
 
     public static void registerEntityRenderers() {
@@ -107,9 +120,5 @@ public final class ClutterBestiaryClient {
         EntityModelLayerRegistry.register(ModModelLayers.CHORUS_BEETLE, ChorusBeetleModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.WOODPECKER, WoodpeckerModel::getTexturedModelData);
         EntityModelLayerRegistry.register(ModModelLayers.ARROWFISH, ArrowfishModel::getTexturedModelData);
-    }
-
-    public static void registerScreens() {
-        MenuScreenRegistry.registerScreenFactory(ModMenuTypes.COATI.get(), CoatiInventoryScreen::new);
     }
 }

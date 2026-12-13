@@ -641,7 +641,7 @@ public class KoiEntity extends ParentFishEntity {
      */
     public void inheritAdultSize(float parentAverageSize) {
         float variation = (this.random.nextFloat() * 2.0F - 1.0F) * BRED_SIZE_VARIATION;
-        this.inheritedAdultSize = Mth.clamp(parentAverageSize + variation, MIN_BRED_SIZE, MAX_BRED_SIZE);
+        this.inheritedAdultSize = Math.clamp(parentAverageSize + variation, MIN_BRED_SIZE, MAX_BRED_SIZE);
     }
 
     public float getKoiSize() {

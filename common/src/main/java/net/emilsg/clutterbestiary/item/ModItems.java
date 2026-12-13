@@ -8,8 +8,10 @@ import net.emilsg.clutterbestiary.block.ModBlocks;
 import net.emilsg.clutterbestiary.entity.ModEntityTypes;
 import net.emilsg.clutterbestiary.entity.variants.EchofinVariant;
 import net.emilsg.clutterbestiary.item.custom.*;
+import net.emilsg.clutterbestiary.item.dispenser.ModDispenseBehaviors;
 import net.emilsg.clutterbestiary.util.ModItemGroups;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -43,15 +45,15 @@ public class ModItems {
     public static final RegistrySupplier<Item> RAW_VENISON_RIBS = registerItem("raw_venison_ribs", properties -> new Item(properties.food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.2f).build()).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
     public static final RegistrySupplier<Item> COOKED_VENISON_RIBS = registerItem("cooked_venison_ribs", properties -> new Item(properties.food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.4f).build()).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
     public static final RegistrySupplier<Item> KOI = registerItem("koi", properties -> new Item(properties.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).build()).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
-    public static final RegistrySupplier<Item> ARROWFISH = registerItem("arrowfish", properties -> new ArrowfishItem(properties.arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
+    public static final RegistrySupplier<Item> ARROWFISH = registerItem("arrowfish", properties -> new ArrowfishItem(properties.dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
 
-    public static final RegistrySupplier<Item> LEVITATING_ECHOFIN_BUCKET = registerItem("levitating_echofin_bucket", properties -> new EchofinBucketItem(properties.craftRemainder(Items.BUCKET).stacksTo(1).arch$tab(ModItemGroups.CLUTTER_BESTIARY), EchofinVariant.LEVITATING));
-    public static final RegistrySupplier<Item> CHORUS_ECHOFIN_BUCKET = registerItem("chorus_echofin_bucket", properties -> new EchofinBucketItem(properties.craftRemainder(Items.BUCKET).stacksTo(1).arch$tab(ModItemGroups.CLUTTER_BESTIARY), EchofinVariant.CHORUS));
-    public static final RegistrySupplier<Item> SEAHORSE_BUCKET = registerItem("seahorse_bucket", properties -> new SeahorseBucketItem(ModEntityTypes.SEAHORSE, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties.stacksTo(1).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
-    public static final RegistrySupplier<Item> RIVER_TURTLE_BUCKET = registerItem("river_turtle_bucket", properties -> new RiverTurtleBucketItem(ModEntityTypes.RIVER_TURTLE, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties.stacksTo(1).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
-    public static final RegistrySupplier<Item> KOI_BUCKET = registerItem("koi_bucket", properties -> new KoiBucketItem(ModEntityTypes.KOI, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties.stacksTo(1).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
-    public static final RegistrySupplier<Item> JELLYFISH_BUCKET = registerItem("jellyfish_bucket", properties -> new JellyfishBucketItem(ModEntityTypes.JELLYFISH, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties.stacksTo(1).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
-    public static final RegistrySupplier<Item> ARROWFISH_BUCKET = registerItem("arrowfish_bucket", properties -> new ArrowfishBucketItem(ModEntityTypes.ARROWFISH, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties.stacksTo(1).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
+    public static final RegistrySupplier<Item> LEVITATING_ECHOFIN_BUCKET = registerItem("levitating_echofin_bucket", properties -> new EchofinBucketItem(properties.craftRemainder(Items.BUCKET).stacksTo(1).dispensed(ModDispenseBehaviors.ECHOFIN_BUCKET).arch$tab(ModItemGroups.CLUTTER_BESTIARY), EchofinVariant.LEVITATING));
+    public static final RegistrySupplier<Item> CHORUS_ECHOFIN_BUCKET = registerItem("chorus_echofin_bucket", properties -> new EchofinBucketItem(properties.craftRemainder(Items.BUCKET).stacksTo(1).dispensed(ModDispenseBehaviors.ECHOFIN_BUCKET).arch$tab(ModItemGroups.CLUTTER_BESTIARY), EchofinVariant.CHORUS));
+    public static final RegistrySupplier<Item> SEAHORSE_BUCKET = registerItem("seahorse_bucket", properties -> new SeahorseBucketItem(ModEntityTypes.SEAHORSE, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties.stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
+    public static final RegistrySupplier<Item> RIVER_TURTLE_BUCKET = registerItem("river_turtle_bucket", properties -> new RiverTurtleBucketItem(ModEntityTypes.RIVER_TURTLE, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties.stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
+    public static final RegistrySupplier<Item> KOI_BUCKET = registerItem("koi_bucket", properties -> new KoiBucketItem(ModEntityTypes.KOI, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties.stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
+    public static final RegistrySupplier<Item> JELLYFISH_BUCKET = registerItem("jellyfish_bucket", properties -> new JellyfishBucketItem(ModEntityTypes.JELLYFISH, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties.stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
+    public static final RegistrySupplier<Item> ARROWFISH_BUCKET = registerItem("arrowfish_bucket", properties -> new ArrowfishBucketItem(ModEntityTypes.ARROWFISH, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties.stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET).arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
 
     public static final RegistrySupplier<Item> BUTTERFLY_COCOON = registerItem("butterfly_cocoon", properties -> new ModAliasedBlockItem(ModBlocks.BUTTERFLY_COCOON, properties.arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
     public static final RegistrySupplier<Item> KIWI_BIRD_EGG = registerItem("kiwi_bird_egg", properties -> new ModAliasedBlockItem(ModBlocks.KIWI_BIRD_EGG, properties.arch$tab(ModItemGroups.CLUTTER_BESTIARY)));
@@ -150,7 +152,8 @@ public class ModItems {
                 .durability(432)
                 .repairable(BUTTERFLY_IN_A_BOTTLE.get())
                 .component(DataComponents.GLIDER, Unit.INSTANCE)
-                .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST).setEquipSound(SoundEvents.ARMOR_EQUIP_ELYTRA).setAsset(asset).setDamageOnHurt(false).build());
+                .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST).setEquipSound(SoundEvents.ARMOR_EQUIP_ELYTRA).setAsset(asset).setDamageOnHurt(false).build())
+                .dispensed(DispenseBehaviorIds.EQUIPMENT);
     }
 
     public static void register() {

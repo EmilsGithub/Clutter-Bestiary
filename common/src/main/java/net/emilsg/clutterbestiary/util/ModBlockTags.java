@@ -39,7 +39,8 @@ public class ModBlockTags {
     public static final TagKey<Block> WOODPECKERS_SPAWN_ON = create(ClutterBestiary.MOD_ID, "woodpeckers_spawn_on");
     public static final TagKey<Block> ARROWFISH_SPAWN_ON = create(ClutterBestiary.MOD_ID, "arrowfish_spawn_on");
 
-    public static final TagKey<Block> WOODS = create("c", "woods");
+    public static final TagKey<Block> NATURAL_LOGS = create("c", "natural_logs");
+    public static final TagKey<Block> NATURAL_WOODS = create("c", "natural_woods");
     public static final TagKey<Block> STRIPPED_WOODS = create("c", "stripped_woods");
     public static final TagKey<Block> STRIPPED_LOGS = create("c", "stripped_logs");
 

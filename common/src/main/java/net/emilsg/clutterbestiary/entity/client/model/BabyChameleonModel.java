@@ -107,8 +107,8 @@ public class BabyChameleonModel<T extends ChameleonEntity> extends ParentTameabl
         float maxPitch = isAttacking ? 60.0F : 45.0F;
         float minPitch = isAttacking ? -45.0F : -25.0F;
 
-        headYaw = Mth.clamp(headYaw, minYaw, maxYaw);
-        headPitch = Mth.clamp(headPitch, minPitch, maxPitch);
+        headYaw = Math.clamp(headYaw, minYaw, maxYaw);
+        headPitch = Math.clamp(headPitch, minPitch, maxPitch);
 
         getHeadPart().yRot = headYaw * 0.017453292F;
         getHeadPart().xRot = headPitch * 0.017453292F;

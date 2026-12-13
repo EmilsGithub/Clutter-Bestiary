@@ -31,7 +31,9 @@ public class EntityTagDataGenerator extends FabricTagsProvider.EntityTypeTagsPro
                         ModEntityTypes.MANTA_RAY.get().builtInRegistryHolder().key(),
                         ModEntityTypes.KOI.get().builtInRegistryHolder().key(),
                         ModEntityTypes.SEAHORSE.get().builtInRegistryHolder().key(),
-                        ModEntityTypes.KOI_EGGS.get().builtInRegistryHolder().key()
+                        ModEntityTypes.KOI_EGGS.get().builtInRegistryHolder().key(),
+                        ModEntityTypes.ARROWFISH.get().builtInRegistryHolder().key(),
+                        ModEntityTypes.RIVER_TURTLE.get().builtInRegistryHolder().key()
                 );
 
         this.builder(EntityTypeTags.ARTHROPOD).add(

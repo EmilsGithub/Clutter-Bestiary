@@ -35,7 +35,7 @@ import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
@@ -75,7 +75,7 @@ public class EchofinEntity extends ParentAnimalEntity {
         this.setPathfindingMalus(PathType.FIRE_IN_NEIGHBOR, -1.0F);
         this.setPathfindingMalus(PathType.WATER, -1.0F);
         this.setPathfindingMalus(PathType.WATER_BORDER, 16.0F);
-        this.setPathfindingMalus(PathType.COCOA, -1.0F);
+        this.setPathfindingMalus(PathType.AVOID_IN_AIR, -1.0F);
         this.setPathfindingMalus(PathType.FENCE, -1.0F);
     }
 
@@ -316,7 +316,8 @@ public class EchofinEntity extends ParentAnimalEntity {
         return birdNavigation;
     }
 
-    protected void checkFallDamage(double heightDifference, boolean onGround, BlockState state, BlockPos landedPosition) {
+    @Override
+    protected void checkFallDamage(boolean onGround, BlockState state, BlockPos landedPosition) {
     }
 
     @Nullable
@@ -351,7 +352,7 @@ public class EchofinEntity extends ParentAnimalEntity {
     private void teleportPlayer(Player player, Level world) {
         for (int i = 0; i < 16; ++i) {
             double x = player.getX() + (player.level().getRandom().nextDouble() - 0.5) * 512.0;
-            double y = Mth.clamp(player.getY() + (double) (player.level().getRandom().nextInt(16) - 8), world.getMinY(), world.getMinY() + ((ServerLevel) world).getLogicalHeight() - 1);
+            double y = Math.clamp(player.getY() + (double) (player.level().getRandom().nextInt(16) - 8), world.getMinY(), world.getMinY() + ((ServerLevel) world).getLogicalHeight() - 1);
             double z = player.getZ() + (player.level().getRandom().nextDouble() - 0.5) * 512.0;
             if (player.isPassenger()) {
                 player.stopRiding();
@@ -366,7 +367,7 @@ public class EchofinEntity extends ParentAnimalEntity {
         }
     }
 
-    private static class EchofinLookControl extends LookControl {
+    private static class EchofinLookControl extends StandardLookControl {
         EchofinLookControl(Mob entity) {
             super(entity);
         }

@@ -87,8 +87,8 @@ public class WoodpeckerModel extends BestiaryEntityModel<WoodpeckerEntity> {
         ANIMATIONS.apply(entity, entity.getAnimationController(), animationProgress, this::animate);
 
         if (entity.getAnimationController().getState() == WoodpeckerAnimationState.GROUND_IDLE) {
-            this.head.yRot = Mth.clamp(headYaw, -30.0f, 30.0f) * Mth.DEG_TO_RAD;
-            this.head.xRot = Mth.clamp(headPitch, -25.0f, 45.0f) * Mth.DEG_TO_RAD;
+            this.head.yRot = Math.clamp(headYaw, -30.0f, 30.0f) * Mth.DEG_TO_RAD;
+            this.head.xRot = Math.clamp(headPitch, -25.0f, 45.0f) * Mth.DEG_TO_RAD;
         }
     }
 }

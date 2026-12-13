@@ -42,7 +42,7 @@ public final class CuriosElytraUse {
     }
 
     /**
-     * Applies the periodic glide durability loss to the back-slot glider, mirroring vanilla's chest-slot handling.
+     * Applies the periodic glide durability loss to the back-slot glider.
      */
     public static void damageGlider(LivingEntity livingEntity) {
         if (!(livingEntity.level() instanceof ServerLevel serverWorld)) return;

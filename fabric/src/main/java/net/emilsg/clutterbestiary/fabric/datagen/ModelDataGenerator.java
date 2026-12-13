@@ -71,7 +71,7 @@ public class ModelDataGenerator extends FabricModelProvider {
             if (item instanceof ButterflyElytraItem elytra) registerElytra(generator, elytra);
         }
 
-        // Spawn eggs use their own flat texture (item/<name>_spawn_egg) like vanilla 26.3 eggs.
+        // Spawn eggs use their own flat texture (item/<name>_spawn_egg).
         for (Item item : BuiltInRegistries.ITEM) {
             if (item instanceof BestiarySpawnEggItem) generator.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
@@ -165,8 +165,8 @@ public class ModelDataGenerator extends FabricModelProvider {
     }
 
     /**
-     * @param variant the variant name stored (namespaced) in the bucket entity data
-     * @param model   the item model and texture name used for that variant
+     * @param variant The variant name stored (namespaced) in the bucket entity data.
+     * @param model   The item model and texture name used for that variant.
      */
     record VariantsRecord(String variant, String model) {
     }

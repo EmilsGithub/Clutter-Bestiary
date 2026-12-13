@@ -14,8 +14,7 @@ import net.minecraft.world.item.component.CustomData;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Client item select property that reads a string field (such as {@code Variant}) from the stored bucket entity data,
- * replacing the numeric model predicates used for bucket and bottle variants before client item definitions existed.
+ * Client item select property that reads a string field (such as {@code Variant}) from the stored bucket entity data.
  */
 public record BucketEntityVariantProperty(String field) implements SelectItemModelProperty<String> {
     public static final Identifier ID = Identifier.fromNamespaceAndPath(ClutterBestiary.MOD_ID, "bucket_entity_variant");

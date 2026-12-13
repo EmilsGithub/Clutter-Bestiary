@@ -71,7 +71,10 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import java.util.Optional;
+import net.minecraft.core.Holder;
+import net.minecraft.tags.BlockSoundSetTags;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.AABB;
@@ -615,31 +618,30 @@ public class MossbloomEntity extends ParentTameableEntity implements PlayerRidea
     protected void playStepSound(BlockPos pos, BlockState state) {
         if (!state.liquid()) {
             BlockState blockState = this.level().getBlockState(pos.above());
-            SoundType blockSoundGroup = state.getSoundType();
-            if (blockState.is(Blocks.SNOW)) {
-                blockSoundGroup = blockState.getSoundType();
-            }
+            BlockState soundState = blockState.is(Blocks.SNOW) ? blockState : state;
+            Optional<Holder<BlockSoundSet>> soundSetHolder = soundState.getSoundsAsHolder(this.level());
+            BlockSoundSet blockSoundGroup = soundSetHolder.map(Holder::value).orElse(BlockSoundSet.EMPTY);
 
             if (this.isVehicle()) {
                 ++this.soundTicks;
                 if (this.soundTicks > 5 && this.soundTicks % 3 == 0) {
                     this.playWalkSound(blockSoundGroup);
                 } else if (this.soundTicks <= 5) {
-                    this.playSound(SoundEvents.HORSE_STEP_WOOD, blockSoundGroup.getVolume() * 0.15F, blockSoundGroup.getPitch() + 0.5f);
+                    this.playSound(SoundEvents.HORSE_STEP_WOOD, blockSoundGroup.volume() * 0.15F, blockSoundGroup.pitch() + 0.5f);
                 }
-            } else if (this.isWooden(blockSoundGroup)) {
-                this.playSound(SoundEvents.HORSE_STEP_WOOD, blockSoundGroup.getVolume() * 0.15F, blockSoundGroup.getPitch() + 0.5f);
+            } else if (soundSetHolder.isPresent() && soundSetHolder.get().is(BlockSoundSetTags.SOUNDS_WOODEN)) {
+                this.playSound(SoundEvents.HORSE_STEP_WOOD, blockSoundGroup.volume() * 0.15F, blockSoundGroup.pitch() + 0.5f);
             } else {
-                this.playSound(SoundEvents.HORSE_STEP, blockSoundGroup.getVolume() * 0.15F, blockSoundGroup.getPitch() + 0.5f);
+                this.playSound(SoundEvents.HORSE_STEP, blockSoundGroup.volume() * 0.15F, blockSoundGroup.pitch() + 0.5f);
             }
 
         }
     }
 
-    protected void playWalkSound(SoundType group) {
-        this.playSound(SoundEvents.HORSE_GALLOP, group.getVolume() * 0.05F, group.getPitch() + 0.25f);
+    protected void playWalkSound(BlockSoundSet group) {
+        this.playSound(SoundEvents.HORSE_GALLOP, group.volume() * 0.05F, group.pitch() + 0.25f);
         if (this.random.nextInt(10) == 0) {
-            this.playSound(SoundEvents.HORSE_BREATHE, group.getVolume() * 0.6F, group.getPitch() + 0.5f);
+            this.playSound(SoundEvents.HORSE_BREATHE, group.volume() * 0.6F, group.pitch() + 0.5f);
         }
     }
 
@@ -671,10 +673,6 @@ public class MossbloomEntity extends ParentTameableEntity implements PlayerRidea
         }
 
         this.walkAnimation.update(f * 1.5f, 0.5F, 1.0F);
-    }
-
-    private boolean isWooden(SoundType soundGroup) {
-        return soundGroup == SoundType.WOOD || soundGroup == SoundType.NETHER_WOOD || soundGroup == SoundType.STEM || soundGroup == SoundType.CHERRY_WOOD || soundGroup == SoundType.BAMBOO_WOOD;
     }
 
     private void pickRandomIdleAnim(int i) {

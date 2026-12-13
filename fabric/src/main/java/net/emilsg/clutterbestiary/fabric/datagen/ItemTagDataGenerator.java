@@ -44,10 +44,19 @@ public class ItemTagDataGenerator extends FabricTagsProvider.ItemTagsProvider {
                 ModItems.ARROWFISH_BUCKET.getKey()
         );
 
-        builder(ModItemTags.C_EGGS).add(
-                ModItems.EMPEROR_PENGUIN_EGG.getKey(),
-                ModItems.KIWI_BIRD_EGG.getKey(),
-                ModItems.CROCODILE_EGG.getKey()
+        builder(ModItemTags.C_RAW_MEAT_FOODS).add(
+                ModItems.RAW_VENISON.getKey(),
+                ModItems.RAW_VENISON_RIBS.getKey()
+        );
+
+        builder(ModItemTags.C_COOKED_MEAT_FOODS).add(
+                ModItems.COOKED_VENISON.getKey(),
+                ModItems.COOKED_VENISON_RIBS.getKey()
+        );
+
+        builder(ModItemTags.C_FOOD_POISONING_FOODS).add(
+                ModItems.RAW_LEVITATING_ECHOFIN.getKey(),
+                ModItems.COOKED_LEVITATING_ECHOFIN.getKey()
         );
 
         builder(ModItemTags.C_ELYTRA).add(

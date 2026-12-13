@@ -60,7 +60,7 @@ public class KiwiBirdEntity extends ParentAnimalEntity implements IEggLayingAnim
         super(entityType, world);
         this.setPathfindingMalus(PathType.FIRE_IN_NEIGHBOR, -1.0F);
         this.setPathfindingMalus(PathType.FIRE, -1.0F);
-        this.setPathfindingMalus(PathType.COCOA, -1.0F);
+        this.setPathfindingMalus(PathType.AVOID_IN_AIR, -1.0F);
     }
 
     @Override

@@ -12,7 +12,6 @@ import net.emilsg.clutterbestiary.entity.client.layer.ModModelLayers;
 import net.emilsg.clutterbestiary.entity.client.model.KiwiBirdModel;
 import net.emilsg.clutterbestiary.entity.custom.KiwiBirdEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 public class KiwiBirdRenderer extends BestiaryMobRenderer<KiwiBirdEntity, BestiaryModel<KiwiBirdEntity>> {
@@ -34,7 +33,7 @@ public class KiwiBirdRenderer extends BestiaryMobRenderer<KiwiBirdEntity, Bestia
 
     @Override
     public Identifier getTextureLocation(KiwiBirdEntity kiwiBirdEntity) {
-        if (kiwiBirdEntity.getDisplayName() != null && kiwiBirdEntity.getDisplayName().contains(Component.nullToEmpty("Talon")))
+        if (kiwiBirdEntity.getCustomName() != null && kiwiBirdEntity.getCustomName().getString().equals("Talon"))
             return kiwiBirdEntity.isBaby() ? BABY_EASTER_EGG_TEXTURE : EASTER_EGG_TEXTURE;
         return kiwiBirdEntity.isBaby() ? BABY_TEXTURE : TEXTURE;
     }

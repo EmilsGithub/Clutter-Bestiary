@@ -29,7 +29,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
@@ -58,7 +58,7 @@ public class DragonflyEntity extends ParentAnimalEntity {
         this.setPathfindingMalus(PathType.FIRE_IN_NEIGHBOR, -1.0F);
         this.setPathfindingMalus(PathType.WATER, -2.0F);
         this.setPathfindingMalus(PathType.WATER_BORDER, 16.0F);
-        this.setPathfindingMalus(PathType.COCOA, -1.0F);
+        this.setPathfindingMalus(PathType.AVOID_IN_AIR, -1.0F);
         this.setPathfindingMalus(PathType.FENCE, -1.0F);
     }
 
@@ -162,7 +162,8 @@ public class DragonflyEntity extends ParentAnimalEntity {
         return birdNavigation;
     }
 
-    protected void checkFallDamage(double heightDifference, boolean onGround, BlockState state, BlockPos landedPosition) {
+    @Override
+    protected void checkFallDamage(boolean onGround, BlockState state, BlockPos landedPosition) {
     }
 
     @Override
@@ -173,7 +174,7 @@ public class DragonflyEntity extends ParentAnimalEntity {
         return this.entityData.get(VARIANT);
     }
 
-    private static class DragonflyLookControl extends LookControl {
+    private static class DragonflyLookControl extends StandardLookControl {
         DragonflyLookControl(Mob entity) {
             super(entity);
         }

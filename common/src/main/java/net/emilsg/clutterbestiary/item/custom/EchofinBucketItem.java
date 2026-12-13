@@ -11,6 +11,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -44,9 +46,25 @@ public class EchofinBucketItem extends Item {
         BlockState blockState = world.getBlockState(blockPos);
         BlockPos spawnPos = blockState.getCollisionShape(world, blockPos).isEmpty() ? blockPos : blockPos.relative(direction);
         ItemStack stack = context.getItemInHand();
+        Player player = context.getPlayer();
 
-        EchofinEntity echofin = ModEntityTypes.ECHOFIN.get().spawn(serverWorld, stack, context.getPlayer(), spawnPos, EntitySpawnReason.BUCKET, true, false);
-        if (echofin == null) return InteractionResult.FAIL;
+        if (!this.releaseEchofin(serverWorld, stack, player, spawnPos)) return InteractionResult.FAIL;
+
+        if (player != null) {
+            player.setItemInHand(context.getHand(), getEmptiedStack(stack, player));
+        }
+
+        return InteractionResult.CONSUME;
+    }
+
+    /**
+     * Releases this bucket's Echofin at {@code spawnPos}.
+     *
+     * @return Whether the Echofin was added to the world, so the bucket can be emptied.
+     */
+    public boolean releaseEchofin(ServerLevel world, ItemStack stack, @Nullable LivingEntity user, BlockPos spawnPos) {
+        EchofinEntity echofin = ModEntityTypes.ECHOFIN.get().create(world, EntityType.createDefaultStackConfig(world, stack, user), spawnPos, EntitySpawnReason.BUCKET, true, false);
+        if (echofin == null) return false;
 
         CustomData entityData = stack.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY);
         echofin.copyDataFromNbt(entityData.copyTag());
@@ -54,14 +72,11 @@ public class EchofinBucketItem extends Item {
         echofin.setPersistenceRequired();
         echofin.setHomePos(spawnPos);
 
+        if (!world.addFreshEntity(echofin)) return false;
+
+        echofin.playAmbientSound();
         world.playSound(null, spawnPos, SoundEvents.BUCKET_EMPTY_FISH, SoundSource.NEUTRAL, 1.0f, 1.0f);
-        world.gameEvent(context.getPlayer(), GameEvent.ENTITY_PLACE, spawnPos);
-
-        Player player = context.getPlayer();
-        if (player != null) {
-            player.setItemInHand(context.getHand(), getEmptiedStack(stack, player));
-        }
-
-        return InteractionResult.CONSUME;
+        world.gameEvent(user, GameEvent.ENTITY_PLACE, spawnPos);
+        return true;
     }
 }

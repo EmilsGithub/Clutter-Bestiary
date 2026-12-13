@@ -285,7 +285,8 @@ public class ChameleonEntity extends ParentTameableEntity {
         }
     }
 
-    protected void checkFallDamage(double heightDifference, boolean onGround, BlockState state, BlockPos landedPosition) {
+    @Override
+    protected void checkFallDamage(boolean onGround, BlockState state, BlockPos landedPosition) {
     }
 
     @Override

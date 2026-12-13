@@ -19,6 +19,7 @@ import net.minecraft.world.*;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
@@ -27,7 +28,7 @@ import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
@@ -52,7 +53,7 @@ public class PotionWaspEntity extends ParentAnimalEntity {
     public PotionWaspEntity(EntityType<? extends Animal> entityType, Level world) {
         super(entityType, world);
         this.moveControl = new FlyingMoveControl(this, 20, true);
-        this.lookControl = new LookControl(this);
+        this.lookControl = new StandardLookControl(this);
     }
 
     @Override
@@ -104,12 +105,21 @@ public class PotionWaspEntity extends ParentAnimalEntity {
     }
 
     @Override
-    public boolean canBeAffected(MobEffectInstance effectInstance) {
+    public boolean addEffect(MobEffectInstance effectInstance, @Nullable Entity source) {
+        return !this.isImmuneTo(effectInstance) && super.addEffect(effectInstance, source);
+    }
+
+    @Override
+    public void forceAddEffect(MobEffectInstance effectInstance, @Nullable Entity source) {
+        if (!this.isImmuneTo(effectInstance)) super.forceAddEffect(effectInstance, source);
+    }
+
+    private boolean isImmuneTo(MobEffectInstance effectInstance) {
         List<Holder<MobEffect>> potionEffects = PotionWaspVariant.getAllStatusEffects();
         for (Holder<MobEffect> effect : potionEffects) {
-            if (effectInstance.getEffect() == effect) return false;
+            if (effectInstance.getEffect() == effect) return true;
         }
-        return true;
+        return false;
     }
 
     @Override
@@ -209,7 +219,7 @@ public class PotionWaspEntity extends ParentAnimalEntity {
     }
 
     @Override
-    protected void checkFallDamage(double heightDifference, boolean onGround, BlockState state, BlockPos landedPosition) {
+    protected void checkFallDamage(boolean onGround, BlockState state, BlockPos landedPosition) {
     }
 
     private void setupAnimationStates() {

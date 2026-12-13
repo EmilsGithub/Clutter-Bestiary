@@ -92,7 +92,7 @@ public class ButterflyCocoonBlock extends BaseEntityBlock {
     @Override
     public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (random.nextInt(200 + random.nextInt(200)) <= 0) {
-            world.playLocalSound((double) pos.getX() + 0.5, (double) pos.getY() + 0.5, (double) pos.getZ() + 0.5, SoundEvents.MOSS_FALL, SoundSource.BLOCKS, 0.25f, 1.25f, false);
+            world.playLocalSound((double) pos.getX() + 0.5, (double) pos.getY() + 0.5, (double) pos.getZ() + 0.5, SoundEvents.MOSS.fallSound().orElseThrow().value(), SoundSource.BLOCKS, 0.25f, 1.25f, false);
         }
         super.animateTick(state, world, pos, random);
     }
@@ -102,11 +102,11 @@ public class ButterflyCocoonBlock extends BaseEntityBlock {
         if (this.shouldHatchProgress(world, state)) {
             int i = state.getValue(HATCH);
             if (i < 2) {
-                world.playSound(null, pos, SoundEvents.MOSS_BREAK, SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
+                world.playSound(null, pos, SoundEvents.MOSS.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
                 world.setBlock(pos, state.setValue(HATCH, i + 1), 2);
             } else {
                 ButterflyVariant variant = this.getButterFlyVariant(world, pos, random);
-                world.playSound(null, pos, SoundEvents.MOSS_BREAK, SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
+                world.playSound(null, pos, SoundEvents.MOSS.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
                 world.removeBlock(pos, false);
                 if (random.nextInt(2) == 0)
                     popResource(world, pos, new ItemStack(ModItems.BUTTERFLY_ELYTRA_SMITHING_TEMPLATE_SHARDS.get()));

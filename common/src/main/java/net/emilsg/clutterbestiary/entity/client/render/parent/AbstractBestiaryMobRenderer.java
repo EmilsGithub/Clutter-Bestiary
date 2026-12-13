@@ -44,7 +44,7 @@ public abstract class AbstractBestiaryMobRenderer<E extends Mob, S extends Besti
         if (state.isBaby && model instanceof BestiaryEntityModel<?> bestiaryModel) {
             float babyScale = bestiaryModel.getBabyScale();
             if (babyScale != 1.0F) {
-                // Equivalent to the old in-model transform, which ran after the renderer's model offset.
+                // Applied in model space, compensating for the model offset the renderer applies after this.
                 poseStack.scale(babyScale, babyScale, babyScale);
                 poseStack.translate(0.0F, bestiaryModel.getBabyYOffset() + MODEL_Y_OFFSET - MODEL_Y_OFFSET / babyScale, 0.0F);
             }

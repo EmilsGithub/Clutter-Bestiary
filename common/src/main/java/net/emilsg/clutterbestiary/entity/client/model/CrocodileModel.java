@@ -144,7 +144,7 @@ public class CrocodileModel<T extends CrocodileEntity> extends ParentTameableMod
     public void setupAnim(CrocodileEntity crocodileEntity, float limbSwing, float limbSwingAmount, float animationProgress, float netHeadYaw, float headPitch) {
         this.root().getAllParts().forEach(ModelPart::resetPose);
         this.setHeadAngles(crocodileEntity, netHeadYaw, headPitch, animationProgress);
-        float tickDelta = Mth.clamp(animationProgress - crocodileEntity.tickCount, 0.0f, 1.0f);
+        float tickDelta = Math.clamp(animationProgress - crocodileEntity.tickCount, 0.0f, 1.0f);
         float swimBlend = crocodileEntity.getSwimBlend(tickDelta);
         if (!crocodileEntity.isInWater() && !crocodileEntity.isBasking() && !crocodileEntity.isOrderedToSit()) {
             this.animateWalk(CrocodileEntityAnimations.CROCODILE_WALK, limbSwing, limbSwingAmount, 3.0f, 2.5f);

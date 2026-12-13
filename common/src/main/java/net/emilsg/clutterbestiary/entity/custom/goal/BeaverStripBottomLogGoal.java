@@ -46,7 +46,7 @@ public class BeaverStripBottomLogGoal extends MoveToBlockGoal {
 
 
             if (targetBlock != null && strippedTargetBlock != null && strippedTargetState != null) {
-                this.mob.playSound(SoundEvents.WOOD_BREAK, 1.0f, this.mob.getVoicePitch());
+                this.mob.playSound(SoundEvents.WOOD.breakSound().orElseThrow().value(), 1.0f, this.mob.getVoicePitch());
                 if (world instanceof ServerLevel serverWorld && serverWorld.setBlock(blockPos, strippedTargetState, Block.UPDATE_ALL)) {
                     this.beaverEntity.onWorldLogStripped();
                 }
@@ -58,27 +58,33 @@ public class BeaverStripBottomLogGoal extends MoveToBlockGoal {
     @Override
     protected boolean isValidTarget(LevelReader world, BlockPos pos) {
         BlockState state = world.getBlockState(pos);
+        if (!isUnstrippedLog(state) || isLog(world.getBlockState(pos.below()))) return false;
 
-        boolean isStrippableBlock = !(String.valueOf(state.getBlock()).contains("stripped") || state.is(ModBlockTags.STRIPPED_LOGS) || state.is(ModBlockTags.STRIPPED_WOODS)) && (state.is(BlockTags.LOGS) || state.is(ModBlockTags.WOODS));
-
-        if (world.getBlockState(pos.below()).is(BlockTags.LOGS) || !isStrippableBlock) return false;
-
-        Block block = state.getBlock();
-        if (block == null) return false;
-
-        targetBlock = state.getBlock();
-        Identifier blockID = BuiltInRegistries.BLOCK.getKey(block);
+        Identifier blockID = BuiltInRegistries.BLOCK.getKey(state.getBlock());
         Identifier strippedID = Identifier.fromNamespaceAndPath(blockID.getNamespace(), "stripped_" + blockID.getPath());
         if (!BuiltInRegistries.BLOCK.containsKey(strippedID)) return false;
 
-        targetBlock = state.getBlock();
-        strippedTargetBlock = BuiltInRegistries.BLOCK.getValue(strippedID);
+        Block strippedBlock = BuiltInRegistries.BLOCK.getValue(strippedID);
+        BlockState strippedState = strippedBlock.defaultBlockState();
+        // Only a real stripped log or wood, not some other block that happens to share the name.
+        if (!isLog(strippedState) && !strippedState.is(ModBlockTags.STRIPPED_LOGS) && !strippedState.is(ModBlockTags.STRIPPED_WOODS)) return false;
 
-        strippedTargetState = strippedTargetBlock.defaultBlockState();
-        if (targetBlock instanceof RotatedPillarBlock) {
-            strippedTargetState = strippedTargetState.setValue(RotatedPillarBlock.AXIS, state.getValue(RotatedPillarBlock.AXIS));
+        if (state.hasProperty(RotatedPillarBlock.AXIS) && strippedState.hasProperty(RotatedPillarBlock.AXIS)) {
+            strippedState = strippedState.setValue(RotatedPillarBlock.AXIS, state.getValue(RotatedPillarBlock.AXIS));
         }
 
-        return world.getBlockState(pos).is(BlockTags.LOGS);
+        targetBlock = state.getBlock();
+        strippedTargetBlock = strippedBlock;
+        strippedTargetState = strippedState;
+        return true;
+    }
+
+    private static boolean isLog(BlockState state) {
+        return state.is(BlockTags.LOGS) || state.is(ModBlockTags.NATURAL_LOGS) || state.is(ModBlockTags.NATURAL_WOODS);
+    }
+
+    private static boolean isUnstrippedLog(BlockState state) {
+        return isLog(state) && !state.is(ModBlockTags.STRIPPED_LOGS) && !state.is(ModBlockTags.STRIPPED_WOODS)
+                && !BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("stripped");
     }
 }
