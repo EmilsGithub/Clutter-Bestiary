@@ -14,6 +14,6 @@ public class ConditionalActiveTargetGoal<T extends LivingEntity> extends ActiveT
 
     @Override
     public boolean canStart() {
-        return super.canStart() && mob.getRandom().nextFloat() < this.chance;
+        return mob.getRandom().nextFloat() < this.chance && super.canStart();
     }
 }

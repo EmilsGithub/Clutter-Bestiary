@@ -22,6 +22,7 @@ import net.minecraft.component.type.FoodComponent;
 import net.minecraft.entity.*;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.ai.pathing.PathNodeType;
+import net.minecraft.entity.mob.Monster;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
@@ -77,8 +78,6 @@ public class CapybaraEntity extends ParentTameableEntity implements HandledEntit
     public CapybaraEntity(EntityType<? extends ParentTameableEntity> entityType, World world) {
         super(entityType, world);
         this.setPathfindingPenalty(PathNodeType.DANGER_FIRE, -1.0F);
-        this.setPathfindingPenalty(PathNodeType.WATER, -1.0F);
-        this.setPathfindingPenalty(PathNodeType.WATER_BORDER, 16.0F);
         this.setupAnimationController();
     }
 
@@ -177,7 +176,7 @@ public class CapybaraEntity extends ParentTameableEntity implements HandledEntit
                 centerEntity.getX() + radius, centerEntity.getY() + radius, centerEntity.getZ() + radius
         );
 
-        List<LivingEntity> nearbyEntities = centerEntity.getWorld().getEntitiesByClass(LivingEntity.class, area, e -> e != centerEntity);
+        List<LivingEntity> nearbyEntities = centerEntity.getWorld().getEntitiesByClass(LivingEntity.class, area, e -> e != centerEntity && !(e instanceof Monster));
 
         for (LivingEntity entity : nearbyEntities) {
             if (entity.getHealth() < entity.getMaxHealth()) {

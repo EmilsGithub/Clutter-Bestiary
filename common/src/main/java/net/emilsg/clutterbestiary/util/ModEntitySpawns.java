@@ -18,7 +18,7 @@ public final class ModEntitySpawns {
             new SpawnDefinition("ember_tortoise", ModBiomeTags.SPAWNS_EMBER_TORTOISES, SpawnGroup.CREATURE, ModEntityTypes.EMBER_TORTOISE),
             new SpawnDefinition("butterfly", ModBiomeTags.SPAWNS_BUTTERFLIES, SpawnGroup.CREATURE, ModEntityTypes.BUTTERFLY),
             new SpawnDefinition("chameleon", ModBiomeTags.SPAWNS_CHAMELEONS, SpawnGroup.CREATURE, ModEntityTypes.CHAMELEON),
-            new SpawnDefinition("mossbloom", ModBiomeTags.SPAWNS_MOSSBLOOMS, SpawnGroup.AMBIENT, ModEntityTypes.MOSSBLOOM),
+            new SpawnDefinition("mossbloom", ModBiomeTags.SPAWNS_MOSSBLOOMS, SpawnGroup.CREATURE, ModEntityTypes.MOSSBLOOM),
             new SpawnDefinition("kiwi", ModBiomeTags.SPAWNS_KIWIS, SpawnGroup.CREATURE, ModEntityTypes.KIWI_BIRD),
             new SpawnDefinition("emperor_penguin", ModBiomeTags.SPAWNS_EMPEROR_PENGUINS, SpawnGroup.CREATURE, ModEntityTypes.EMPEROR_PENGUIN),
             new SpawnDefinition("beaver", ModBiomeTags.SPAWNS_BEAVERS, SpawnGroup.CREATURE, ModEntityTypes.BEAVER),

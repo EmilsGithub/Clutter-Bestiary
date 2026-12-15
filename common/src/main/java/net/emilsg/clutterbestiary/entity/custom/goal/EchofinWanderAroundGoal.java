@@ -10,7 +10,6 @@ import java.util.EnumSet;
 
 public class EchofinWanderAroundGoal extends Goal {
     EchofinEntity echofinEntity;
-    private BlockPos homePos;
 
     public EchofinWanderAroundGoal(EchofinEntity echofinEntity) {
         this.echofinEntity = echofinEntity;
@@ -33,8 +32,14 @@ public class EchofinWanderAroundGoal extends Goal {
     }
 
     private Vec3d getRandomLocation() {
-        if (this.homePos == null) {
-            this.homePos = echofinEntity.getHomePos();
+        // Read the home every time, so a changed home is picked up.
+        BlockPos homePos = echofinEntity.getHomePos();
+        if (homePos == null) homePos = echofinEntity.getBlockPos();
+
+        // Time-free homing: the End has no day/night cycle, so night checks never pass there.
+        // Checked before wandering, otherwise the wander target almost always wins.
+        if (echofinEntity.getRandom().nextInt(4) == 0 && echofinEntity.getBlockPos().getSquaredDistance(Vec3d.ofCenter(homePos)) > 8 * 8) {
+            return Vec3d.ofCenter(homePos);
         }
 
         Vec3d vec3d2 = echofinEntity.getRotationVec(0.0F);
@@ -42,10 +47,6 @@ public class EchofinWanderAroundGoal extends Goal {
 
         if (vec3d3 != null && echofinEntity.getBlockPos().getSquaredDistance(Vec3d.ofCenter(homePos)) > 2 * 2) {
             return vec3d3;
-        }
-
-        if (echofinEntity.getWorld().isNight() && echofinEntity.getBlockPos().getSquaredDistance(Vec3d.ofCenter(homePos)) > 8 * 8) {
-            return Vec3d.ofCenter(homePos);
         }
 
         BlockPos blockpos = homePos.add(-2 + echofinEntity.getRandom().nextInt(5), -1 + echofinEntity.getRandom().nextInt(3), -2 + echofinEntity.getRandom().nextInt(5));

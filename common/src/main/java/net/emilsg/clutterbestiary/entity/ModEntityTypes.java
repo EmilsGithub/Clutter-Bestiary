@@ -21,7 +21,7 @@ public class ModEntityTypes {
     public static final RegistrySupplier<EntityType<ButterflyLarvaEntity>> BUTTERFLY_LARVA = registerEntityType("butterfly_larva", () -> EntityType.Builder.create(ButterflyLarvaEntity::new, SpawnGroup.CREATURE).dimensions(0.35f, 0.25f));
     public static final RegistrySupplier<EntityType<ChameleonEntity>> CHAMELEON = registerEntityType("chameleon", () -> EntityType.Builder.create(ChameleonEntity::new, SpawnGroup.CREATURE).dimensions(0.6f, 0.45f));
     public static final RegistrySupplier<EntityType<EchofinEntity>> ECHOFIN = registerEntityType("echofin", () -> EntityType.Builder.create(EchofinEntity::new, SpawnGroup.AMBIENT).dimensions(0.5f, 0.5f));
-    public static final RegistrySupplier<EntityType<MossbloomEntity>> MOSSBLOOM = registerEntityType("mossbloom", () -> EntityType.Builder.create(MossbloomEntity::new, SpawnGroup.AMBIENT).dimensions(0.9f, 1.15f));
+    public static final RegistrySupplier<EntityType<MossbloomEntity>> MOSSBLOOM = registerEntityType("mossbloom", () -> EntityType.Builder.create(MossbloomEntity::new, SpawnGroup.CREATURE).dimensions(0.9f, 1.15f));
     public static final RegistrySupplier<EntityType<KiwiBirdEntity>> KIWI_BIRD = registerEntityType("kiwi_bird", () -> EntityType.Builder.create(KiwiBirdEntity::new, SpawnGroup.CREATURE).dimensions(0.5f, 0.5f));
     public static final RegistrySupplier<EntityType<EmperorPenguinEntity>> EMPEROR_PENGUIN = registerEntityType("emperor_penguin", () -> EntityType.Builder.create(EmperorPenguinEntity::new, SpawnGroup.CREATURE).dimensions(0.75f, 1.35f));
     public static final RegistrySupplier<EntityType<BeaverEntity>> BEAVER = registerEntityType("beaver", () -> EntityType.Builder.create(BeaverEntity::new, SpawnGroup.CREATURE).dimensions(0.9f, 0.65f));

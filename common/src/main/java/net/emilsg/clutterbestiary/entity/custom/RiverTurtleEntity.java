@@ -15,6 +15,7 @@ import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.NbtComponent;
 import net.minecraft.entity.*;
 import net.minecraft.entity.ai.control.MoveControl;
+import net.minecraft.entity.ai.goal.AnimalMateGoal;
 import net.minecraft.entity.ai.goal.LookAroundGoal;
 import net.minecraft.entity.ai.goal.LookAtEntityGoal;
 import net.minecraft.entity.ai.goal.MeleeAttackGoal;
@@ -83,6 +84,7 @@ public class RiverTurtleEntity extends ParentAnimalEntity implements Bucketable,
     protected void initGoals() {
         this.goalSelector.add(0, new RiverTurtleHideGoal(this));
         this.goalSelector.add(1, new MeleeAttackGoal(this, 1.0f, true));
+        this.goalSelector.add(2, new AnimalMateGoal(this, 1.0));
         this.goalSelector.add(2, new BaskGoal(this, 0.0001f));
         this.goalSelector.add(3, new HarvestKelpGoal(this, 1, 12, 0.05f));
         this.goalSelector.add(3, new HighWanderAroundFarGoal(this, 1.0f, 0.001f));

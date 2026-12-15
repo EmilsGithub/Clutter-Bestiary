@@ -87,7 +87,8 @@ public class StoatEntity extends ParentTameableEntity implements HandledEntityAn
 
     @Override
     public EntityData initialize(ServerWorldAccess world, LocalDifficulty difficulty, SpawnReason spawnReason, @Nullable EntityData entityData) {
-        this.setVariant(StoatVariant.getRandom());
+        BlockPos spawnPos = this.getBlockPos();
+        this.setVariant(world.getBiome(spawnPos).value().isCold(spawnPos) ? StoatVariant.WINTER : StoatVariant.SUMMER);
 
         return super.initialize(world, difficulty, spawnReason, entityData);
     }
