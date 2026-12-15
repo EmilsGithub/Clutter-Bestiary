@@ -20,7 +20,7 @@ public class ModEntityTypes {
     public static final RegistrySupplier<EntityType<ButterflyLarvaEntity>> BUTTERFLY_LARVA = registerEntityType("butterfly_larva", () -> EntityType.Builder.of(ButterflyLarvaEntity::new, MobCategory.CREATURE).sized(0.35f, 0.25f));
     public static final RegistrySupplier<EntityType<ChameleonEntity>> CHAMELEON = registerEntityType("chameleon", () -> EntityType.Builder.of(ChameleonEntity::new, MobCategory.CREATURE).sized(0.6f, 0.45f));
     public static final RegistrySupplier<EntityType<EchofinEntity>> ECHOFIN = registerEntityType("echofin", () -> EntityType.Builder.of(EchofinEntity::new, MobCategory.AMBIENT).sized(0.5f, 0.5f));
-    public static final RegistrySupplier<EntityType<MossbloomEntity>> MOSSBLOOM = registerEntityType("mossbloom", () -> EntityType.Builder.of(MossbloomEntity::new, MobCategory.AMBIENT).sized(0.9f, 1.15f));
+    public static final RegistrySupplier<EntityType<MossbloomEntity>> MOSSBLOOM = registerEntityType("mossbloom", () -> EntityType.Builder.of(MossbloomEntity::new, MobCategory.CREATURE).sized(0.9f, 1.15f));
     public static final RegistrySupplier<EntityType<KiwiBirdEntity>> KIWI_BIRD = registerEntityType("kiwi_bird", () -> EntityType.Builder.of(KiwiBirdEntity::new, MobCategory.CREATURE).sized(0.5f, 0.5f));
     public static final RegistrySupplier<EntityType<EmperorPenguinEntity>> EMPEROR_PENGUIN = registerEntityType("emperor_penguin", () -> EntityType.Builder.of(EmperorPenguinEntity::new, MobCategory.CREATURE).sized(0.75f, 1.35f));
     public static final RegistrySupplier<EntityType<BeaverEntity>> BEAVER = registerEntityType("beaver", () -> EntityType.Builder.of(BeaverEntity::new, MobCategory.CREATURE).sized(0.9f, 0.65f));

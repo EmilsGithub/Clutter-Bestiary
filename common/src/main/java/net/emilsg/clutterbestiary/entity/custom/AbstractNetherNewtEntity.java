@@ -141,6 +141,7 @@ public abstract class AbstractNetherNewtEntity extends ParentTameableEntity impl
         this.readPersistentAngerSaveData(this.level(), nbt);
         this.setNewtSize(nbt.getFloatOr("Size", 0.0F));
         this.setFungiCount(nbt.getIntOr("Fungi", 0));
+        this.ticker = nbt.getIntOr("FungiTicker", 6000);
         this.entityData.set(SITTING, nbt.getBooleanOr("isSitting", false));
     }
 
@@ -149,6 +150,7 @@ public abstract class AbstractNetherNewtEntity extends ParentTameableEntity impl
         this.addPersistentAngerSaveData(nbt);
         nbt.putFloat("Size", this.getNewtSize());
         nbt.putInt("Fungi", this.getFungiCount());
+        nbt.putInt("FungiTicker", this.ticker);
         nbt.putBoolean("isSitting", this.entityData.get(SITTING));
     }
 

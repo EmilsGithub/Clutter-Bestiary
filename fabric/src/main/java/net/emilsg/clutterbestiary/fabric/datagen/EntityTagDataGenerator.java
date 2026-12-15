@@ -22,8 +22,7 @@ public class EntityTagDataGenerator extends FabricTagsProvider.EntityTypeTagsPro
         this.builder(EntityTypeTags.POWDER_SNOW_WALKABLE_MOBS).add(
                 ModEntityTypes.EMPEROR_PENGUIN.get().builtInRegistryHolder().key(),
                 ModEntityTypes.BOOPLET.get().builtInRegistryHolder().key(),
-                ModEntityTypes.RED_PANDA.get().builtInRegistryHolder().key(),
-                ModEntityTypes.CROCODILE.get().builtInRegistryHolder().key()
+                ModEntityTypes.RED_PANDA.get().builtInRegistryHolder().key()
         );
 
         this.builder(EntityTypeTags.AQUATIC)
@@ -36,6 +35,13 @@ public class EntityTagDataGenerator extends FabricTagsProvider.EntityTypeTagsPro
 
         this.builder(EntityTypeTags.ARTHROPOD).add(
                 ModEntityTypes.POTION_WASP.get().builtInRegistryHolder().key(),
+                ModEntityTypes.DRAGONFLY.get().builtInRegistryHolder().key(),
+                ModEntityTypes.BUTTERFLY.get().builtInRegistryHolder().key(),
+                ModEntityTypes.BUTTERFLY_LARVA.get().builtInRegistryHolder().key(),
+                ModEntityTypes.CHORUS_BEETLE.get().builtInRegistryHolder().key()
+        );
+
+        this.builder(EntityTypeTags.FROG_FOOD).add(
                 ModEntityTypes.DRAGONFLY.get().builtInRegistryHolder().key()
         );
 

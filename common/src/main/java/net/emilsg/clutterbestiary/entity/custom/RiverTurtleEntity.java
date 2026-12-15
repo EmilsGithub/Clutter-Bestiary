@@ -36,6 +36,7 @@ import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
+import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -94,6 +95,7 @@ public class RiverTurtleEntity extends ParentAnimalEntity implements Bucketable,
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new RiverTurtleHideGoal(this));
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.0f, true));
+        this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
         this.goalSelector.addGoal(2, new BaskGoal(this, 0.0001f));
         this.goalSelector.addGoal(3, new HarvestKelpGoal(this, 1, 12, 0.05f));
         this.goalSelector.addGoal(3, new HighWanderAroundFarGoal(this, 1.0f, 0.001f));

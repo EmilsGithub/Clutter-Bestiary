@@ -18,10 +18,15 @@ import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumSet;
+import java.util.List;
 
 public class ButterflyLarvaCocoonGoal extends Goal {
     private static final int COCOON_SITE_SEARCH_ATTEMPTS = 64;
+    private static final int MAX_COCOON_SITE_CANDIDATES = 8;
+    private static final int MAX_COCOON_SITE_PATHS = 3;
     private static final int COCOON_SEARCH_COOLDOWN_TICKS = 100;
     private static final int MAX_CLIMB_HEIGHT = 10;
     private static final int MAX_CLIMB_DURATION_TICKS = MAX_CLIMB_HEIGHT * 40;
@@ -162,6 +167,9 @@ public class ButterflyLarvaCocoonGoal extends Goal {
 
         BlockPos homePos = this.larva.getHomePos();
         BlockState cocoonState = this.getCocoonState();
+        // Collect cheap block-checked candidates first, then path only to the nearest few.
+        List<CocoonSite> candidates = new ArrayList<>();
+        search:
         for (int attempt = 0; attempt < COCOON_SITE_SEARCH_ATTEMPTS; attempt++) {
             int searchX = homePos.getX() + this.larva.getRandom().nextInt(ButterflyLarvaEntity.HOME_RADIUS * 2 + 1) - ButterflyLarvaEntity.HOME_RADIUS;
             int searchZ = homePos.getZ() + this.larva.getRandom().nextInt(ButterflyLarvaEntity.HOME_RADIUS * 2 + 1) - ButterflyLarvaEntity.HOME_RADIUS;
@@ -180,18 +188,29 @@ public class ButterflyLarvaCocoonGoal extends Goal {
                     BlockPos possibleClimbStart = this.findClimbStart(serverWorld, trunkPos, sideOfTrunk, possibleCocoonPos);
                     if (possibleClimbStart == null) continue;
 
-                    Path possiblePath = this.larva.getNavigation().createPath(possibleClimbStart, 0);
-                    if (possiblePath == null || !possiblePath.canReach()) continue;
-
-                    this.climbStartPos = possibleClimbStart;
-                    this.cocoonPlacementPos = possibleCocoonPos;
-                    this.pathToClimbStart = possiblePath;
-                    this.directionToTrunk = sideOfTrunk.getOpposite();
-                    return true;
+                    candidates.add(new CocoonSite(possibleClimbStart, possibleCocoonPos, sideOfTrunk));
+                    if (candidates.size() >= MAX_COCOON_SITE_CANDIDATES) break search;
                 }
             }
         }
+
+        BlockPos larvaPos = this.larva.blockPosition();
+        candidates.sort(Comparator.comparingDouble(site -> site.climbStart().distSqr(larvaPos)));
+        for (int i = 0; i < Math.min(MAX_COCOON_SITE_PATHS, candidates.size()); i++) {
+            CocoonSite site = candidates.get(i);
+            Path possiblePath = this.larva.getNavigation().createPath(site.climbStart(), 0);
+            if (possiblePath == null || !possiblePath.canReach()) continue;
+
+            this.climbStartPos = site.climbStart();
+            this.cocoonPlacementPos = site.cocoonPos();
+            this.pathToClimbStart = possiblePath;
+            this.directionToTrunk = site.sideOfTrunk().getOpposite();
+            return true;
+        }
         return false;
+    }
+
+    private record CocoonSite(BlockPos climbStart, BlockPos cocoonPos, Direction sideOfTrunk) {
     }
 
     @Nullable

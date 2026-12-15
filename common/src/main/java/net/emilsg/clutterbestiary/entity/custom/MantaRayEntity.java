@@ -48,6 +48,10 @@ public class MantaRayEntity extends ParentWaterEntity {
 
     public final AnimationState flopAnimationState = new AnimationState();
     private int flopAnimationTimeout = 0;
+    // Each Jellyfish eaten adds a day / 2 of cooldown; hunting is only allowed while it is at most half a day,
+    // so a Manta Ray eats at most two Jellyfish per in-game day.
+    private static final int JELLYFISH_MEAL_COOLDOWN = 12000;
+    private int huntCooldown = 0;
 
     public MantaRayEntity(EntityType<? extends WaterAnimal> entityType, Level world) {
         super(entityType, world);
@@ -62,7 +66,7 @@ public class MantaRayEntity extends ParentWaterEntity {
         this.goalSelector.addGoal(4, new MantaRayJumpGoal(this, 10));
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2000000476837158, true));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, JellyfishEntity.class, true));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, JellyfishEntity.class, 10, true, false, (target, level) -> this.canHuntJellyfish()));
     }
 
     @Override
@@ -92,11 +96,13 @@ public class MantaRayEntity extends ParentWaterEntity {
     public void readAdditionalSaveData(ValueInput nbt) {
         super.readAdditionalSaveData(nbt);
         this.setSize(nbt.getFloatOr("Size", 0.0F));
+        this.huntCooldown = Math.max(nbt.getIntOr("HuntCooldown", 0), 0);
     }
 
     public void addAdditionalSaveData(ValueOutput nbt) {
         super.addAdditionalSaveData(nbt);
         nbt.putFloat("Size", this.getSize());
+        nbt.putInt("HuntCooldown", this.huntCooldown);
     }
 
     public static AttributeSupplier.Builder setAttributes() {
@@ -107,6 +113,17 @@ public class MantaRayEntity extends ParentWaterEntity {
 
     public static boolean isValidNaturalSpawn(EntityType<? extends WaterAnimal> type, LevelAccessor world, EntitySpawnReason spawnReason, BlockPos pos, RandomSource random) {
         return world.getBlockState(pos).is(ModBlockTags.MANTA_RAYS_SPAWN_ON);
+    }
+
+    public boolean canHuntJellyfish() {
+        return this.huntCooldown <= JELLYFISH_MEAL_COOLDOWN;
+    }
+
+    public void onJellyfishEaten() {
+        this.huntCooldown += JELLYFISH_MEAL_COOLDOWN;
+        if (!this.canHuntJellyfish() && this.getTarget() instanceof JellyfishEntity) {
+            this.setTarget(null);
+        }
     }
 
     public float getSize() {
@@ -131,6 +148,8 @@ public class MantaRayEntity extends ParentWaterEntity {
         Level world = this.level();
         if (world.isClientSide()) {
             this.setupAnimationStates();
+        } else if (this.huntCooldown > 0) {
+            this.huntCooldown--;
         }
     }
 

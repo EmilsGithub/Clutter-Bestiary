@@ -55,6 +55,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
@@ -86,8 +87,6 @@ public class CapybaraEntity extends ParentTameableEntity implements HandledEntit
     public CapybaraEntity(EntityType<? extends ParentTameableEntity> entityType, Level world) {
         super(entityType, world);
         this.setPathfindingMalus(PathType.FIRE_IN_NEIGHBOR, -1.0F);
-        this.setPathfindingMalus(PathType.WATER, -1.0F);
-        this.setPathfindingMalus(PathType.WATER_BORDER, 16.0F);
         this.setupAnimationController();
     }
 
@@ -186,7 +185,7 @@ public class CapybaraEntity extends ParentTameableEntity implements HandledEntit
                 centerEntity.getX() + radius, centerEntity.getY() + radius, centerEntity.getZ() + radius
         );
 
-        List<LivingEntity> nearbyEntities = centerEntity.level().getEntitiesOfClass(LivingEntity.class, area, e -> e != centerEntity);
+        List<LivingEntity> nearbyEntities = centerEntity.level().getEntitiesOfClass(LivingEntity.class, area, e -> e != centerEntity && !(e instanceof Enemy));
 
         for (LivingEntity entity : nearbyEntities) {
             if (entity.getHealth() < entity.getMaxHealth()) {
