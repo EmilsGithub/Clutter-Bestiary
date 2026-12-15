@@ -71,6 +71,8 @@ public class EmberTortoiseEntity extends ParentAnimalEntity {
     private static final EntityDataAccessor<Integer> SHIELDING_COOLDOWN = SynchedEntityData.defineId(EmberTortoiseEntity.class, EntityDataSerializers.INT);
     private static final Ingredient BREEDING_INGREDIENT = Ingredient.of(Items.FIRE_CHARGE);
     public static Map<Block, Block> smeltableBlocksConversionMap = new HashMap<>();
+    private static final Map<Block, Block> SMELT_RESULT_CACHE = new HashMap<>();
+    private static Object smeltCacheRecipes;
 
     static {
         smeltableBlocksConversionMap.put(Blocks.GRASS_BLOCK, Blocks.DIRT);
@@ -389,37 +391,46 @@ public class EmberTortoiseEntity extends ParentAnimalEntity {
         if (!(level instanceof ServerLevel world) || !world.getGameRules().get(GameRules.MOB_GRIEFING)) return;
         BlockPos center = this.blockPosition();
         int radius = 3;
-        Map<Block, Block> smeltResults = new HashMap<>();
 
         BlockPos.betweenClosedStream(center.offset(-radius, -radius, -radius), center.offset(radius + 1, radius, radius + 1))
                 .filter(pos -> pos.closerThan(center, radius + 0.5))
                 .forEach(pos -> {
+                    // Roll first, so most positions skip the block and recipe lookups entirely.
+                    boolean melt = random.nextInt(150) == 0;
+                    boolean ignite = random.nextInt(400) == 0;
+                    if (!melt && !ignite) return;
+
                     BlockState state = world.getBlockState(pos);
                     if (state.isAir()) return;
-                    Block inputBlock = state.getBlock();
-                    Block resultBlock = smeltResults.computeIfAbsent(inputBlock, block -> {
-                        ItemStack inputStack = new ItemStack(block.asItem());
-                        SingleRecipeInput input = new SingleRecipeInput(inputStack);
-                        var match = world.recipeAccess().getRecipeFor(
-                                RecipeType.SMELTING,
-                                input,
-                                world
-                        );
-                        if (match.isPresent()) {
-                            ItemStack result = match.get().value().assemble(input);
-                            return Block.byItem(result.getItem());
-                        }
-                        return smeltableBlocksConversionMap.getOrDefault(block, Blocks.AIR);
-                    });
 
-                    if (resultBlock != Blocks.AIR && random.nextInt(150) == 0) {
-                        world.setBlockAndUpdate(pos, resultBlock.defaultBlockState());
+                    if (melt) {
+                        Block resultBlock = getSmeltResult(world, state.getBlock());
+                        if (resultBlock != Blocks.AIR) {
+                            world.setBlockAndUpdate(pos, resultBlock.defaultBlockState());
+                        }
                     }
 
-                    if (random.nextInt(400) == 0 && world.getBlockState(pos.above()).isAir() && state.isRedstoneConductor(world, pos)) {
+                    if (ignite && world.getBlockState(pos.above()).isAir() && state.isRedstoneConductor(world, pos)) {
                         world.setBlockAndUpdate(pos.above(), Blocks.FIRE.defaultBlockState());
                     }
                 });
+    }
+
+    private static Block getSmeltResult(ServerLevel world, Block block) {
+        // The recipe access is replaced on a datapack reload, so the cache is cleared when it changes.
+        if (smeltCacheRecipes != world.recipeAccess()) {
+            SMELT_RESULT_CACHE.clear();
+            smeltCacheRecipes = world.recipeAccess();
+        }
+        return SMELT_RESULT_CACHE.computeIfAbsent(block, input -> {
+            SingleRecipeInput recipeInput = new SingleRecipeInput(new ItemStack(input.asItem()));
+            var match = world.recipeAccess().getRecipeFor(RecipeType.SMELTING, recipeInput, world);
+            if (match.isPresent()) {
+                ItemStack result = match.get().value().assemble(recipeInput);
+                return Block.byItem(result.getItem());
+            }
+            return smeltableBlocksConversionMap.getOrDefault(input, Blocks.AIR);
+        });
     }
 
     private void setupAnimationStates() {

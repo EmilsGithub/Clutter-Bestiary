@@ -1,6 +1,9 @@
 {
   "values": [
     "clutterbestiary:potion_wasp",
-    "clutterbestiary:dragonfly"
+    "clutterbestiary:dragonfly",
+    "clutterbestiary:butterfly",
+    "clutterbestiary:butterfly_larva",
+    "clutterbestiary:chorus_beetle"
   ]
 }

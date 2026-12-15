@@ -173,6 +173,9 @@ public class JellyfishEntity extends WaterAnimal implements Bucketable {
     @Override
     public boolean hurtServer(ServerLevel serverLevel, DamageSource source, float amount) {
         boolean damaged = super.hurtServer(serverLevel, source, amount);
+        if (damaged && this.isDeadOrDying() && source.getEntity() instanceof MantaRayEntity mantaRay) {
+            mantaRay.onJellyfishEaten();
+        }
         if (damaged && source.getEntity() instanceof LivingEntity attacker
                 && attacker.level() instanceof ServerLevel && !attacker.is(EntityTypeTags.AQUATIC)) {
             if (random.nextInt(3) == 0) {

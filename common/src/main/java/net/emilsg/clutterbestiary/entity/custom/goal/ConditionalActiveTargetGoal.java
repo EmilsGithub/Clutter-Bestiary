@@ -14,6 +14,6 @@ public class ConditionalActiveTargetGoal<T extends LivingEntity> extends Nearest
 
     @Override
     public boolean canUse() {
-        return super.canUse() && mob.getRandom().nextFloat() < this.chance;
+        return mob.getRandom().nextFloat() < this.chance && super.canUse();
     }
 }
