@@ -24,7 +24,9 @@ public class CrocodileModel<T extends CrocodileEntity> extends ParentTameableMod
             .bind(CrocodileEntityAnimationState.MOUTH_WAITING, CrocodileEntityAnimations.CROCODILE_BITE_WAIT)
             .bind(CrocodileEntityAnimationState.SNAPPING_MOUTH_SHUT, CrocodileEntityAnimations.CROCODILE_BITE_MOUTH_SNAP_SHUT)
             .bind(CrocodileEntityAnimationState.ATTACKING_OPEN_MOUTH, CrocodileEntityAnimations.CROCODILE_BITE_MOUTH_OPEN, 4.0f)
-            .bind(CrocodileEntityAnimationState.ATTACKING_SNAP_SHUT, CrocodileEntityAnimations.CROCODILE_BITE_MOUTH_SNAP_SHUT);
+            .bind(CrocodileEntityAnimationState.ATTACKING_SNAP_SHUT, CrocodileEntityAnimations.CROCODILE_BITE_MOUTH_SNAP_SHUT)
+            .bind(CrocodileEntityAnimationState.EATING_OPEN_MOUTH, CrocodileEntityAnimations.CROCODILE_BITE_MOUTH_OPEN, 4.0f)
+            .bind(CrocodileEntityAnimationState.EATING_SNAP_SHUT, CrocodileEntityAnimations.CROCODILE_BITE_MOUTH_SNAP_SHUT);
 	private final ModelPart all;
 	private final ModelPart frontLeftLeg;
 	private final ModelPart frontLeftFoot;

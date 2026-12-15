@@ -1,5 +1,6 @@
 package net.emilsg.clutterbestiary.entity.custom.goal;
 
+import net.emilsg.clutterbestiary.animation_handling.animation_states.CrocodileEntityAnimationState;
 import net.emilsg.clutterbestiary.entity.custom.ArrowfishProjectileEntity;
 import net.emilsg.clutterbestiary.entity.custom.CrocodileEntity;
 import net.minecraft.sounds.SoundEvents;
@@ -17,12 +18,18 @@ public class CrocodileArrowfishDistractionGoal extends Goal {
     private static final int DISTRACTION_DURATION_TICKS = 200;
     private static final int FAILED_PATH_TIMEOUT_TICKS = 200;
     private static final int FED_COOLDOWN_TICKS = 200;
+    private static final int CHOMP_ANIMATION_TICKS = 15;
+    private static final int FIRST_CHOMP_DELAY_TICKS = 10;
+    private static final int MIN_CHOMP_INTERVAL_TICKS = 20;
+    private static final int MAX_CHOMP_INTERVAL_TICKS = 35;
 
     private final CrocodileEntity crocodileEntity;
     @Nullable
     private ArrowfishProjectileEntity arrowfishProjectile;
     private int distractionTicks;
     private int pursuitTicks;
+    private int nextChompTick;
+    private boolean chompSoundPending;
     private long nextSearchTime;
     private boolean distractionStarted;
 
@@ -61,6 +68,8 @@ public class CrocodileArrowfishDistractionGoal extends Goal {
         this.distractionStarted = false;
         this.distractionTicks = 0;
         this.pursuitTicks = 0;
+        this.nextChompTick = FIRST_CHOMP_DELAY_TICKS;
+        this.chompSoundPending = false;
         this.crocodileEntity.setTarget(null);
         this.crocodileEntity.setDistracted(false);
         if (this.arrowfishProjectile != null) {
@@ -73,6 +82,7 @@ public class CrocodileArrowfishDistractionGoal extends Goal {
         boolean fed = this.distractionStarted && !this.crocodileEntity.isDistracted();
         this.crocodileEntity.setDistracted(false);
         this.crocodileEntity.getNavigation().stop();
+        if (this.crocodileEntity.isEating()) this.crocodileEntity.startState(CrocodileEntityAnimationState.IDLING);
         this.nextSearchTime = this.crocodileEntity.level().getGameTime() + (fed ? FED_COOLDOWN_TICKS : 20);
         this.arrowfishProjectile = null;
         this.distractionStarted = false;
@@ -105,10 +115,29 @@ public class CrocodileArrowfishDistractionGoal extends Goal {
         }
 
         this.distractionTicks++;
+        this.playChompSound();
+        this.tryChomp();
         if (this.distractionTicks >= DISTRACTION_DURATION_TICKS) {
             this.crocodileEntity.playSound(SoundEvents.GENERIC_EAT.value(), 1.0f, 0.8f + this.crocodileEntity.getRandom().nextFloat() * 0.4f);
             this.arrowfishProjectile.discard();
         }
+    }
+
+    private void tryChomp() {
+        if (this.distractionTicks < this.nextChompTick || this.distractionTicks + CHOMP_ANIMATION_TICKS > DISTRACTION_DURATION_TICKS) return;
+        if (this.crocodileEntity.getAnimationController().getState() != CrocodileEntityAnimationState.IDLING) return;
+
+        this.crocodileEntity.startState(CrocodileEntityAnimationState.EATING_OPEN_MOUTH);
+        this.chompSoundPending = true;
+        this.nextChompTick = this.distractionTicks + MIN_CHOMP_INTERVAL_TICKS
+                + this.crocodileEntity.getRandom().nextInt(MAX_CHOMP_INTERVAL_TICKS - MIN_CHOMP_INTERVAL_TICKS + 1);
+    }
+
+    private void playChompSound() {
+        if (!this.chompSoundPending || this.crocodileEntity.getAnimationController().getState() != CrocodileEntityAnimationState.EATING_SNAP_SHUT) return;
+
+        this.chompSoundPending = false;
+        this.crocodileEntity.playSound(SoundEvents.FOX_BITE, 0.8f, 0.6f + this.crocodileEntity.getRandom().nextFloat() * 0.2f);
     }
 
     private boolean isProjectileValid() {

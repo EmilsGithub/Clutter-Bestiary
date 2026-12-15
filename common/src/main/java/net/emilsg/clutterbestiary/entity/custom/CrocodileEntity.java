@@ -71,6 +71,10 @@ import org.jetbrains.annotations.Nullable;
 
 public class CrocodileEntity extends ParentTameableEntity implements IEggLayingAnimal, HandledEntityAnimations<CrocodileEntity, CrocodileEntityAnimationState> {
     private static final int EGG_LAYING_DELAY_TICKS = 400;
+    private static final float MAX_PATIENCE = 200.0f;
+    private static final double PATIENCE_RANGE = 6.0;
+    private static final float PATIENCE_REFILL_PER_TICK = 0.5f;
+    private static final int CALM_DOWN_TICKS = 600;
     private static final Item TAMING_ITEM = ModItems.ARROWFISH.get();
     private static final EntityDataAccessor<Boolean> HAS_EGG = SynchedEntityData.defineId(CrocodileEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> FOLLOWING_OWNER = SynchedEntityData.defineId(CrocodileEntity.class, EntityDataSerializers.BOOLEAN);
@@ -81,6 +85,8 @@ public class CrocodileEntity extends ParentTameableEntity implements IEggLayingA
 
     private final EntityAnimationController<CrocodileEntity, CrocodileEntityAnimationState> animationController = new EntityAnimationController<>(this, CrocodileEntityAnimationState.IDLING, CrocodileEntityAnimationState.class, ANIMATION_STATE, ANIMATION_REVISION, ANIMATION_START);
     private int eggTimer;
+    private float patience = MAX_PATIENCE;
+    private int ticksWithoutPlayerTarget;
     public final AnimationState idleAnimationState = new AnimationState();
     public final AnimationState swimAnimationState = new AnimationState();
     private float swimAmount;
@@ -136,6 +142,7 @@ public class CrocodileEntity extends ParentTameableEntity implements IEggLayingA
         super.readAdditionalSaveData(nbt);
         this.setHasEgg(nbt.getBooleanOr("HasEgg", false));
         this.eggTimer = nbt.getIntOr("EggTimer", 0);
+        this.patience = Math.clamp(nbt.getFloatOr("Patience", MAX_PATIENCE), 0.0f, MAX_PATIENCE);
     }
 
     @Override
@@ -143,6 +150,7 @@ public class CrocodileEntity extends ParentTameableEntity implements IEggLayingA
         super.addAdditionalSaveData(nbt);
         nbt.putBoolean("HasEgg", this.hasEgg());
         nbt.putInt("EggTimer", this.eggTimer);
+        nbt.putFloat("Patience", this.patience);
     }
 
     public static AttributeSupplier.Builder setAttributes() {
@@ -303,6 +311,11 @@ public class CrocodileEntity extends ParentTameableEntity implements IEggLayingA
         return state == CrocodileEntityAnimationState.ATTACKING_OPEN_MOUTH || state == CrocodileEntityAnimationState.ATTACKING_SNAP_SHUT;
     }
 
+    public boolean isEating() {
+        CrocodileEntityAnimationState state = this.animationController.getState();
+        return state == CrocodileEntityAnimationState.EATING_OPEN_MOUTH || state == CrocodileEntityAnimationState.EATING_SNAP_SHUT;
+    }
+
     public boolean isDistracted() {
         return this.entityData.get(DISTRACTED);
     }
@@ -327,6 +340,8 @@ public class CrocodileEntity extends ParentTameableEntity implements IEggLayingA
         animationController.addCompletion(CrocodileEntityAnimationState.SNAPPING_MOUTH_SHUT, CrocodileEntityAnimationState.IDLING, 5);
         animationController.addCompletion(CrocodileEntityAnimationState.ATTACKING_OPEN_MOUTH, CrocodileEntityAnimationState.ATTACKING_SNAP_SHUT, 10);
         animationController.addCompletion(CrocodileEntityAnimationState.ATTACKING_SNAP_SHUT, CrocodileEntityAnimationState.IDLING, 5);
+        animationController.addCompletion(CrocodileEntityAnimationState.EATING_OPEN_MOUTH, CrocodileEntityAnimationState.EATING_SNAP_SHUT, 10);
+        animationController.addCompletion(CrocodileEntityAnimationState.EATING_SNAP_SHUT, CrocodileEntityAnimationState.IDLING, 5);
     }
 
     @Override
@@ -350,6 +365,59 @@ public class CrocodileEntity extends ParentTameableEntity implements IEggLayingA
         if (!this.level().isClientSide() && this.hasEgg() && this.eggTimer < EGG_LAYING_DELAY_TICKS) {
             this.eggTimer++;
         }
+        if (!this.level().isClientSide()) {
+            this.updatePatience();
+        }
+    }
+
+    private void updatePatience() {
+        if (this.isTame() || this.isBaby()) {
+            this.patience = MAX_PATIENCE;
+            this.ticksWithoutPlayerTarget = 0;
+            return;
+        }
+        if (this.getTarget() instanceof Player) {
+            this.ticksWithoutPlayerTarget = 0;
+            return;
+        }
+
+        Player player = this.isDistracted() ? null : this.findPlayerTestingPatience();
+        if (this.patience <= 0.0f) {
+            if (player != null) {
+                this.setTarget(player);
+            } else if (++this.ticksWithoutPlayerTarget >= CALM_DOWN_TICKS) {
+                this.patience = MAX_PATIENCE;
+                this.ticksWithoutPlayerTarget = 0;
+            }
+            return;
+        }
+        if (player == null) {
+            this.patience = Math.min(MAX_PATIENCE, this.patience + PATIENCE_REFILL_PER_TICK);
+            return;
+        }
+
+        // Drains twice as fast at point blank as at the edge of the range: 5-10 seconds in total.
+        float closeness = 1.0f - (float) (this.distanceTo(player) / PATIENCE_RANGE);
+        this.patience -= 1.0f + Math.max(closeness, 0.0f);
+        if (this.patience <= 0.0f) {
+            this.patience = 0.0f;
+            this.ticksWithoutPlayerTarget = 0;
+            this.setTarget(player);
+        }
+    }
+
+    @Nullable
+    private Player findPlayerTestingPatience() {
+        Player nearest = null;
+        double nearestDistance = PATIENCE_RANGE * PATIENCE_RANGE;
+        for (Player player : this.level().players()) {
+            double distance = this.distanceToSqr(player);
+            if (distance <= nearestDistance && this.canChasePlayer(player) && this.getSensing().hasLineOfSight(player)) {
+                nearest = player;
+                nearestDistance = distance;
+            }
+        }
+        return nearest;
     }
 
     private void updateIdleAnimation() {

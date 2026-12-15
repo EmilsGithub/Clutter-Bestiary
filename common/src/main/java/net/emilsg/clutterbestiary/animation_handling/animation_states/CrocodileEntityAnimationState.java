@@ -9,7 +9,9 @@ public enum CrocodileEntityAnimationState implements IndexedAnimationState {
     SNAPPING_MOUTH_SHUT(3),
     STAYING(4),
     ATTACKING_OPEN_MOUTH(5),
-    ATTACKING_SNAP_SHUT(6);
+    ATTACKING_SNAP_SHUT(6),
+    EATING_OPEN_MOUTH(7),
+    EATING_SNAP_SHUT(8);
 
     private final int index;
 
