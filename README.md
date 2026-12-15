@@ -284,16 +284,18 @@
 
 ## Crocodiles
 
-* Behavior: Neutral
+* Behavior: Neutral (Loses patience with nearby players)
 * Bred With: Meat (Once Tamed)
 * Tamed With: Special taming, see below.
 * Other:
     * Will hunt chickens.
-    * Will bask on land occasionally.
-    * Will lay one to three eggs when bred.
+    * Will bask on land during the day occasionally.
+    * Will lay one to three eggs on dirt, sand or mud when bred.
+    * Wild adults will lose patience with players who stay close for too long and attack them. Backing off lets them calm down.
 * Taming:
     * Fire an Arrowfish from a crossbow into the ground nearby.
-    * Once the Crocodile approaches and becomes distracted, feed it another Arrowfish for a chance to tame it.
+    * The Crocodile will approach it and become distracted for a short while, ignoring nearby players.
+    * While it is distracted, feed it another Arrowfish for a chance to tame it.
 * Once Tamed:
     * Will attack mobs their owner attacks.
     * Can be told to stay with a normal interaction.
