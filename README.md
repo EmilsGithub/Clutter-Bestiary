@@ -402,7 +402,9 @@ _Not in a released version yet, coming in a future update._
     * When hatched from cocoons, there is a chance they drop Butterfly Elytra Smithing Template Shards, which can be used to create Butterfly Elytra Smithing Templates, which are then used for creating different Butterfly Elytra.
     * Bottelable.
 
-![butterfly](https://github.com/user-attachments/assets/83b5e395-39e5-4374-aa44-8c1fa3a768ef)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/crimson_butterfly.gif" alt="crimson_butterfly" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/warped_butterfly.gif" alt="warped_butterfly" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/soul_butterfly.gif" alt="soul_butterfly" width="49%">
 
 </details>
 
@@ -453,7 +455,8 @@ _Not in a released version yet, coming in a future update._
     * Grows fungi on it's back, which can be sheared of. (Will grow back.)
     * Spawns in different sizes.
 
-![warped_newt](https://github.com/user-attachments/assets/66626b74-7db7-49a2-99a4-77a698a0d92a)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/warped_newt.gif" alt="warped_newt" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_warped_newt.gif" alt="baby_warped_newt" width="49%">
 
 </details>
 
@@ -486,8 +489,7 @@ _Not in a released version yet, coming in a future update._
     * Bucketable.
 
 <img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/echofin.gif" alt="chorus_echofin" width="49%">
-
-![levitating_echofin](https://github.com/user-attachments/assets/d95aaacf-0a7a-436b-82d0-643526fc0af1)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/levitating_echofin.gif" alt="levitating_echofin" width="49%">
 
 </details>
 
