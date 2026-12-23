@@ -15,7 +15,8 @@
 * Bred With: Saplings
 * Other: Will help you strip logs and craft more sticks from planks.
 
-![beaver](https://github.com/user-attachments/assets/6481172d-cf1e-4d4b-aa48-2a98eaf173a1)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/beaver.gif" alt="beaver" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_beaver.gif" alt="baby_beaver" width="49%">
 
 </details>
 
@@ -30,7 +31,7 @@
     * Can be sheared for string.
     * Will scare Zombie-like mobs.
 
-![booplet](https://github.com/user-attachments/assets/6a79e090-1faa-4d2b-9e45-b217ceb1d964)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/booplet.gif" alt="booplet" width="49%">
 
 </details>
 
@@ -47,7 +48,7 @@
     * When hatched from cocoons, there is a chance they drop Butterfly Elytra Smithing Template Shards, which can be used to create Butterfly Elytra Smithing Templates, which are then used for creating different Butterfly Elytra.
     * Bottelable.
 
-![butterfly](https://github.com/user-attachments/assets/eed53af8-9b6c-4f3e-ad0e-52ea1c5bb9da)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/butterfly.gif" alt="butterfly" width="49%">
 
 </details>
 
@@ -61,7 +62,8 @@
 * Tamed With: Melon Slice
 * Other: Will sleep during night, healing nearby entities.
 
-![capybara](https://github.com/user-attachments/assets/3a73fe37-a17b-4ec2-907a-e30e02f84dea)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/capybara.gif" alt="capybara" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_capybara.gif" alt="baby_capybara" width="49%">
 
 </details>
 
@@ -75,7 +77,8 @@
 * Tamed With: Apple
 * Other: Will attack butterflies, and also other mobs the player targets when tamed.
 
-![chameleon](https://github.com/user-attachments/assets/b4208d62-7217-470d-95b1-670bc4223cb4)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/chameleon.gif" alt="chameleon" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_chameleon.gif" alt="baby_chameleon" width="49%">
 
 </details>
 
@@ -87,7 +90,25 @@
 * Behavior: Peaceful
 * Other: Adds ambiance. Will hover over Lily pads occasionally.
 
-![dragonfly](https://github.com/user-attachments/assets/b7d88cb8-220e-44bd-ad27-805346971294)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/dragonfly.gif" alt="dragonfly" width="49%">
+
+</details>
+
+<details>
+<summary>Adélie Penguins (Upcoming)</summary>
+
+## Adélie Penguins
+
+_Not in a released version yet, coming in a future update._
+
+* Behavior: Peaceful
+* Bred With: Fish
+* Other:
+    * Will lay eggs when bred, on gravel, stone, snow blocks or ice.
+    * Will go for swims occasionally.
+
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/adelie_penguin.gif" alt="adelie_penguin" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_adelie_penguin.gif" alt="baby_adelie_penguin" width="49%">
 
 </details>
 
@@ -100,7 +121,8 @@
 * Bred With: Fish
 * Other: Will lay eggs when bred.
 
-![adult_emperor_penguin](https://github.com/user-attachments/assets/08cc4409-a30f-42ba-8cd5-0eac441e2f69)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/emperor_penguin.gif" alt="emperor_penguin" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_emperor_penguin.gif" alt="baby_emperor_penguin" width="49%">
 
 </details>
 
@@ -115,7 +137,8 @@
     * Will lay eggs when bred.
     * Will dance to jukebox music.
 
-![kiwi_bird](https://github.com/user-attachments/assets/6d4c8c08-28e5-45e9-ab32-b6621cd63d97)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/kiwi.gif" alt="kiwi" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_kiwi.gif" alt="baby_kiwi" width="49%">
 
 </details>
 
@@ -131,7 +154,7 @@
     * Patterns are picked at random from parents, with a low chance of getting a rare version.
     * Bucketable.
 
-![koi](https://github.com/user-attachments/assets/bbb92c04-beff-47f8-95a6-ffbc72fcfe1a)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/koi.gif" alt="koi" width="49%">
 
 </details>
 
@@ -146,7 +169,7 @@
     * Will hunt Jellyfishes.
     * Spawns in different sizes. (One rare "Elder" variant can be found.)
 
-![manta_ray](https://github.com/user-attachments/assets/f3450778-7edf-4063-92f8-5a667e6a4b19)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/manta_ray.gif" alt="manta_ray" width="49%">
 
 </details>
 
@@ -159,7 +182,7 @@
 * Bred With: N/A
 * Other: N/A
 
-![jellyfish](https://github.com/user-attachments/assets/0f4bdd86-056b-435f-89ab-46b96eda5005)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/jellyfish.gif" alt="jellyfish" width="49%">
 
 </details>
 
@@ -178,7 +201,8 @@
     * Will prevent farmland from breaking when landed on.
     * Has a chance to make crops grow ever so slightly faster.
 
-![mossbloom](https://github.com/user-attachments/assets/43d3666d-1a03-47f7-81a1-0eb09f69cbe4)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/mossbloom.gif" alt="mossbloom" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_mossbloom.gif" alt="baby_mossbloom" width="49%">
 
 </details>
 
@@ -194,7 +218,7 @@
     * After being bred, one of the parents will eventually hatch multiple babies.
     * Bucketable.
 
-![seahorse](https://github.com/user-attachments/assets/fd1a41e4-b766-457e-9e9a-fef0e37bcc69)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/seahorse.gif" alt="seahorse" width="49%">
 
 </details>
 
@@ -211,7 +235,8 @@
     * Bucketable.
     * Will bask in the sun occasionally.
 
-![River Turtle](https://github.com/user-attachments/assets/6eee0d6a-fcaa-441f-af1b-3352237e9d81)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/river_turtle.gif" alt="river_turtle" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_river_turtle.gif" alt="baby_river_turtle" width="49%">
 
 </details>
 
@@ -236,7 +261,8 @@
     * Can be told to sit with a normal interaction.
     * Can be equipped with a chest.
 
-![Coati](https://github.com/user-attachments/assets/5938bb59-e039-44e8-adac-3d1e3532677e)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/coati.gif" alt="coati" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_coati.gif" alt="baby_coati" width="49%">
 
 </details>
 
@@ -259,7 +285,8 @@
     * Can be told to sit with a normal interaction.
     * If sneaking while interacting, the Red Panda will stay in the area where you issued the command.
 
-![Red Panda](https://github.com/user-attachments/assets/2a3a6cbc-d251-4320-9776-39575431a966)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/red_panda.gif" alt="red_panda" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_red_panda.gif" alt="baby_red_panda" width="49%">
 
 </details>
 
@@ -276,6 +303,9 @@
     * Will follow their owner when tamed.
     * Can be told to sit with a normal interaction.
     * Will sleep at night when sitting.
+
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/stoat.gif" alt="stoat" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_stoat.gif" alt="baby_stoat" width="49%">
 
 </details>
 
@@ -302,6 +332,9 @@
     * Can be healed with meat.
     * Will follow their owner's boat, increasing its speed.
 
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/crocodile.gif" alt="crocodile" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_crocodile.gif" alt="baby_crocodile" width="49%">
+
 </details>
 
 <details>
@@ -317,6 +350,8 @@
     * The Arrowfish item can be fired from a crossbow, knocking entities back without dealing damage.
     * Fired Arrowfish can distract wild Crocodiles, allowing them to be tamed.
 
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/arrowfish.gif" alt="arrowfish" width="49%">
+
 </details>
 
 <details>
@@ -330,6 +365,8 @@
     * Will fly around and occasionally perch on leaves.
     * Will attach to upright logs and peck them.
     * Successfully hitting a pecking Woodpecker with a projectile has a chance to spawn a Butterfly Larva.
+
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/woodpecker.gif" alt="woodpecker" width="49%">
 
 </details>
 
@@ -346,6 +383,8 @@
     * Will wander near where it was born.
     * After one Minecraft day, will seek a nearby trunk to climb and form a cocoon, which can hatch into a Butterfly.
     * Nether variants can also be produced by breeding Nether Butterflies.
+
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/caterpillar.gif" alt="butterfly_larva" width="49%">
 
 </details>
 
@@ -378,7 +417,8 @@
     * Will target Hoglins and Zoglins
     * After being hurt enough, will go into a defensive state for some time.
 
-![ember_tortoise](https://github.com/user-attachments/assets/09a88a3e-568c-4674-9ea0-6e2aab35e66b)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/ember_tortoise.gif" alt="ember_tortoise" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_ember_tortoise.gif" alt="baby_ember_tortoise" width="49%">
 
 </details>
 
@@ -395,7 +435,8 @@
     * Grows fungi on it's back, which can be sheared of. (Will grow back.)
     * Spawns in different sizes.
 
-![crimson_newt](https://github.com/user-attachments/assets/5d8d5aae-d372-4246-935c-e8f8ecabf815)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/nether_newt.gif" alt="crimson_newt" width="49%">
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/baby_nether_newt.gif" alt="baby_crimson_newt" width="49%">
 
 </details>
 
@@ -427,7 +468,7 @@
     * Spawns with different "Potion Sacs".
     * When hurt, will drop it's potion sac which will then spawn a potion cloud.
 
-![potion_wasp](https://github.com/user-attachments/assets/202dbd7a-b5c8-41c4-9990-70d1a07a59d4)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/potion_wasp.gif" alt="potion_wasp" width="49%">
 
 </details>
 
@@ -444,7 +485,8 @@
     * Will occasionally target the player and apply effects depending on the variant.
     * Bucketable.
 
-![chorus_echofin](https://github.com/user-attachments/assets/699e9816-7ac5-478a-a48c-a5c432d24b78)
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/echofin.gif" alt="chorus_echofin" width="49%">
+
 ![levitating_echofin](https://github.com/user-attachments/assets/d95aaacf-0a7a-436b-82d0-643526fc0af1)
 
 </details>
@@ -460,6 +502,8 @@
     * Will fly around occasionally.
     * Feed an adult Chorus Beetle Chorus Fruit to request a flower delivery.
     * Will fly to a nearby Chorus Flower, harvest it, and bring it back to you.
+
+<img src="https://raw.githubusercontent.com/EmilsGithub/Clutter-Bestiary/master/mob-gifs/chorus_beetle.gif" alt="chorus_beetle" width="49%">
 
 </details>
 
