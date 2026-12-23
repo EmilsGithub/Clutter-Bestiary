@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "clutterbestiary",
-  "version": "${version}-Fabric-26.4",
+  "version": "${version}-Fabric-26.4-26.4.1",
   "name": "Clutter: Bestiary",
   "description": "Lots and lots of creatures, still with a vanilla-ish feeling.",
   "authors": [
@@ -34,7 +34,7 @@
   ],
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": "26.4",
+    "minecraft": ">=26.4 <=26.4.1",
     "java": ">=25",
     "architectury": ">=23.1.2",
     "fabric-api": ">=0.169.3"

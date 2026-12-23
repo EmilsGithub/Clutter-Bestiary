@@ -5,7 +5,7 @@ license = "MIT"
 
 [[mods]]
 modId = "clutterbestiary"
-version = "${version}-NeoForge-26.4"
+version = "${version}-NeoForge-26.4-26.4.1"
 displayName = "Clutter: Bestiary"
 authors = '''
 EmilSG
@@ -27,7 +27,7 @@ side = "BOTH"
 [[dependencies.clutterbestiary]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.4]"
+versionRange = "[26.4,26.4.1]"
 ordering = "NONE"
 side = "BOTH"
 
