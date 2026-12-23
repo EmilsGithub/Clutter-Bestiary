@@ -1,0 +1,64 @@
+// Uploads the Fabric and NeoForge jars to CurseForge and Modrinth.
+//
+//   gradlew publishMods             dry run: builds and prints what would be uploaded, uploads nothing
+//   gradlew publishMods -Prelease   uploads for real
+//
+// Before a release: set mod_version (and the release_* lines if needed) in gradle.properties, and write CHANGELOG.md.
+// The API tokens go in the gradle.properties of your user folder (~/.gradle), never in this project:
+//   CURSEFORGE_TOKEN=...
+//   MODRINTH_TOKEN=...
+
+// Shown as required or optional on the mod page. The names are the project slugs, which are the same on both sites.
+// Keep these in step with fabric.mod.json and neoforge.mods.toml, which are what the game itself checks.
+def loaders = [
+    Fabric  : [required: ['fabric-api', 'architectury-api'], optional: ['trinkets-updated']],
+    NeoForge: [required: ['architectury-api'], optional: ['trinkets-updated', 'curios']]
+]
+
+def releasing = providers.gradleProperty('release').present
+def changelogText = providers.fileContents(layout.projectDirectory.file('CHANGELOG.md')).asText
+
+if (releasing && !changelogText.get().contains(mod_version)) {
+    throw new GradleException("CHANGELOG.md doesn't mention $mod_version. Update it before releasing.")
+}
+
+publishMods {
+    dryRun = !releasing
+    changelog = changelogText
+    type = [stable: STABLE, beta: BETA, alpha: ALPHA][release_type]
+
+    loaders.each { loader, dependencies ->
+        def projectName = loader.toLowerCase()
+        // Looked up late, because the loader projects are configured after this file.
+        def releaseJar = provider { project(":$projectName").tasks.named('shadowJar', AbstractArchiveTask).get() }.flatMap { it.archiveFile }
+        def releaseVersion = "$mod_version-$loader-$minecraft_version".toString()
+        def releaseName = "Clutter: Bestiary $releaseVersion".toString()
+
+        curseforge("curseforge$loader") {
+            accessToken = providers.gradleProperty('CURSEFORGE_TOKEN')
+            projectId = curseforge_project_id
+            file = releaseJar
+            version = releaseVersion
+            displayName = releaseName
+            modLoaders.add(projectName)
+            minecraftVersionList(release_minecraft_versions)
+            client = true
+            server = true
+            requires(*dependencies.required)
+            optional(*dependencies.optional)
+        }
+
+        modrinth("modrinth$loader") {
+            accessToken = providers.gradleProperty('MODRINTH_TOKEN')
+            projectId = modrinth_project_id
+            file = releaseJar
+            version = releaseVersion
+            displayName = releaseName
+            modLoaders.add(projectName)
+            minecraftVersionList(release_minecraft_versions)
+            environment = CLIENT_AND_SERVER
+            requires(*dependencies.required)
+            optional(*dependencies.optional)
+        }
+    }
+}

@@ -2,6 +2,7 @@ plugins {
     id 'dev.architectury.loom-no-remap' version '1.17.493' apply false
     id 'architectury-plugin' version '3.5.170'
     id 'com.gradleup.shadow' version '9.4.3' apply false
+    id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
 }
 
 def localProperties = new Properties()
@@ -103,3 +104,5 @@ subprojects {
         }
     }
 }
+
+apply from: 'publish.gradle'
