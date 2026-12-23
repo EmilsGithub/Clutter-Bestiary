@@ -5,7 +5,7 @@ license = "MIT"
 
 [[mods]]
 modId = "clutterbestiary"
-version = "${version}-NeoForge-26.4"
+version = "${version}-NeoForge-26.4.1"
 displayName = "Clutter: Bestiary"
 authors = '''
 EmilSG
@@ -20,21 +20,21 @@ iconFile = "icon.png"
 [[dependencies.clutterbestiary]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.4.0.21-beta,)"
+versionRange = "[26.4.1.5-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.clutterbestiary]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.4]"
+versionRange = "[26.4.1]"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.clutterbestiary]]
 modId = "architectury"
 type = "required"
-versionRange = "[23.1.2,)"
+versionRange = "[23.3.5,)"
 ordering = "AFTER"
 side = "BOTH"
 
